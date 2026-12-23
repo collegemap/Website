@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const WhatsAppIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
@@ -67,6 +68,17 @@ const JEEBatches = () => (
           </div>
         </div>
 
+      </div>
+      <div style={{ textAlign: 'center', marginTop: '28px', display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+        <Link to="/study-with-iitians" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>
+          Explore the Study With IITians Community &amp; JEE 2027 Test Series →
+        </Link>
+        <Link to="/jee-mock-tests" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>
+          Practice Free JEE Mock Tests →
+        </Link>
+        <Link to="/blog" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>
+          Read JEE &amp; JoSAA Guides →
+        </Link>
       </div>
     </div>
   </section>

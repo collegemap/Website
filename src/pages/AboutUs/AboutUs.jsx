@@ -42,7 +42,7 @@ const AboutUs = () => {
             <Helmet>
                 <title>About CollegeMap | Our Mission, Vision & Team — Built by IITians</title>
                 <meta name="description" content="Built by IITians to help future students make smarter college decisions." />
-                <link rel="canonical" href="https://collegemap.in/AboutUs" />
+                <link rel="canonical" href="https://collegemap.in/about-us" />
             </Helmet>
             <Banner />
             {/* <section className="iit-section banner-section">

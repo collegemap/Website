@@ -43,6 +43,8 @@ import BranchComparisonIntro from './pages/BranchComparison/BranchComparisonIntr
 import JoinAsMentor from './pages/JoinAsMentor/JoinAsMentor';
 // Lazy-loaded: pulls in josaaCutoffs.json (1.3 MB) only when user visits /colleges/...
 const CollegeCutoffPage = lazy(() => import('./pages/CollegeCutoffPage/CollegeCutoffPage'));
+const InstituteHubPage = lazy(() => import('./pages/InstituteHubPage/InstituteHubPage'));
+const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
 // Blog pages — lazy-loaded so the markdown renderer isn't in the main bundle
 const BlogList = lazy(() => import('./pages/Blog/BlogList'));
@@ -141,53 +143,107 @@ function App() {
           <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/lp" element={<LandingPage />} />
           <Route path="/" element={<SmartHome />} />
-          <Route path="/Questionaire" element={<Questionaire />} />
-          {/* <Route path="/ResultsPage" element={<ResultsPage />} /> */}
+          <Route path="/questionnaire" element={<Questionaire />} />
+          <Route path="/Questionaire" element={<Navigate to="/questionnaire" replace />} />
           <Route path="/results" element={<ResultsPage />} />
-          <Route path="/MobileLogin" element={<MobileLogin />} />
+          <Route path="/ResultsPage" element={<Navigate to="/results" replace />} />
           <Route path="/login" element={<Login2 />} />
-          {/* Correct placement of ProtectedRoute */}
-          {/* <Route path="/EnhancedQuestions" element={<ProtectedRoute requirePayment={false}><EnhancedQuestions /></ProtectedRoute>} /> */}
-          <Route path="/EnhancedQuestions" element={<ProtectedRoute requirePayment={false}><EnhancedQuestions /></ProtectedRoute>} />
+          <Route path="/MobileLogin" element={<Navigate to="/login" replace />} />
+          <Route path="/enhanced-questions" element={<ProtectedRoute requirePayment={false}><EnhancedQuestions /></ProtectedRoute>} />
+          <Route path="/EnhancedQuestions" element={<Navigate to="/enhanced-questions" replace />} />
 
-          <Route path="/AboutUs" element={<AboutUs />} />
-          <Route path="/College" element={<AboutIITs />} />
-          {/* <Route path="/Contact-Us" element={<ContactUs />} /> */}
+          {/* Core Canonical Lowercase Routes */}
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/AboutUs" element={<Navigate to="/about-us" replace />} />
+
+          <Route path="/colleges" element={<AboutIITs />} />
+          <Route path="/College" element={<Navigate to="/colleges" replace />} />
+
           <Route path="/contact" element={<ContactUs />} />
-          <Route path="/HowItWorks" element={<HowItWorks />} />
-          <Route path="/Privacy-Policy" element={<PrivacyPolicy />} />
-          {/* <Route path="/Our-Team" element={<Team />} /> */}
-          <Route path="/team" element={<Team />} />
-          {/* <Route path="/Cancellation-and-Refund" element={<CancellationRefundPolicy />} /> */}
+          <Route path="/Contact-Us" element={<Navigate to="/contact" replace />} />
+
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/HowItWorks" element={<Navigate to="/how-it-works" replace />} />
+          <Route path="/HowItWorks2" element={<Navigate to="/how-it-works" replace />} />
+
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/Privacy-Policy" element={<Navigate to="/privacy-policy" replace />} />
+
+          <Route path="/team" element={<Team showSeo />} />
+          <Route path="/Our-Team" element={<Navigate to="/team" replace />} />
+
           <Route path="/refund" element={<CancellationRefundPolicy />} />
-          <Route path="/Terms-and-Conditions" element={<TermsAndConditions />} />
-          <Route path="/ComingSoon" element={<ComingSoon />} />
+          <Route path="/Cancellation-and-Refund" element={<Navigate to="/refund" replace />} />
+
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/Terms-and-Conditions" element={<Navigate to="/terms-and-conditions" replace />} />
+
+          <Route path="/coming-soon" element={<ComingSoon />} />
+          <Route path="/ComingSoon" element={<Navigate to="/coming-soon" replace />} />
+
           <Route path="/seminar" element={<SeminarPage />} />
-          <Route path="/Resources" element={<ResourcesPage />} />
-          <Route path="/resource" element={<ResourcesPage />} />
+          <Route path="/SeminarPage" element={<Navigate to="/seminar" replace />} />
+
+          <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/resource" element={<Navigate to="/resources" replace />} />
+          <Route path="/Resources" element={<Navigate to="/resources" replace />} />
+          <Route path="/resources/:resourceType" element={<ResourcesPage />} />
           <Route path="/Resources/:resourceType" element={<ResourcesPage />} />
+
           <Route path="/pyq" element={<PYQPage />} />
-          {/* <Route path="/pyq-advanced" element={<PYQAdvancedPage />} /> */}
+          <Route path="/pyq-advanced" element={<Navigate to="/pyq" replace />} />
           <Route path="/news" element={<NewsPage />} />
-          {/* <Route path="/BranchComparision" element={<BranchComparison />} /> */}
-          <Route path="/CollegePredictor" element={<CollegePredictor />} />
-          <Route path="/CollegePredictor/results" element={<CollegePredictorResults />} />
-          <Route path="/Mentorship" element={<Mentorship />} />
-          <Route path="/StudyWithIITians" element={<StudyWithIITian />} />
+
+          <Route path="/college-predictor" element={<CollegePredictor />} />
+          <Route path="/CollegePredictor" element={<Navigate to="/college-predictor" replace />} />
+          <Route path="/college-predictor/tool" element={<CollegePredictortool />} />
+          <Route path="/CollegePredictor/tool" element={<Navigate to="/college-predictor/tool" replace />} />
+          <Route path="/college-predictor/results" element={<CollegePredictorResults />} />
+          <Route path="/CollegePredictor/results" element={<Navigate to="/college-predictor/results" replace />} />
+
+          <Route path="/branch-comparison" element={<BranchComparisonIntro />} />
+          <Route path="/BranchComparision" element={<Navigate to="/branch-comparison" replace />} />
+          <Route path="/BranchComparison" element={<Navigate to="/branch-comparison" replace />} />
+          <Route path="/branch-comparison/tool" element={<BranchComparison />} />
+          <Route path="/BranchComparision/tool" element={<Navigate to="/branch-comparison/tool" replace />} />
+          <Route path="/BranchComparison/tool" element={<Navigate to="/branch-comparison/tool" replace />} />
+
+          <Route path="/mentorship" element={<Mentorship />} />
+          <Route path="/Mentorship" element={<Navigate to="/mentorship" replace />} />
+          <Route path="/energy-batch" element={<Navigate to="/mentorship" replace />} />
+          <Route path="/EnergyBatch" element={<Navigate to="/mentorship" replace />} />
+
+          <Route path="/study-with-iitians" element={<StudyWithIITian />} />
+          <Route path="/StudyWithIITians" element={<Navigate to="/study-with-iitians" replace />} />
+          <Route path="/jee-community" element={<Navigate to="/study-with-iitians" replace />} />
+          <Route path="/community" element={<Navigate to="/study-with-iitians" replace />} />
+
           <Route path="/jee-daily-target" element={<JEEDailyTarget />} />
-          <Route path="/TalkToIITians" element={<TalkToIITian />} />
+
+          <Route path="/talk-to-iitians" element={<TalkToIITian />} />
+          <Route path="/TalkToIITians" element={<Navigate to="/talk-to-iitians" replace />} />
+
           <Route path="/join-as-mentor" element={<JoinAsMentor />} />
-          {/* <Route path="/cbt-portal" element={<CBTPortal />} /> */}
-          <Route path="/practice-mock-tests" element={<CBTPortal />} />
-          <Route path="/exams" element={<CBTPortal />} />
-          <Route path="/jee-mock-tests" element={<CustomTestBuilder />} />
+
+          {/* Mock Tests: Consolidated under /jee-mock-tests */}
+          <Route path="/jee-mock-tests" element={<CBTPortal />} />
+          <Route path="/practice-mock-tests" element={<Navigate to="/jee-mock-tests" replace />} />
+          <Route path="/cbt-portal" element={<Navigate to="/jee-mock-tests" replace />} />
+          <Route path="/exams" element={<Navigate to="/jee-mock-tests" replace />} />
+          <Route path="/jee-mock-tests/custom" element={<CustomTestBuilder />} />
           <Route path="/exams/custom" element={<CustomTestBuilder />} />
           <Route path="/exams/test/:testId" element={<TestInterface />} />
           <Route path="/exams/dashboard" element={<CBTDashboard />} />
-          <Route path="/CollegePredictor/tool" element={<CollegePredictortool />} />
-          <Route path="/BranchComparision" element={<BranchComparisonIntro />} />
-          <Route path="/BranchComparision/tool" element={<BranchComparison />} />
-          {/* Programmatic SEO: one template → 571 indexed pages. Lazy-loaded so
+          {/* Programmatic SEO: Institute Hub Pages (124 institutes) */}
+          <Route
+            path="/colleges/:institute"
+            element={
+              <Suspense fallback={null}>
+                <InstituteHubPage />
+              </Suspense>
+            }
+          />
+          {/* Programmatic SEO: one template → 571 indexed branch cutoff pages. Lazy-loaded so
               the 1.3MB josaaCutoffs.json is NEVER in the main bundle. */}
           <Route
             path="/colleges/:institute/:branch/cutoff"
@@ -200,7 +256,8 @@ function App() {
           {/* Blog */}
           <Route path="/blog" element={<Suspense fallback={null}><BlogList /></Suspense>} />
           <Route path="/blog/:slug" element={<Suspense fallback={null}><BlogPost /></Suspense>} />
-          {/* Add other routes as needed */}
+          {/* Catch-all 404 fallback */}
+          <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
         </Routes>
       </Layout>
 

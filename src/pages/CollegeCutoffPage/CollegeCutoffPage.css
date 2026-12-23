@@ -157,11 +157,28 @@
   color: #e5f6ff;
 }
 
-/* ─── Main Content Area ────────────────────────────────────── */
-.ccp-main {
-  max-width: 960px;
+/* ─── Two-Column Shell & Main Content Area ─────────────────── */
+.ccp-shell {
+  max-width: 1260px;
   margin: 0 auto;
   padding: 36px 24px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+.ccp-main {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+@media (max-width: 1039px) {
+  .ccp-shell {
+    grid-template-columns: 1fr;
+    padding: 28px 20px 64px;
+  }
 }
 
 /* ─── Section Header ───────────────────────────────────────── */
@@ -279,6 +296,8 @@
 
 .ccp-table-scroll {
   overflow-x: auto;
+  max-height: 540px;
+  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -286,7 +305,6 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
-  min-width: 520px;
 }
 
 .ccp-table thead {
@@ -294,11 +312,15 @@
 }
 
 .ccp-table thead th {
-  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #005d63;
+  padding: 14px 16px;
   text-align: left;
   font-weight: 700;
   font-size: 12px;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255,255,255,0.95);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -520,8 +542,12 @@
     padding: 36px 16px 28px;
   }
 
-  .ccp-main {
+  .ccp-shell {
     padding: 24px 16px 60px;
+  }
+
+  .ccp-main {
+    padding: 0;
   }
 
   .ccp-stat-chips {
@@ -555,4 +581,153 @@
   .ccp-info-block {
     padding: 20px;
   }
+
+  .ccp-table thead th,
+  .ccp-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .ccp-td-rank {
+    font-size: 12.5px;
+  }
+
+  .ccp-col-pool {
+    display: none;
+  }
+
+  .ccp-crosslinks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Extra SEO & Crosslink Styles ─────────────────────────── */
+.ccp-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ccp-updated-pill {
+  font-size: 12px;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ccp-pool-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.ccp-inline-link {
+  color: #005d63;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.ccp-crosslinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.ccp-crosslink-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.ccp-crosslink-list li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ccp-crosslink-list li a:hover {
+  border-color: #10c3bc;
+  background: #f0fdfc;
+}
+
+.ccp-crosslink-rank {
+  color: #005d63;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ccp-view-all-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #005d63;
+  text-decoration: underline;
+}
+
+.ccp-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.ccp-guide-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.ccp-guide-card:hover {
+  border-color: #10c3bc;
+  transform: translateY(-2px);
+}
+
+.ccp-guide-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.ccp-guide-title svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #005d63;
+}
+
+.ccp-guide-cta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #005d63;
 }

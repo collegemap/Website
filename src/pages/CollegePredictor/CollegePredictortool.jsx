@@ -92,7 +92,7 @@ export default function CollegePredictortool() {
         exam, rank: r, category, genderFemale, seatPool,
         institutionTypes, maxResults: MAX_PREDICTOR_RESULTS, preferredBranchIds, pwd,
       });
-      navigate('/CollegePredictor/results', {
+      navigate('/college-predictor/results', {
         state: {
           predictorPayload: {
             rank: r, exam, category, genderFemale, seatPool,

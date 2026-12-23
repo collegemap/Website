@@ -7,13 +7,15 @@ import './TestInterface.scss';
 import { loadImageBasedTest, resolveImageUrl } from './testLoader';
 import TestResults from './TestResults';
 import { saveTestResult, getUserProfile, reportQuestion } from '../../services/supabaseService';
+import { saveTestResultLocally } from './backend/localStorageManager';
+import Seo from '../../components/Seo/Seo';
 // PDF feature disabled - dormant
 // import { downloadTestAnalysisPDF } from './pdfGenerator';
 
 const TestInterface = () => {
   const { testId } = useParams();
   const navigate = useNavigate();
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, user } = useAuth();
   const { userProfile, refreshProfile } = useUserProfile();
   const [testData, setTestData] = useState(null);
   const [currentSection, setCurrentSection] = useState(0);
@@ -237,17 +239,29 @@ const TestInterface = () => {
         if (!hasScoring) {
           correctAnswerDisplay = 'Answer key not available';
         } else if (question.questionType === 'integer') {
-          if (typeof question.correctIntegerAnswer === 'object' && question.correctIntegerAnswer.min !== undefined) {
+          if (typeof question.correctIntegerAnswer === 'object' && question.correctIntegerAnswer !== null && question.correctIntegerAnswer.min !== undefined) {
             correctAnswerDisplay = `${question.correctIntegerAnswer.min} - ${question.correctIntegerAnswer.max}`;
           } else {
-            correctAnswerDisplay = question.correctIntegerAnswer?.toString() || '';
+            correctAnswerDisplay = (question.correctIntegerAnswer !== undefined && question.correctIntegerAnswer !== null)
+              ? question.correctIntegerAnswer.toString()
+              : (question.correctAnswer?.toString() || 'N/A');
           }
         } else {
-          const correctOptions = question.options
-            .filter(opt => (question.correctAnswerKeys || question.correctAnswer || []).includes(opt.optionKey || opt.optionId))
-            .map(opt => `${opt.optionId}. ${opt.optionText}`)
-            .join(', ');
-          correctAnswerDisplay = correctOptions || (question.correctAnswerKeys || question.correctAnswer || []).join(', ');
+          // For MCQ questions: display ONLY the clean correct option letter(s) (e.g. "A", "B")
+          const rawCorrect = (question.correctAnswerKeys || question.correctAnswer || []);
+          const correctKeys = Array.isArray(rawCorrect) ? rawCorrect : [rawCorrect];
+          
+          const matchedOptions = (question.options || []).filter(opt => 
+            correctKeys.includes(opt.optionKey || opt.optionId)
+          );
+          
+          if (matchedOptions.length > 0) {
+            correctAnswerDisplay = matchedOptions.map(opt => opt.optionId).join(', ');
+          } else if (correctKeys.length > 0 && correctKeys[0] !== undefined && correctKeys[0] !== null) {
+            correctAnswerDisplay = correctKeys.join(', ');
+          } else {
+            correctAnswerDisplay = 'N/A';
+          }
         }
 
         questionDetails.push({
@@ -300,25 +314,37 @@ const TestInterface = () => {
     return calculateResultsWithTime(questionTimeSpent);
   }, [calculateResultsWithTime, questionTimeSpent]);
 
-  // Save test results to Supabase
+  const resolveUserEmail = useCallback(() => {
+    return (
+      userProfile?.email ||
+      user?.email ||
+      sessionStorage.getItem('userEmail') ||
+      localStorage.getItem('userEmail') ||
+      (() => {
+        try {
+          return JSON.parse(localStorage.getItem('userSession') || '{}')?.email;
+        } catch {
+          return null;
+        }
+      })() ||
+      (() => {
+        try {
+          return JSON.parse(localStorage.getItem('userProfile') || '{}')?.email;
+        } catch {
+          return null;
+        }
+      })()
+    );
+  }, [userProfile, user]);
+
+  // Save test results to Supabase and LocalStorage
   const saveTestResults = useCallback(async (results) => {
     try {
-      // Get user email from context profile
-      if (!userProfile?.email) {
-        console.warn('⚠️ No user profile found, cannot save results');
-        return;
-      }
-
-      const userEmail = userProfile.email;
-
-      if (!userEmail) {
-        console.warn('⚠️ No user email found, cannot save results');
-        return;
-      }
+      const userEmail = resolveUserEmail();
 
       // Prepare test result data
       const testResultData = {
-        testId: testId,
+        testId: testData?.testFolder || testData?.id || testId,
         testTitle: testData?.paperTitle || 'Test',
         totalMarks: results.totalMarks,
         totalQuestions: results.totalQuestions,
@@ -333,22 +359,30 @@ const TestInterface = () => {
         completedAt: new Date().toISOString()
       };
 
-      // Save to Supabase
-      console.log('💾 Saving test results to Supabase...');
-      console.log('📝 User:', userEmail, '| Test:', testData?.paperTitle);
+      // 1. Always save locally first so results are guaranteed never lost
+      saveTestResultLocally(testResultData, {
+        email: userEmail || 'anonymous',
+        name: userProfile?.name || user?.name || (userEmail ? userEmail.split('@')[0] : 'Student')
+      });
 
-      const savedResult = await saveTestResult(testResultData, userEmail);
-      
-      if (savedResult) {
-        console.log('✅ Test results saved to Supabase');
-        return savedResult;
+      // 2. Save to Supabase if email is available
+      if (userEmail) {
+        console.log('💾 Saving test results to Supabase for:', userEmail);
+        const savedResult = await saveTestResult(testResultData, userEmail);
+        
+        if (savedResult) {
+          console.log('✅ Test results saved to Supabase');
+          return savedResult;
+        } else {
+          console.warn('⚠️ Supabase save returned null, saved locally as backup');
+        }
       } else {
-        console.error('❌ Failed to save test results to Supabase');
+        console.warn('⚠️ No user email found across profile/session, saved locally as fallback');
       }
     } catch (error) {
       console.error('❌ Error in saveTestResults:', error);
     }
-  }, [testId, testData, userProfile]);
+  }, [testId, testData, userProfile, user, resolveUserEmail]);
 
   const handleAutoSubmit = useCallback(async () => {
     // Prevent multiple simultaneous submissions
@@ -397,15 +431,24 @@ const TestInterface = () => {
   }, [testSubmitted, questionTimeSpent, questionStartTime, calculateResultsWithTime, saveTestResults, testData, imageUrls]);
 
   useEffect(() => {
-    // Check if profile exists first
+    // Check if profile exists first (resolve from userProfile, sessionStorage, or localStorage userSession)
     if (!userProfile) {
-      const emailStored = sessionStorage.getItem('userEmail');
-      if (!emailStored) {
+      const emailStored = sessionStorage.getItem('userEmail') || localStorage.getItem('userEmail');
+      const userSessionEmail = (() => {
+        try {
+          return JSON.parse(localStorage.getItem('userSession') || '{}')?.email;
+        } catch {
+          return null;
+        }
+      })();
+      const resolvedEmail = emailStored || userSessionEmail;
+
+      if (!resolvedEmail) {
         navigate('/login', { state: { redirectTo: `/exams/test/${testId}` } });
         return;
       }
       // Load profile from Supabase
-      refreshProfile(emailStored);
+      refreshProfile(resolvedEmail);
       return;
     }
 
@@ -477,7 +520,7 @@ const TestInterface = () => {
       })
       .catch(error => {
         console.error('Error loading test:', error);
-        navigate('/practice-mock-tests');
+        navigate('/jee-mock-tests');
       });
   }, [testId, navigate]);
 
@@ -696,7 +739,7 @@ const TestInterface = () => {
       if (results) {
         try {
           const testResultData = {
-            testId: testId,
+            testId: testData?.testFolder || testData?.id || testId,
             testTitle: testData?.paperTitle || 'Test',
             totalMarks: results.totalMarks,
             totalQuestions: results.totalQuestions,
@@ -1003,7 +1046,7 @@ const TestInterface = () => {
     setReportSubmitting(true);
     const email = localStorage.getItem('userEmail') || userProfile?.email || null;
     await reportQuestion({
-      testId: testData?.paperId || testData?.testId || '',
+      testId: testData?.testFolder || testData?.id || testData?.paperId || testData?.testId || testId || '',
       testTitle: testData?.paperTitle || testData?.title || '',
       questionId: currentQuestionData?.questionId || '',
       questionNumber: currentQuestionData?.questionNumber || null,
@@ -1196,7 +1239,7 @@ const TestInterface = () => {
       <div className="loading">
         <h3>No questions available</h3>
         <p>This test does not have any questions configured yet.</p>
-        <button onClick={() => navigate('/practice-mock-tests')}>Back to Portal</button>
+        <button onClick={() => navigate('/jee-mock-tests')}>Back to Portal</button>
       </div>
     );
   }
@@ -1235,7 +1278,7 @@ const TestInterface = () => {
       <div className="loading">
         <h3>Error loading question</h3>
         <p>Unable to load the current question. Please try again.</p>
-        <button onClick={() => navigate('/practice-mock-tests')}>Back to Portal</button>
+        <button onClick={() => navigate('/jee-mock-tests')}>Back to Portal</button>
       </div>
     );
   }
@@ -1245,6 +1288,12 @@ const TestInterface = () => {
 
   return (
     <div className={`test-interface jee-style nta-official ${showExitWarning ? 'blurred' : ''}`}>
+      <Seo
+        title={`${testData?.title || 'JEE Mock Test'} | CollegeMap`}
+        description="Live JEE CBT test interface."
+        path={`/exams/test/${testId || ''}`}
+        noindex
+      />
       {/* NTA JEE Mains Header */}
       <div className="jee-test-header">
         <div className="header-top-bar">

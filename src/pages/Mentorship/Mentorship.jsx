@@ -1,5 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import Seo from '../../components/Seo/Seo';
 import Addmentor from '../../components/Addmentor/Addmentor';
 import './Mentorship.scss';
 
@@ -32,11 +33,11 @@ const MENTORS = [
 export default function Mentorship() {
   return (
     <div className="eb-page">
-      <Helmet>
-        <title>JEE Mentorship Programs | 1-on-1 IITian Guidance & Daily Schedules — CollegeMap</title>
-        <meta name="description" content="Enroll in CollegeMap's structured JEE mentorship programs led by IITians. Get personalized daily study schedules, weekly progress reviews, 24/7 doubt support, and 1-on-1 guidance." />
-        <link rel="canonical" href="https://collegemap.in/Mentorship" />
-      </Helmet>
+      <Seo
+        title="JEE Mentorship Programs | 1-on-1 IITian Guidance & Daily Schedules — CollegeMap"
+        description="Enroll in CollegeMap's structured JEE mentorship programs led by IITians. Get personalized daily study schedules, weekly progress reviews, 24/7 doubt support, and 1-on-1 guidance."
+        path="/mentorship"
+      />
 
       <div className="eb-inner">
 
@@ -169,6 +170,10 @@ export default function Mentorship() {
         <p className="eb-footnote">
           Questions?{' '}
           <a href={INQUIRE_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Contact us</a>
+          {' · '}
+          <Link to="/study-with-iitians" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>
+            Join the Free Study With IITians JEE Community →
+          </Link>
         </p>
       </div>
 

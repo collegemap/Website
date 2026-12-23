@@ -1,0 +1,1244 @@
+[
+  {
+    "slug": "iit-bhu-varanasi",
+    "shortName": "IIT (BHU) Varanasi",
+    "fullName": "Indian Institute of Technology (BHU) Varanasi",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 17,
+    "topClosingRank": 1439
+  },
+  {
+    "slug": "iit-ism-dhanbad",
+    "shortName": "IIT (ISM) Dhanbad",
+    "fullName": "Indian Institute of Technology (ISM) Dhanbad",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 18,
+    "topClosingRank": 4167
+  },
+  {
+    "slug": "iit-bhilai",
+    "shortName": "IIT Bhilai",
+    "fullName": "Indian Institute of Technology Bhilai",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 7,
+    "topClosingRank": 8886
+  },
+  {
+    "slug": "iit-bhubaneswar",
+    "shortName": "IIT Bhubaneswar",
+    "fullName": "Indian Institute of Technology Bhubaneswar",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 8,
+    "topClosingRank": 4899
+  },
+  {
+    "slug": "iit-bombay",
+    "shortName": "IIT Bombay",
+    "fullName": "Indian Institute of Technology Bombay",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 16,
+    "topClosingRank": 67
+  },
+  {
+    "slug": "iit-delhi",
+    "shortName": "IIT Delhi",
+    "fullName": "Indian Institute of Technology Delhi",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 23,
+    "topClosingRank": 128
+  },
+  {
+    "slug": "iit-dharwad",
+    "shortName": "IIT Dharwad",
+    "fullName": "Indian Institute of Technology Dharwad",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 10,
+    "topClosingRank": 8332
+  },
+  {
+    "slug": "iit-gandhinagar",
+    "shortName": "IIT Gandhinagar",
+    "fullName": "Indian Institute of Technology Gandhinagar",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 8,
+    "topClosingRank": 2315
+  },
+  {
+    "slug": "iit-goa",
+    "shortName": "IIT Goa",
+    "fullName": "Indian Institute of Technology Goa",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 4,
+    "topClosingRank": 7024
+  },
+  {
+    "slug": "iit-guwahati",
+    "shortName": "IIT Guwahati",
+    "fullName": "Indian Institute of Technology Guwahati",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 12,
+    "topClosingRank": 822
+  },
+  {
+    "slug": "iit-hyderabad",
+    "shortName": "IIT Hyderabad",
+    "fullName": "Indian Institute of Technology Hyderabad",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 15,
+    "topClosingRank": 680
+  },
+  {
+    "slug": "iit-indore",
+    "shortName": "IIT Indore",
+    "fullName": "Indian Institute of Technology Indore",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 12,
+    "topClosingRank": 1676
+  },
+  {
+    "slug": "iit-jammu",
+    "shortName": "IIT Jammu",
+    "fullName": "Indian Institute of Technology Jammu",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 9,
+    "topClosingRank": 7218
+  },
+  {
+    "slug": "iit-jodhpur",
+    "shortName": "IIT Jodhpur",
+    "fullName": "Indian Institute of Technology Jodhpur",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 13,
+    "topClosingRank": 3755
+  },
+  {
+    "slug": "iit-kanpur",
+    "shortName": "IIT Kanpur",
+    "fullName": "Indian Institute of Technology Kanpur",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 15,
+    "topClosingRank": 283
+  },
+  {
+    "slug": "iit-kharagpur",
+    "shortName": "IIT Kharagpur",
+    "fullName": "Indian Institute of Technology Kharagpur",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 24,
+    "topClosingRank": 509
+  },
+  {
+    "slug": "iit-madras",
+    "shortName": "IIT Madras",
+    "fullName": "Indian Institute of Technology Madras",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 18,
+    "topClosingRank": 151
+  },
+  {
+    "slug": "iit-mandi",
+    "shortName": "IIT Mandi",
+    "fullName": "Indian Institute of Technology Mandi",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 15,
+    "topClosingRank": 3762
+  },
+  {
+    "slug": "iit-palakkad",
+    "shortName": "IIT Palakkad",
+    "fullName": "Indian Institute of Technology Palakkad",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 6,
+    "topClosingRank": 7625
+  },
+  {
+    "slug": "iit-patna",
+    "shortName": "IIT Patna",
+    "fullName": "Indian Institute of Technology Patna",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 32,
+    "topClosingRank": 3635
+  },
+  {
+    "slug": "iit-roorkee",
+    "shortName": "IIT Roorkee",
+    "fullName": "Indian Institute of Technology Roorkee",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 19,
+    "topClosingRank": 587
+  },
+  {
+    "slug": "iit-ropar",
+    "shortName": "IIT Ropar",
+    "fullName": "Indian Institute of Technology Ropar",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 12,
+    "topClosingRank": 3214
+  },
+  {
+    "slug": "iit-tirupati",
+    "shortName": "IIT Tirupati",
+    "fullName": "Indian Institute of Technology Tirupati",
+    "institutionType": "IIT",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 6,
+    "topClosingRank": 6030
+  },
+  {
+    "slug": "dr-b-r-ambedkar-national-institute-of-technology-jalandhar",
+    "shortName": "Dr. B R Ambedkar National Institute of Technology, Jalandhar",
+    "fullName": "Dr. B R Ambedkar National Institute of Technology, Jalandhar",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 15,
+    "topClosingRank": 13411
+  },
+  {
+    "slug": "indian-institute-of-engineering-science-and-technology-shibpur",
+    "shortName": "Indian Institute of Engineering Science and Technology, Shibpur",
+    "fullName": "Indian Institute of Engineering Science and Technology, Shibpur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 14,
+    "topClosingRank": 639
+  },
+  {
+    "slug": "malaviya-national-institute-of-technology-jaipur",
+    "shortName": "Malaviya National Institute of Technology Jaipur",
+    "fullName": "Malaviya National Institute of Technology Jaipur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 11,
+    "topClosingRank": 566
+  },
+  {
+    "slug": "maulana-azad-national-institute-of-technology-bhopal",
+    "shortName": "Maulana Azad National Institute of Technology Bhopal",
+    "fullName": "Maulana Azad National Institute of Technology Bhopal",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 13,
+    "topClosingRank": 620
+  },
+  {
+    "slug": "motilal-nehru-national-institute-of-technology-allahabad",
+    "shortName": "Motilal Nehru National Institute of Technology Allahabad",
+    "fullName": "Motilal Nehru National Institute of Technology Allahabad",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 10,
+    "topClosingRank": 5375
+  },
+  {
+    "slug": "nit-agartala",
+    "shortName": "NIT Agartala",
+    "fullName": "National Institute of Technology Agartala",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 14,
+    "topClosingRank": 24527
+  },
+  {
+    "slug": "nit-andhra-pradesh",
+    "shortName": "NIT Andhra Pradesh",
+    "fullName": "National Institute of Technology, Andhra Pradesh",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 8,
+    "topClosingRank": 22031
+  },
+  {
+    "slug": "nit-arunachal-pradesh",
+    "shortName": "NIT Arunachal Pradesh",
+    "fullName": "National Institute of Technology Arunachal Pradesh",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 31966
+  },
+  {
+    "slug": "nit-calicut",
+    "shortName": "NIT Calicut",
+    "fullName": "National Institute of Technology Calicut",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 13,
+    "topClosingRank": 137
+  },
+  {
+    "slug": "nit-delhi",
+    "shortName": "NIT Delhi",
+    "fullName": "National Institute of Technology Delhi",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 8,
+    "topClosingRank": 7022
+  },
+  {
+    "slug": "nit-durgapur",
+    "shortName": "NIT Durgapur",
+    "fullName": "National Institute of Technology Durgapur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 12,
+    "topClosingRank": 12281
+  },
+  {
+    "slug": "nit-goa",
+    "shortName": "NIT Goa",
+    "fullName": "National Institute of Technology Goa",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 16638
+  },
+  {
+    "slug": "nit-hamirpur",
+    "shortName": "NIT Hamirpur",
+    "fullName": "National Institute of Technology Hamirpur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 12,
+    "topClosingRank": 943
+  },
+  {
+    "slug": "nit-jamshedpur",
+    "shortName": "NIT Jamshedpur",
+    "fullName": "National Institute of Technology, Jamshedpur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 8,
+    "topClosingRank": 9574
+  },
+  {
+    "slug": "nit-karnataka-surathkal",
+    "shortName": "NIT Karnataka, Surathkal",
+    "fullName": "National Institute of Technology Karnataka, Surathkal",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 11,
+    "topClosingRank": 1954
+  },
+  {
+    "slug": "nit-kurukshetra",
+    "shortName": "NIT Kurukshetra",
+    "fullName": "National Institute of Technology, Kurukshetra",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 20,
+    "topClosingRank": 968
+  },
+  {
+    "slug": "nit-manipur",
+    "shortName": "NIT Manipur",
+    "fullName": "National Institute of Technology, Manipur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 10,
+    "topClosingRank": 39799
+  },
+  {
+    "slug": "nit-meghalaya",
+    "shortName": "NIT Meghalaya",
+    "fullName": "National Institute of Technology Meghalaya",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 28662
+  },
+  {
+    "slug": "nit-mizoram",
+    "shortName": "NIT Mizoram",
+    "fullName": "National Institute of Technology, Mizoram",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 7,
+    "topClosingRank": 41038
+  },
+  {
+    "slug": "nit-nagaland",
+    "shortName": "NIT Nagaland",
+    "fullName": "National Institute of Technology Nagaland",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 42326
+  },
+  {
+    "slug": "nit-patna",
+    "shortName": "NIT Patna",
+    "fullName": "National Institute of Technology Patna",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 18,
+    "topClosingRank": 892
+  },
+  {
+    "slug": "nit-puducherry",
+    "shortName": "NIT Puducherry",
+    "fullName": "National Institute of Technology Puducherry",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 19869
+  },
+  {
+    "slug": "nit-raipur",
+    "shortName": "NIT Raipur",
+    "fullName": "National Institute of Technology Raipur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 12,
+    "topClosingRank": 935
+  },
+  {
+    "slug": "nit-rourkela",
+    "shortName": "NIT Rourkela",
+    "fullName": "National Institute of Technology, Rourkela",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 24,
+    "topClosingRank": 514
+  },
+  {
+    "slug": "nit-sikkim",
+    "shortName": "NIT Sikkim",
+    "fullName": "National Institute of Technology Sikkim",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 31060
+  },
+  {
+    "slug": "nit-silchar",
+    "shortName": "NIT Silchar",
+    "fullName": "National Institute of Technology, Silchar",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 13993
+  },
+  {
+    "slug": "nit-srinagar",
+    "shortName": "NIT Srinagar",
+    "fullName": "National Institute of Technology, Srinagar",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 8,
+    "topClosingRank": 27594
+  },
+  {
+    "slug": "nit-tiruchirappalli",
+    "shortName": "NIT Tiruchirappalli",
+    "fullName": "National Institute of Technology, Tiruchirappalli",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 10,
+    "topClosingRank": 235
+  },
+  {
+    "slug": "nit-uttarakhand",
+    "shortName": "NIT Uttarakhand",
+    "fullName": "National Institute of Technology, Uttarakhand",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 22140
+  },
+  {
+    "slug": "nit-warangal",
+    "shortName": "NIT Warangal",
+    "fullName": "National Institute of Technology, Warangal",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 17,
+    "topClosingRank": 2581
+  },
+  {
+    "slug": "sardar-vallabhbhai-national-institute-of-technology-surat",
+    "shortName": "Sardar Vallabhbhai National Institute of Technology, Surat",
+    "fullName": "Sardar Vallabhbhai National Institute of Technology, Surat",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 15,
+    "topClosingRank": 9327
+  },
+  {
+    "slug": "visvesvaraya-national-institute-of-technology-nagpur",
+    "shortName": "Visvesvaraya National Institute of Technology, Nagpur",
+    "fullName": "Visvesvaraya National Institute of Technology, Nagpur",
+    "institutionType": "NIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 14,
+    "topClosingRank": 648
+  },
+  {
+    "slug": "atal-bihari-vajpayee-indian-institute-of-information-technology-and-management-gwalior",
+    "shortName": "Atal Bihari Vajpayee Indian Institute of Information Technology & Management Gwalior",
+    "fullName": "Atal Bihari Vajpayee Indian Institute of Information Technology & Management Gwalior",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 8888
+  },
+  {
+    "slug": "iiit-agartala",
+    "shortName": "IIIT Agartala",
+    "fullName": "Indian Institute of Information Technology, Agartala",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 50027
+  },
+  {
+    "slug": "iiit-allahabad",
+    "shortName": "IIIT Allahabad",
+    "fullName": "Indian Institute of Information Technology, Allahabad",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 4969
+  },
+  {
+    "slug": "iiit-bhagalpur",
+    "shortName": "IIIT Bhagalpur",
+    "fullName": "Indian Institute of Information Technology Bhagalpur",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 48416
+  },
+  {
+    "slug": "iiit-bhopal",
+    "shortName": "IIIT Bhopal",
+    "fullName": "Indian Institute of Information Technology Bhopal",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 9,
+    "topClosingRank": 30996
+  },
+  {
+    "slug": "iiit-design-and-manufacturing-kurnool-andhra-pradesh",
+    "shortName": "IIIT Design & Manufacturing Kurnool, Andhra Pradesh",
+    "fullName": "Indian Institute of Information Technology Design & Manufacturing Kurnool, Andhra Pradesh",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 8,
+    "topClosingRank": 37282
+  },
+  {
+    "slug": "iiit-design-and-manufacturing-kancheepuram",
+    "shortName": "IIIT Design & Manufacturing, Kancheepuram",
+    "fullName": "Indian Institute of Information Technology, Design & Manufacturing, Kancheepuram",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 11,
+    "topClosingRank": 20654
+  },
+  {
+    "slug": "iiit-dharwad",
+    "shortName": "IIIT Dharwad",
+    "fullName": "Indian Institute of Information Technology(IIIT) Dharwad",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 45308
+  },
+  {
+    "slug": "iiit-guwahati",
+    "shortName": "IIIT Guwahati",
+    "fullName": "Indian Institute of Information Technology Guwahati",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 25246
+  },
+  {
+    "slug": "iiit-kalyani-west-bengal",
+    "shortName": "IIIT Kalyani, West Bengal",
+    "fullName": "Indian Institute of Information Technology(IIIT) Kalyani, West Bengal",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 40390
+  },
+  {
+    "slug": "iiit-kilohrad-sonepat-haryana",
+    "shortName": "IIIT Kilohrad, Sonepat, Haryana",
+    "fullName": "Indian Institute of Information Technology(IIIT) Kilohrad, Sonepat, Haryana",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 37632
+  },
+  {
+    "slug": "iiit-kota-rajasthan",
+    "shortName": "IIIT Kota, Rajasthan",
+    "fullName": "Indian Institute of Information Technology (IIIT)Kota, Rajasthan",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 31149
+  },
+  {
+    "slug": "iiit-kottayam",
+    "shortName": "IIIT Kottayam",
+    "fullName": "Indian Institute of Information Technology(IIIT) Kottayam",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 36830
+  },
+  {
+    "slug": "iiit-lucknow",
+    "shortName": "IIIT Lucknow",
+    "fullName": "Indian Institute of Information Technology Lucknow",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 9175
+  },
+  {
+    "slug": "iiit-nagpur",
+    "shortName": "IIIT Nagpur",
+    "fullName": "Indian Institute of Information Technology (IIIT) Nagpur",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 27872
+  },
+  {
+    "slug": "iiit-pune",
+    "shortName": "IIIT Pune",
+    "fullName": "Indian Institute of Information Technology (IIIT) Pune",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 21116
+  },
+  {
+    "slug": "iiit-raichur-karnataka",
+    "shortName": "IIIT Raichur, Karnataka",
+    "fullName": "Indian institute of information technology, Raichur, Karnataka",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 43701
+  },
+  {
+    "slug": "iiit-ranchi",
+    "shortName": "IIIT Ranchi",
+    "fullName": "Indian Institute of Information Technology (IIIT) Ranchi",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 43556
+  },
+  {
+    "slug": "iiit-senapati-manipur",
+    "shortName": "IIIT SENAPATI MANIPUR",
+    "fullName": "INDIAN INSTITUTE OF INFORMATION TECHNOLOGY SENAPATI MANIPUR",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 59813
+  },
+  {
+    "slug": "iiit-sri-city-chittoor",
+    "shortName": "IIIT Sri City, Chittoor",
+    "fullName": "Indian Institute of Information Technology (IIIT), Sri City, Chittoor",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 23052
+  },
+  {
+    "slug": "iiit-surat",
+    "shortName": "IIIT Surat",
+    "fullName": "Indian Institute of Information Technology Surat",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 28141
+  },
+  {
+    "slug": "iiit-tiruchirappalli",
+    "shortName": "IIIT Tiruchirappalli",
+    "fullName": "Indian Institute of Information Technology Tiruchirappalli",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 27913
+  },
+  {
+    "slug": "iiit-una-himachal-pradesh",
+    "shortName": "IIIT Una, Himachal Pradesh",
+    "fullName": "Indian Institute of Information Technology(IIIT) Una, Himachal Pradesh",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 36689
+  },
+  {
+    "slug": "iiit-vadodara-international-campus-diu-iiitvicd",
+    "shortName": "IIIT Vadodara International Campus Diu (IIITVICD)",
+    "fullName": "Indian Institute of Information Technology, Vadodara International Campus Diu (IIITVICD)",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 46054
+  },
+  {
+    "slug": "iiit-vadodara-gujrat",
+    "shortName": "IIIT Vadodara, Gujrat",
+    "fullName": "Indian Institute of Information Technology(IIIT), Vadodara, Gujrat",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 7,
+    "topClosingRank": 31686
+  },
+  {
+    "slug": "pt-dwarka-prasad-mishra-indian-institute-of-information-technology-design-and-manufacture-jabalpur",
+    "shortName": "Pt. Dwarka Prasad Mishra Indian Institute of Information Technology, Design & Manufacture Jabalpur",
+    "fullName": "Pt. Dwarka Prasad Mishra Indian Institute of Information Technology, Design & Manufacture Jabalpur",
+    "institutionType": "IIIT",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 15371
+  },
+  {
+    "slug": "assam-university-silchar",
+    "shortName": "Assam University, Silchar",
+    "fullName": "Assam University, Silchar",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 59095
+  },
+  {
+    "slug": "birla-institute-of-technology-deoghar-off-campus",
+    "shortName": "Birla Institute of Technology, Deoghar Off-Campus",
+    "fullName": "Birla Institute of Technology, Deoghar Off-Campus",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 65006
+  },
+  {
+    "slug": "birla-institute-of-technology-mesra-ranchi",
+    "shortName": "Birla Institute of Technology, Mesra, Ranchi",
+    "fullName": "Birla Institute of Technology, Mesra, Ranchi",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 13,
+    "topClosingRank": 24247
+  },
+  {
+    "slug": "birla-institute-of-technology-patna-off-campus",
+    "shortName": "Birla Institute of Technology, Patna Off-Campus",
+    "fullName": "Birla Institute of Technology, Patna Off-Campus",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 7,
+    "topClosingRank": 59171
+  },
+  {
+    "slug": "central-institute-of-technology-kokrajar-assam",
+    "shortName": "Central institute of Technology Kokrajar, Assam",
+    "fullName": "Central institute of Technology Kokrajar, Assam",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 61422
+  },
+  {
+    "slug": "central-university-of-haryana",
+    "shortName": "Central University of Haryana",
+    "fullName": "Central University of Haryana",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 72391
+  },
+  {
+    "slug": "central-university-of-jammu",
+    "shortName": "Central University of Jammu",
+    "fullName": "Central University of Jammu",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 85026
+  },
+  {
+    "slug": "central-university-of-karnataka",
+    "shortName": "Central University of Karnataka",
+    "fullName": "Central University of Karnataka",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 63803
+  },
+  {
+    "slug": "central-university-of-punjab-bathinda",
+    "shortName": "Central University of Punjab, Bathinda",
+    "fullName": "Central University of Punjab, Bathinda",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 73747
+  },
+  {
+    "slug": "central-university-of-rajasthan-rajasthan",
+    "shortName": "Central University of Rajasthan, Rajasthan",
+    "fullName": "Central University of Rajasthan, Rajasthan",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 58353
+  },
+  {
+    "slug": "chhattisgarh-swami-vivekanada-technical-university-bhilai-csvtu-bhilai",
+    "shortName": "Chhattisgarh Swami Vivekanada Technical University, Bhilai (CSVTU Bhilai)",
+    "fullName": "Chhattisgarh Swami Vivekanada Technical University, Bhilai (CSVTU Bhilai)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 75802
+  },
+  {
+    "slug": "cu-jharkhand",
+    "shortName": "CU Jharkhand",
+    "fullName": "CU Jharkhand",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 80383
+  },
+  {
+    "slug": "gati-shakti-vishwavidyalaya-vadodara",
+    "shortName": "Gati Shakti Vishwavidyalaya, Vadodara",
+    "fullName": "Gati Shakti Vishwavidyalaya, Vadodara",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 7,
+    "topClosingRank": 61221
+  },
+  {
+    "slug": "ghani-khan-choudhary-institute-of-engineering-and-technology-malda-west-bengal",
+    "shortName": "Ghani Khan Choudhary Institute of Engineering and Technology, Malda, West Bengal",
+    "fullName": "Ghani Khan Choudhary Institute of Engineering and Technology, Malda, West Bengal",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 60668
+  },
+  {
+    "slug": "gurukula-kangri-vishwavidyalaya-haridwar",
+    "shortName": "Gurukula Kangri Vishwavidyalaya, Haridwar",
+    "fullName": "Gurukula Kangri Vishwavidyalaya, Haridwar",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 5,
+    "topClosingRank": 86028
+  },
+  {
+    "slug": "iisc-bangalore",
+    "shortName": "IISc Bangalore",
+    "fullName": "Indian Institute of Science, Bangalore",
+    "institutionType": "GFTI",
+    "exam": "JEE_ADVANCED",
+    "totalBranches": 4,
+    "topClosingRank": 743
+  },
+  {
+    "slug": "indian-institute-of-carpet-technology-bhadohi",
+    "shortName": "Indian Institute of Carpet Technology, Bhadohi",
+    "fullName": "Indian Institute of Carpet Technology, Bhadohi",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 129089
+  },
+  {
+    "slug": "indian-institute-of-handloom-technology-salem",
+    "shortName": "Indian Institute of Handloom Technology, Salem",
+    "fullName": "Indian Institute of Handloom Technology, Salem",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 128046
+  },
+  {
+    "slug": "indian-institute-of-handloom-technologyiiht-varanasi",
+    "shortName": "Indian Institute of Handloom Technology(IIHT), Varanasi",
+    "fullName": "Indian Institute of Handloom Technology(IIHT), Varanasi",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 125921
+  },
+  {
+    "slug": "institute-of-chemical-technology-mumbai-indian-oil-odisha-campus-bhubaneswar",
+    "shortName": "Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar",
+    "fullName": "Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 63876
+  },
+  {
+    "slug": "institute-of-engineering-and-technology-dr-h-s-gour-university-sagar-a-central-university",
+    "shortName": "Institute of Engineering and Technology, Dr. H. S. Gour University. Sagar (A Central University)",
+    "fullName": "Institute of Engineering and Technology, Dr. H. S. Gour University. Sagar (A Central University)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 84762
+  },
+  {
+    "slug": "institute-of-infrastructure-technology-research-and-management-ahmedabad",
+    "shortName": "Institute of Infrastructure, Technology, Research and Management-Ahmedabad",
+    "fullName": "Institute of Infrastructure, Technology, Research and Management-Ahmedabad",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 55074
+  },
+  {
+    "slug": "international-institute-of-information-technology-bhubaneswar",
+    "shortName": "International Institute of Information Technology, Bhubaneswar",
+    "fullName": "International Institute of Information Technology, Bhubaneswar",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 43248
+  },
+  {
+    "slug": "international-institute-of-information-technology-naya-raipur",
+    "shortName": "International Institute of Information Technology, Naya Raipur",
+    "fullName": "International Institute of Information Technology, Naya Raipur",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 20333
+  },
+  {
+    "slug": "islamic-university-of-science-and-technology-kashmir",
+    "shortName": "Islamic University of Science and Technology Kashmir",
+    "fullName": "Islamic University of Science and Technology Kashmir",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 1224
+  },
+  {
+    "slug": "jk-institute-of-applied-physics-and-technology-department-of-electronics-and-communication-university-of-allahabad--allahabad",
+    "shortName": "J.K. Institute of Applied Physics & Technology, Department of Electronics & Communication, University of Allahabad- Allahabad",
+    "fullName": "J.K. Institute of Applied Physics & Technology, Department of Electronics & Communication, University of Allahabad- Allahabad",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 58569
+  },
+  {
+    "slug": "jawaharlal-nehru-university-delhi",
+    "shortName": "Jawaharlal Nehru University, Delhi",
+    "fullName": "Jawaharlal Nehru University, Delhi",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 36117
+  },
+  {
+    "slug": "mizoram-university-aizawl",
+    "shortName": "Mizoram University, Aizawl",
+    "fullName": "Mizoram University, Aizawl",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 1011
+  },
+  {
+    "slug": "national-institute-of-advanced-manufacturing-technology-ranchi",
+    "shortName": "National Institute of Advanced Manufacturing Technology, Ranchi",
+    "fullName": "National Institute of Advanced Manufacturing Technology, Ranchi",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 57205
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-agartala",
+    "shortName": "National Institute of Electronics and Information Technology, Agartala",
+    "fullName": "National Institute of Electronics and Information Technology, Agartala",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 76333
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-aizawl",
+    "shortName": "National Institute of Electronics and Information Technology, Aizawl",
+    "fullName": "National Institute of Electronics and Information Technology, Aizawl",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 75595
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-ajmer-rajasthan",
+    "shortName": "National Institute of Electronics and Information Technology, Ajmer (Rajasthan)",
+    "fullName": "National Institute of Electronics and Information Technology, Ajmer (Rajasthan)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 73128
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-aurangabad-maharashtra",
+    "shortName": "National Institute of Electronics and Information Technology, Aurangabad (Maharashtra)",
+    "fullName": "National Institute of Electronics and Information Technology, Aurangabad (Maharashtra)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 62469
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-calicut",
+    "shortName": "National Institute of Electronics and Information Technology, Calicut",
+    "fullName": "National Institute of Electronics and Information Technology, Calicut",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 21373
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-gorakhpur-up",
+    "shortName": "National Institute of Electronics and Information Technology, Gorakhpur (UP)",
+    "fullName": "National Institute of Electronics and Information Technology, Gorakhpur (UP)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 74399
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-imphal",
+    "shortName": "National Institute of Electronics and Information Technology, Imphal",
+    "fullName": "National Institute of Electronics and Information Technology, Imphal",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 92700
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-kohima",
+    "shortName": "National Institute of Electronics and Information Technology, Kohima",
+    "fullName": "National Institute of Electronics and Information Technology, Kohima",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 93333
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-patna-bihar",
+    "shortName": "National Institute of Electronics and Information Technology, Patna (Bihar)",
+    "fullName": "National Institute of Electronics and Information Technology, Patna (Bihar)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 68926
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-ropar-punjab",
+    "shortName": "National Institute of Electronics and Information Technology, Ropar (Punjab)",
+    "fullName": "National Institute of Electronics and Information Technology, Ropar (Punjab)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 59645
+  },
+  {
+    "slug": "national-institute-of-electronics-and-information-technology-srinagar",
+    "shortName": "National Institute of Electronics and Information Technology, Srinagar",
+    "fullName": "National Institute of Electronics and Information Technology, Srinagar",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 71718
+  },
+  {
+    "slug": "national-institute-of-food-technology-entrepreneurship-and-management-kundli",
+    "shortName": "National Institute of Food Technology Entrepreneurship and Management, Kundli",
+    "fullName": "National Institute of Food Technology Entrepreneurship and Management, Kundli",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 125974
+  },
+  {
+    "slug": "national-institute-of-food-technology-entrepreneurship-and-management-thanjavur",
+    "shortName": "National Institute of Food Technology Entrepreneurship and Management, Thanjavur",
+    "fullName": "National Institute of Food Technology Entrepreneurship and Management, Thanjavur",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 1,
+    "topClosingRank": 99004
+  },
+  {
+    "slug": "national-institute-of-technical-teachers-training-and-research-bhopal",
+    "shortName": "National Institute of Technical Teachers Training and Research Bhopal",
+    "fullName": "National Institute of Technical Teachers Training and Research Bhopal",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 7,
+    "topClosingRank": 60304
+  },
+  {
+    "slug": "north-eastern-regional-institute-of-science-and-technology-nirjuli-791109-itanagararunachal-pradesh",
+    "shortName": "North Eastern Regional Institute of Science and Technology, Nirjuli-791109 (Itanagar),Arunachal Pradesh",
+    "fullName": "North Eastern Regional Institute of Science and Technology, Nirjuli-791109 (Itanagar),Arunachal Pradesh",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 6,
+    "topClosingRank": 69130
+  },
+  {
+    "slug": "north-eastern-hill-university-shillong",
+    "shortName": "North-Eastern Hill University, Shillong",
+    "fullName": "North-Eastern Hill University, Shillong",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 4,
+    "topClosingRank": 94055
+  },
+  {
+    "slug": "puducherry-technological-university-puducherry",
+    "shortName": "Puducherry Technological University, Puducherry",
+    "fullName": "Puducherry Technological University, Puducherry",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 10,
+    "topClosingRank": 62405
+  },
+  {
+    "slug": "punjab-engineering-college-chandigarh",
+    "shortName": "Punjab Engineering College, Chandigarh",
+    "fullName": "Punjab Engineering College, Chandigarh",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 12,
+    "topClosingRank": 15088
+  },
+  {
+    "slug": "rajiv-gandhi-national-aviation-university-fursatganj-amethi-up",
+    "shortName": "Rajiv Gandhi National Aviation University, Fursatganj, Amethi (UP)",
+    "fullName": "Rajiv Gandhi National Aviation University, Fursatganj, Amethi (UP)",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 3,
+    "topClosingRank": 64150
+  },
+  {
+    "slug": "sant-longowal-institute-of-engineering-and-technology",
+    "shortName": "Sant Longowal Institute of Engineering and Technology",
+    "fullName": "Sant Longowal Institute of Engineering and Technology",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 16,
+    "topClosingRank": 68425
+  },
+  {
+    "slug": "school-of-engineering-tezpur-university-napaam-tezpur",
+    "shortName": "School of Engineering, Tezpur University, Napaam, Tezpur",
+    "fullName": "School of Engineering, Tezpur University, Napaam, Tezpur",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 13,
+    "topClosingRank": 62535
+  },
+  {
+    "slug": "school-of-planning-and-architecture-bhopal",
+    "shortName": "School of Planning & Architecture, Bhopal",
+    "fullName": "School of Planning & Architecture, Bhopal",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 417
+  },
+  {
+    "slug": "school-of-planning-and-architecture-new-delhi",
+    "shortName": "School of Planning & Architecture, New Delhi",
+    "fullName": "School of Planning & Architecture, New Delhi",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 153
+  },
+  {
+    "slug": "school-of-planning-and-architecture-vijayawada",
+    "shortName": "School of Planning & Architecture: Vijayawada",
+    "fullName": "School of Planning & Architecture: Vijayawada",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 474
+  },
+  {
+    "slug": "school-of-studies-of-engineering-and-technology-guru-ghasidas-vishwavidyalaya-bilaspur",
+    "shortName": "School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur",
+    "fullName": "School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 10,
+    "topClosingRank": 81882
+  },
+  {
+    "slug": "shri-g-s-institute-of-technology-and-science-indore",
+    "shortName": "Shri G. S. Institute of Technology and Science Indore",
+    "fullName": "Shri G. S. Institute of Technology and Science Indore",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 9,
+    "topClosingRank": 35055
+  },
+  {
+    "slug": "shri-mata-vaishno-devi-university-katra-jammu-and-kashmir",
+    "shortName": "Shri Mata Vaishno Devi University, Katra, Jammu & Kashmir",
+    "fullName": "Shri Mata Vaishno Devi University, Katra, Jammu & Kashmir",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 11,
+    "topClosingRank": 970
+  },
+  {
+    "slug": "university-of-hyderabad",
+    "shortName": "University of Hyderabad",
+    "fullName": "University of Hyderabad",
+    "institutionType": "GFTI",
+    "exam": "JEE_MAIN",
+    "totalBranches": 2,
+    "topClosingRank": 36354
+  }
+]

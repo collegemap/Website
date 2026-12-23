@@ -208,7 +208,7 @@ const ResourcesPage = () => {
       <Helmet>
         <title>JEE Study Resources | Notes, PYQs & Practice Papers by IITians — CollegeMap</title>
         <meta name="description" content="Access free JEE study resources curated by IITians" />
-        <link rel="canonical" href="https://collegemap.in/Resources" />
+        <link rel="canonical" href="https://collegemap.in/resources" />
       </Helmet>
       <motion.div
         className="resources-header"

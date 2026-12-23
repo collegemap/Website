@@ -78,11 +78,51 @@ export default function BlogList() {
   return (
     <div className="blog-page">
       <Helmet>
-        <title>Blog | CollegeMap — Insights for JEE & College Admissions</title>
+        <title>JEE & College Admission Blog | CollegeMap</title>
         <meta
           name="description"
-          content="Read the latest articles on JEE preparation, IIT admissions, branch selection, and career guidance from the CollegeMap team."
+          content="Read expert articles on JEE Main & Advanced preparation, JoSAA and CSAB counseling, college cutoffs, and branch selection by IITians."
         />
+        <link rel="canonical" href="https://collegemap.in/blog" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="JEE & College Admission Blog | CollegeMap" />
+        <meta
+          property="og:description"
+          content="Read expert articles on JEE Main & Advanced preparation, JoSAA and CSAB counseling, college cutoffs, and branch selection by IITians."
+        />
+        <meta property="og:url" content="https://collegemap.in/blog" />
+        <meta property="og:image" content="https://collegemap.in/main_banner.png" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="JEE & College Admission Blog | CollegeMap" />
+        <meta
+          name="twitter:description"
+          content="Read expert articles on JEE Main & Advanced preparation, JoSAA and CSAB counseling, college cutoffs, and branch selection by IITians."
+        />
+        <meta name="twitter:image" content="https://collegemap.in/main_banner.png" />
+
+        {/* JSON-LD CollectionPage / Blog Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "JEE & College Admission Blog | CollegeMap",
+            "description": "Read expert articles on JEE Main & Advanced preparation, JoSAA and CSAB counseling, college cutoffs, and branch selection by IITians.",
+            "url": "https://collegemap.in/blog",
+            "publisher": {
+              "@type": "Organization",
+              "name": "CollegeMap",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://collegemap.in/logo512.png"
+              }
+            }
+          })}
+        </script>
       </Helmet>
 
       {/* Grid */}

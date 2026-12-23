@@ -49,7 +49,7 @@ const CompareSection = () => {
           </div>
         </div>
 
-        <Link className="home2-btn home2-btn-accent home2-btn-auto" to="/BranchComparision">
+        <Link className="home2-btn home2-btn-accent home2-btn-auto" to="/branch-comparison">
           Try now for free
         </Link>
       </div>

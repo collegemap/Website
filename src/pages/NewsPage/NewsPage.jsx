@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import './NewsPage.scss';
 import { collegemapApiUrl } from '../../collegemapApiOrigin';
@@ -68,6 +69,11 @@ const NewsPage = () => {
 
   return (
     <div className="nta-news-page">
+      <Helmet>
+        <title>NTA News & JEE Exam Updates | Live Official Notifications — CollegeMap</title>
+        <meta name="description" content="Stay updated with live official notifications and circulars from NTA for JEE Main, JEE Advanced, admit cards, exam dates, and answer keys." />
+        <link rel="canonical" href="https://collegemap.in/news" />
+      </Helmet>
       <motion.div 
         className="news-header"
         initial={{ opacity: 0, y: -20 }}

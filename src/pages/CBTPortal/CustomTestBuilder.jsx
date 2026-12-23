@@ -15,6 +15,7 @@ import {
 import { useUserProfile } from '../../context/UserProfileContext';
 import './CustomTestBuilder.scss';
 import { buildQuestionPool, filterQuestions, getAvailableCounts, generateCustomTest } from './customTestGenerator';
+import Seo from '../../components/Seo/Seo';
 
 const CustomTestBuilder = () => {
   const navigate = useNavigate();
@@ -267,6 +268,12 @@ const CustomTestBuilder = () => {
 
   return (
     <div className="custom-test-builder">
+      <Seo
+        title="Custom Test Builder | CollegeMap"
+        description="Create custom JEE practice tests by subject, chapter, and difficulty."
+        path="/jee-mock-tests/custom"
+        noindex
+      />
       {/* Header */}
       <motion.div
         className="builder-header"
@@ -275,7 +282,7 @@ const CustomTestBuilder = () => {
         transition={{ duration: 0.5 }}
       >
         <div className="header-nav">
-          <button className="back-button" onClick={() => navigate('/practice-mock-tests')}>
+          <button className="back-button" onClick={() => navigate('/jee-mock-tests')}>
             ← Back to CBT Portal
           </button>
         </div>

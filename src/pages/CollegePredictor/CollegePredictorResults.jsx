@@ -4,6 +4,7 @@ import './CollegePredictorResults.scss';
 import { BRANCH_PRESETS } from './branchPresets';
 import { MAX_PREDICTOR_RESULTS, resolveCategoryFilters } from './predictorFilter';
 import { sanitizePredictorLine } from './displaySanitize';
+import Seo from '../../components/Seo/Seo';
 
 const STORAGE_KEY = 'college_predictor_last';
 
@@ -75,7 +76,7 @@ export default function CollegePredictorResults() {
       <div className="cpr-page">
         <div className="cpr-empty">
           <p>No prediction yet.</p>
-          <Link to="/CollegePredictor" className="cpr-btn-primary">
+          <Link to="/college-predictor" className="cpr-btn-primary">
             Go to predictor
           </Link>
         </div>
@@ -105,8 +106,14 @@ export default function CollegePredictorResults() {
 
   return (
     <div className="cpr-page">
+      <Seo
+        title="College Predictor Results | CollegeMap"
+        description="Personalized college and branch predictions based on your JEE rank and category."
+        path="/college-predictor/results"
+        noindex
+      />
       <div className="cpr-shell">
-        <button type="button" className="cpr-back" onClick={() => navigate('/CollegePredictor/tool')}>
+        <button type="button" className="cpr-back" onClick={() => navigate('/college-predictor/tool')}>
           ← Edit inputs
         </button>
 

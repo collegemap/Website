@@ -892,4 +892,21 @@
       }
     }
   }
+
+  .cbt-body-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .cbt-body-main {
+    min-width: 0;
+  }
+
+  @media (max-width: 1039px) {
+    .cbt-body-shell {
+      grid-template-columns: 1fr;
+    }
+  }
 }

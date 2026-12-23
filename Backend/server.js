@@ -8,6 +8,7 @@ const { scrapeNTAUpdates } = require('./scraper');
 const { parseNTARSS } = require('./rssParser');
 const { registerBranchIntelRoutes } = require('./branchIntel');
 const { registerDailyTargetRoutes } = require('./dailyTargetRoutes');
+const { registerCBTRoutes } = require('./cbtRoutes');
 const Razorpay = require('razorpay');
 const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
@@ -108,6 +109,7 @@ app.use(express.json({ limit: '10mb' }));
 
 registerBranchIntelRoutes(app);
 registerDailyTargetRoutes(app);
+registerCBTRoutes(app);
 
 // Razorpay Payment Routes
 app.post("/order", async (req, res) => {
@@ -299,13 +301,14 @@ app.get("/api/tti/check-payment/:paymentId", async (req, res) => {
 
 // ─── Leaderboard & Daily Target Routes ─────────────────────────────────────────
 
-// GET /api/leaderboard (supports ?type=... and x-user-email header)
+// GET /api/leaderboard (supports rolling 7D weekly and 30D monthly)
 app.get('/api/leaderboard', async (req, res) => {
   try {
     const type = String(req.query.type || 'daily').toLowerCase();
     const userEmail = (
       req.headers['x-user-email'] ||
       req.query.email ||
+      req.query.userEmail ||
       ''
     ).toString().toLowerCase().trim();
 
@@ -315,34 +318,128 @@ app.get('/api/leaderboard', async (req, res) => {
     let userRank = null;
 
     if (supabase) {
-      // 1. First attempt: check dedicated 'jee_daily_submissions' table
       const { data: jdsData, error: jdsError } = await supabase
         .from('jee_daily_submissions')
         .select('*')
-        .order('score', { ascending: false })
-        .limit(100);
+        .limit(5000);
 
       if (!jdsError && jdsData && jdsData.length > 0) {
-        leaderboardData = jdsData.map((item, index) => {
-          const email = (item.user_email || item.email || '').toLowerCase();
-          const name = item.user_name || item.name || email.split('@')[0] || 'Student';
-          const acc = Number(item.accuracy ?? item.percentage ?? 0);
-          return {
-            rank: index + 1,
-            user_email: email,
-            email,
-            user_name: name,
-            name,
-            score: Number(item.score ?? item.total_marks ?? 0),
-            accuracy: acc,
-            percentage: acc,
-            streak: Number(item.streak || 1),
-            time_taken_seconds: Number(item.time_taken_seconds || 0),
-            submitted_at: item.submitted_at
-          };
+        const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+        const thirtyDaysAgoMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+        const todayIST = new Date().toISOString().split('T')[0];
+
+        const normalizeDateStrLocal = (val) => {
+          if (!val) return null;
+          const s = String(val).trim();
+          if (s.includes('T')) return s.split('T')[0];
+          if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) {
+            const [y, m, d] = s.split('-').map(Number);
+            return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          }
+          if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) {
+            let [part1, part2, y] = s.split('/').map(Number);
+            let m = part1, d = part2;
+            if (part1 > 12 && part2 <= 12) { d = part1; m = part2; }
+            return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          }
+          const p = Date.parse(s);
+          if (!isNaN(p)) return new Date(p).toISOString().split('T')[0];
+          return s;
+        };
+
+        const filtered = jdsData.filter(r => {
+          const normDate = normalizeDateStrLocal(r.target_date);
+          if (type === 'daily') {
+            return normDate === todayIST;
+          }
+          const targetTime = normDate ? new Date(normDate + 'T00:00:00Z').getTime() : NaN;
+          const subTime = r.submitted_at ? new Date(r.submitted_at).getTime() : (r.created_at ? new Date(r.created_at).getTime() : NaN);
+          const effectiveTime = !isNaN(subTime) ? subTime : targetTime;
+
+          if (type === 'weekly') {
+            return !isNaN(effectiveTime) && effectiveTime >= sevenDaysAgoMs;
+          }
+          if (type === 'monthly') {
+            return !isNaN(effectiveTime) && effectiveTime >= thirtyDaysAgoMs;
+          }
+          return true;
         });
-      } else {
-        // 2. Second attempt: fallback to 'test_results'
+
+        if (type === 'daily') {
+          leaderboardData = filtered.map(r => {
+            const email = (r.user_email || r.email || '').toLowerCase();
+            const name = r.user_name || r.name || email.split('@')[0] || 'Student';
+            const acc = Number(r.accuracy ?? r.percentage ?? 0);
+            return {
+              user_email: email,
+              email,
+              user_name: name,
+              name,
+              score: Number(r.score ?? r.total_marks ?? 0),
+              accuracy: acc,
+              percentage: acc,
+              streak: Number(r.streak || 1),
+              time_taken_seconds: Number(r.time_taken_seconds || 0),
+              submitted_at: r.submitted_at
+            };
+          }).sort((a, b) => b.score !== a.score ? b.score - a.score : a.time_taken_seconds - b.time_taken_seconds)
+            .map((item, index) => ({ rank: index + 1, ...item }));
+        } else {
+          // Rolling 7D / 30D aggregated
+          const userMap = new Map();
+          filtered.forEach(r => {
+            const email = (r.user_email || r.email || '').toLowerCase();
+            if (!email) return;
+            if (!userMap.has(email)) {
+              userMap.set(email, {
+                user_email: email,
+                email,
+                user_name: r.user_name || r.name || email.split('@')[0] || 'Student',
+                name: r.user_name || r.name || email.split('@')[0] || 'Student',
+                score: 0,
+                totalAccuracySum: 0,
+                totalTimeSeconds: 0,
+                attemptsCount: 0,
+                streak: Number(r.streak || 1),
+                datesSeen: new Set()
+              });
+            }
+            const record = userMap.get(email);
+            const dateKey = normalizeDateStrLocal(r.target_date) || r.submitted_at || r.created_at;
+            if (dateKey && record.datesSeen.has(dateKey)) return;
+            if (dateKey) record.datesSeen.add(dateKey);
+
+            record.score += Number(r.score ?? r.total_marks ?? 0);
+            record.totalAccuracySum += Number(r.accuracy ?? r.percentage ?? 0);
+            record.totalTimeSeconds += Number(r.time_taken_seconds || 0);
+            record.attemptsCount += 1;
+            if (r.streak && Number(r.streak) > record.streak) {
+              record.streak = Number(r.streak);
+            }
+            if (r.user_name && r.user_name.trim() && !r.user_name.includes('@')) {
+              record.user_name = r.user_name;
+              record.name = r.user_name;
+            }
+          });
+
+          leaderboardData = Array.from(userMap.values()).map(u => ({
+            user_email: u.user_email,
+            email: u.email,
+            user_name: u.user_name,
+            name: u.name,
+            score: u.score,
+            accuracy: u.attemptsCount > 0 ? parseFloat((u.totalAccuracySum / u.attemptsCount).toFixed(1)) : 0,
+            percentage: u.attemptsCount > 0 ? parseFloat((u.totalAccuracySum / u.attemptsCount).toFixed(1)) : 0,
+            time_taken_seconds: Math.round(u.totalTimeSeconds / u.attemptsCount),
+            streak: Math.max(u.streak, u.attemptsCount),
+            attemptsCount: u.attemptsCount
+          })).sort((a, b) => b.score !== a.score ? b.score - a.score : a.time_taken_seconds - b.time_taken_seconds)
+            .map((item, index) => ({ rank: index + 1, ...item }));
+        }
+      }
+
+      // Fallback to test_results only if jee_daily_submissions is completely empty
+      if (leaderboardData.length === 0) {
         const { data: trData, error: trError } = await supabase
           .from('test_results')
           .select('user_email, total_marks, percentage, test_title, completed_at')
@@ -402,14 +499,13 @@ app.get('/api/leaderboard', async (req, res) => {
       currentUserRank: userRank
     });
   } catch (err) {
-    console.error('[Leaderboard] GET error:', err);
-    return res.status(200).json({
-      success: true,
-      type: req.query.type || 'daily',
+    console.error('[Leaderboard] Global error:', err);
+    return res.status(500).json({
+      success: false,
+      error: 'Failed to fetch leaderboard',
+      details: err.message,
       leaderboard: [],
-      data: [],
-      userRank: null,
-      message: 'Leaderboard temporarily unavailable'
+      data: []
     });
   }
 });

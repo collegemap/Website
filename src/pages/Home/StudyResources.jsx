@@ -1,14 +1,12 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const StudyResources = () => {
-  const navigate = useNavigate();
-
   return (
     <section className="study-resources">
       <div className="container">
         <h2 className="section-title">Study Resources</h2>
-        <p className="section-subtitle">Top quality resources for <strong>free</strong>,curated by <strong>IITians</strong></p>
+        <p className="section-subtitle">Top quality resources for <strong>free</strong>, curated by <strong>IITians</strong></p>
         <div className="batches-grid">
           
           <div className="batch-card resource-card-1">
@@ -22,7 +20,7 @@ const StudyResources = () => {
                 <li>✓ Strategic guidance resources</li>
                 <li>✓ and much more...</li>
               </ul>
-              <button className="batch-btn primary" onClick={() => navigate('/resources')}>Get TOP material</button>
+              <Link className="batch-btn primary" style={{ display: 'inline-block', textAlign: 'center', textDecoration: 'none' }} to="/resources">Get TOP material</Link>
             </div>
           </div>
 
@@ -36,7 +34,7 @@ const StudyResources = () => {
                 <li>✓ Important formulas and diagrams</li>
                 <li>✓ Mains to advanced level</li>
               </ul>
-              <button className="batch-btn primary" onClick={() => navigate('/resources')}>FREE Short Notes</button>
+              <Link className="batch-btn primary" style={{ display: 'inline-block', textAlign: 'center', textDecoration: 'none' }} to="/resources">FREE Short Notes</Link>
             </div>
           </div>
 
@@ -50,7 +48,7 @@ const StudyResources = () => {
                 <li>✓ Full coverage of every chapter</li>
                 <li>✓ Regular updates</li>
               </ul>
-              <button className="batch-btn primary" onClick={() => navigate('/resources')}>Start Practicing</button>
+              <Link className="batch-btn primary" style={{ display: 'inline-block', textAlign: 'center', textDecoration: 'none' }} to="/resources">Start Practicing</Link>
             </div>
           </div>
 

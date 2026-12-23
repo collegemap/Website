@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import './TestResults.scss';
 import { downloadTestAnalysisPDF } from './pdfGenerator';
-import { resolveImageUrl } from './testLoader';
+import { resolveImageUrl, formatCleanAnswer } from './testLoader';
+import QuestionHintWidget from './QuestionHintWidget';
+import MathRenderer from './MathRenderer';
 
 const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) => {
   const navigate = useNavigate();
@@ -244,6 +246,44 @@ const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) =>
           </div>
         </div>
 
+        {/* AI Hints Callout Banner */}
+        <div 
+          className="hints-callout-banner" 
+          onClick={() => setShowBreakdown(true)} 
+          style={{ 
+            cursor: 'pointer', 
+            background: 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)', 
+            border: '1.5px solid #10b981', 
+            borderRadius: '12px', 
+            padding: '16px 20px', 
+            margin: '24px 0', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'space-between', 
+            flexWrap: 'wrap',
+            gap: '12px' 
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{ fontSize: '1.8rem' }}>💡</span>
+            <div>
+              <strong style={{ color: '#065f46', fontSize: '1.05rem', display: 'block' }}>
+                AI powered Test Analysis
+              </strong>
+              <span style={{ color: '#047857', fontSize: '0.9rem' }}>
+                Click below to view question-by-question concepts, formulas, and full step-by-step solutions.
+              </span>
+            </div>
+          </div>
+          <button 
+            className="action-button breakdown" 
+            style={{ margin: 0, whiteSpace: 'nowrap', backgroundColor: '#059669', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}
+            onClick={(e) => { e.stopPropagation(); setShowBreakdown(true); }}
+          >
+            Review Questions with Hints →
+          </button>
+        </div>
+
         <div className="results-actions">
           <button
             className="action-button download-pdf"
@@ -255,7 +295,7 @@ const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) =>
             className="action-button breakdown"
             onClick={() => setShowBreakdown(true)}
           >
-            View Question Breakdown
+            💡 View Question Breakdown &amp; AI Hints
           </button>
           <button
             className="action-button dashboard"
@@ -265,7 +305,7 @@ const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) =>
           </button>
           <button
             className="action-button primary"
-            onClick={() => navigate('/practice-mock-tests')}
+            onClick={() => navigate('/jee-mock-tests')}
           >
             Take Another Test
           </button>
@@ -361,10 +401,16 @@ const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) =>
                     )}
 
                     <div className="question-text-breakdown">
-                      {question.questionText}
+                      <MathRenderer text={question.questionText} />
                     </div>
 
-                    {question.questionType !== 'integer' && question.options && (
+                    {/* Display options breakdown only when options contain meaningful distinct text */}
+                    {question.questionType !== 'integer' && question.options && question.options.some(opt => 
+                      opt.optionText && 
+                      opt.optionText.trim() !== '' && 
+                      opt.optionText.trim().toLowerCase() !== 'undefined' && 
+                      opt.optionText.trim().toLowerCase() !== (opt.optionId || '').toLowerCase()
+                    ) && (
                       <div className="options-breakdown">
                         {question.options.map((option) => (
                           <div key={option.optionKey || option.optionId} className="option-item">
@@ -378,15 +424,18 @@ const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) =>
                       <div className="answer-row">
                         <span className="answer-label">Your Answer:</span>
                         <span className={`answer-value ${question.isCorrect ? 'correct' : question.userAnswer !== 'Not Attempted' ? 'incorrect' : 'unattempted'}`}>
-                          {question.userAnswer}
+                          {formatCleanAnswer(question.userAnswer, question.questionType)}
                         </span>
                       </div>
                       <div className="answer-row">
                         <span className="answer-label">Correct Answer:</span>
                         <span className="answer-value correct-answer">
-                          {question.questionType === 'integer' 
-                            ? (question.correctAnswer || question.correctIntegerAnswer || 'N/A')
-                            : (question.correctAnswer || 'N/A')}
+                          {formatCleanAnswer(
+                            question.questionType === 'integer'
+                              ? (question.correctIntegerAnswer ?? question.correctAnswer)
+                              : (question.correctAnswer || question.correctAnswerKeys),
+                            question.questionType
+                          )}
                         </span>
                       </div>
                       <div className="answer-row">
@@ -396,6 +445,8 @@ const TestResults = ({ results, testData, imageUrls = {}, userProfile = {} }) =>
                         </span>
                       </div>
                     </div>
+
+                    <QuestionHintWidget question={question} testId={testData?.paperId || results?.testId} />
                   </div>
                 ))}
               </div>

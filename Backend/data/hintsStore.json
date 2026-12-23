@@ -1,0 +1,123 @@
+{
+  "jeemain20241stfebshift1_physics_1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Physics",
+    "questionNumber": "1",
+    "questionId": "physics-1",
+    "conceptHint": "Conservation of Linear Momentum applies when no net external horizontal force acts on the system ($F_{ext} = 0$).",
+    "setupHint": "Equate total initial momentum to total final momentum: $m_1 v_1 + m_2 v_2 = (m_1 + m_2) V$. Take direction to the right as positive.",
+    "mistakeDiagnosis": "Students often forget the negative sign for velocities moving in opposite directions or fail to account for kinetic energy loss in inelastic collisions.",
+    "solution": "Step 1: System consists of block A (mass m) and block B (mass 2m).\nStep 2: Since surface is frictionless, P_initial = P_final.\nStep 3: m(v) + 2m(0) = (3m)V_f => V_f = v/3.",
+    "updatedAt": "2026-10-31T17:01:14.383Z"
+  },
+  "jeemain20241stfebshift1_1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Mathematics",
+    "questionNumber": "1",
+    "questionId": "maths-1",
+    "conceptHint": "Use Definite Integral properties: King's Property $\\int_a^b f(x) dx = \\int_a^b f(a + b - x) dx$.",
+    "setupHint": "Let $I = \\int_0^{\\pi/2} \\frac{\\sin^n(x)}{\\sin^n(x) + \\cos^n(x)} dx$. Apply King's property and add $I + I = 2I$.",
+    "mistakeDiagnosis": "Attempting substitution or integration by parts directly without simplifying with definite integral symmetry.",
+    "solution": "Step 1: $I = \\int_0^{\\pi/2} \\frac{\\sin(x)}{\\sin(x) + \\cos(x)} dx$.\nStep 2: $I = \\int_0^{\\pi/2} \\frac{\\cos(x)}{\\cos(x) + \\sin(x)} dx$.\nStep 3: $2I = \\int_0^{\\pi/2} 1 dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "physics1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Physics",
+    "questionNumber": "1",
+    "questionId": "physics-1",
+    "conceptHint": "Conservation of Linear Momentum applies when no net external horizontal force acts on the system ($F_{ext} = 0$).",
+    "setupHint": "Equate total initial momentum to total final momentum: $m_1 v_1 + m_2 v_2 = (m_1 + m_2) V$. Take direction to the right as positive.",
+    "mistakeDiagnosis": "Students often forget the negative sign for velocities moving in opposite directions or fail to account for kinetic energy loss in inelastic collisions.",
+    "solution": "Step 1: System consists of block A (mass m) and block B (mass 2m).\nStep 2: Since surface is frictionless, P_initial = P_final.\nStep 3: m(v) + 2m(0) = (3m)V_f => V_f = v/3.",
+    "updatedAt": "2026-10-31T17:01:14.383Z"
+  },
+  "jeemain20241stfebshift1_chemistry_1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Chemistry",
+    "questionNumber": "1",
+    "questionId": "chemistry-1",
+    "conceptHint": "Recall Coordination Chemistry: Crystal Field Splitting Energy (CFSE) and spectrochemical series (strong field vs weak field ligands).",
+    "setupHint": "Determine the oxidation state of the central metal atom. Count the d-electrons and write the $t_{2g}$ and $e_g$ electronic distribution.",
+    "mistakeDiagnosis": "Assuming pairing occurs with weak field ligands like halides, or miscalculating the oxidation state when neutral ligands are involved.",
+    "solution": "Step 1: Metal is Fe in +3 oxidation state (d5).\nStep 2: CN- is a strong field ligand, forcing pairing.\nStep 3: Configuration is t2g^5 eg^0 with 1 unpaired electron.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "chemistry1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Chemistry",
+    "questionNumber": "1",
+    "questionId": "chemistry-1",
+    "conceptHint": "Recall Coordination Chemistry: Crystal Field Splitting Energy (CFSE) and spectrochemical series (strong field vs weak field ligands).",
+    "setupHint": "Determine the oxidation state of the central metal atom. Count the d-electrons and write the $t_{2g}$ and $e_g$ electronic distribution.",
+    "mistakeDiagnosis": "Assuming pairing occurs with weak field ligands like halides, or miscalculating the oxidation state when neutral ligands are involved.",
+    "solution": "Step 1: Metal is Fe in +3 oxidation state (d5).\nStep 2: CN- is a strong field ligand, forcing pairing.\nStep 3: Configuration is t2g^5 eg^0 with 1 unpaired electron.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "jeemain20241stfebshift1_mathematics_1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Mathematics",
+    "questionNumber": "1",
+    "questionId": "maths-1",
+    "conceptHint": "Use Definite Integral properties: King's Property $\\int_a^b f(x) dx = \\int_a^b f(a + b - x) dx$.",
+    "setupHint": "Let $I = \\int_0^{\\pi/2} \\frac{\\sin^n(x)}{\\sin^n(x) + \\cos^n(x)} dx$. Apply King's property and add $I + I = 2I$.",
+    "mistakeDiagnosis": "Attempting substitution or integration by parts directly without simplifying with definite integral symmetry.",
+    "solution": "Step 1: $I = \\int_0^{\\pi/2} \\frac{\\sin(x)}{\\sin(x) + \\cos(x)} dx$.\nStep 2: $I = \\int_0^{\\pi/2} \\frac{\\cos(x)}{\\cos(x) + \\sin(x)} dx$.\nStep 3: $2I = \\int_0^{\\pi/2} 1 dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "maths1": {
+    "paperId": "jee-main-2024-1st-feb-shift-1",
+    "subject": "Mathematics",
+    "questionNumber": "1",
+    "questionId": "maths-1",
+    "conceptHint": "Use Definite Integral properties: King's Property $\\int_a^b f(x) dx = \\int_a^b f(a + b - x) dx$.",
+    "setupHint": "Let $I = \\int_0^{\\pi/2} \\frac{\\sin^n(x)}{\\sin^n(x) + \\cos^n(x)} dx$. Apply King's property and add $I + I = 2I$.",
+    "mistakeDiagnosis": "Attempting substitution or integration by parts directly without simplifying with definite integral symmetry.",
+    "solution": "Step 1: $I = \\int_0^{\\pi/2} \\frac{\\sin(x)}{\\sin(x) + \\cos(x)} dx$.\nStep 2: $I = \\int_0^{\\pi/2} \\frac{\\cos(x)}{\\cos(x) + \\sin(x)} dx$.\nStep 3: $2I = \\int_0^{\\pi/2} 1 dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "*_physics_2": {
+    "paperId": "*",
+    "subject": "Physics",
+    "questionNumber": "2",
+    "questionId": "physics-2",
+    "conceptHint": "Work-Energy Theorem: Net work done by all forces equals change in kinetic energy: $W_{net} = \\Delta K$.",
+    "setupHint": "Identify non-conservative work: $W_{nc} = \\Delta E_{mechanical} = (K_f + U_f) - (K_i + U_i)$.",
+    "mistakeDiagnosis": "Forgetting that friction always dissipates mechanical energy ($W_{friction} < 0$).",
+    "solution": "Step 1: $W_f = -\\mu mg d$.\nStep 2: $\\frac{1}{2}mv^2 - \\mu mg d = 0$.\nStep 3: $d = \\frac{v^2}{2\\mu g}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "*_2": {
+    "paperId": "*",
+    "subject": "Physics",
+    "questionNumber": "2",
+    "questionId": "physics-2",
+    "conceptHint": "Work-Energy Theorem: Net work done by all forces equals change in kinetic energy: $W_{net} = \\Delta K$.",
+    "setupHint": "Identify non-conservative work: $W_{nc} = \\Delta E_{mechanical} = (K_f + U_f) - (K_i + U_i)$.",
+    "mistakeDiagnosis": "Forgetting that friction always dissipates mechanical energy ($W_{friction} < 0$).",
+    "solution": "Step 1: $W_f = -\\mu mg d$.\nStep 2: $\\frac{1}{2}mv^2 - \\mu mg d = 0$.\nStep 3: $d = \\frac{v^2}{2\\mu g}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "physics2": {
+    "paperId": "*",
+    "subject": "Physics",
+    "questionNumber": "2",
+    "questionId": "physics-2",
+    "conceptHint": "Work-Energy Theorem: Net work done by all forces equals change in kinetic energy: $W_{net} = \\Delta K$.",
+    "setupHint": "Identify non-conservative work: $W_{nc} = \\Delta E_{mechanical} = (K_f + U_f) - (K_i + U_i)$.",
+    "mistakeDiagnosis": "Forgetting that friction always dissipates mechanical energy ($W_{friction} < 0$).",
+    "solution": "Step 1: $W_f = -\\mu mg d$.\nStep 2: $\\frac{1}{2}mv^2 - \\mu mg d = 0$.\nStep 3: $d = \\frac{v^2}{2\\mu g}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  },
+  "general_physics_2": {
+    "paperId": "*",
+    "subject": "Physics",
+    "questionNumber": "2",
+    "questionId": "physics-2",
+    "conceptHint": "Work-Energy Theorem: Net work done by all forces equals change in kinetic energy: $W_{net} = \\Delta K$.",
+    "setupHint": "Identify non-conservative work: $W_{nc} = \\Delta E_{mechanical} = (K_f + U_f) - (K_i + U_i)$.",
+    "mistakeDiagnosis": "Forgetting that friction always dissipates mechanical energy ($W_{friction} < 0$).",
+    "solution": "Step 1: $W_f = -\\mu mg d$.\nStep 2: $\\frac{1}{2}mv^2 - \\mu mg d = 0$.\nStep 3: $d = \\frac{v^2}{2\\mu g}$.",
+    "updatedAt": "2026-10-31T17:01:14.407Z"
+  }
+}

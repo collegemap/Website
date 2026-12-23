@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────
+# CollegeMap Hostinger (LiteSpeed / Apache) .htaccess
+# 1) Non-www canonical host + server-side 301 redirects
+# 2) Non-trailing-slash URLs (matches canonicals & sitemaps)
+# 3) Proper HTTP 404 for unknown paths (no soft-404 SPA shell)
+# ─────────────────────────────────────────────────────────────
+
+Options -Indexes
+DirectorySlash Off
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Host normalization: www.collegemap.in/* -> https://collegemap.in/* (301)
+  RewriteCond %{HTTP_HOST} ^www\.collegemap\.in$ [NC]
+  RewriteRule ^(.*)$ https://collegemap.in/$1 [R=301,L]
+
+  # Force HTTPS only when proxy explicitly reports plain HTTP (avoids CDN loop)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteRule ^(.*)$ https://collegemap.in/$1 [R=301,L]
+
+  # 2. Server-side 301 redirects for legacy / PascalCase / uppercase URLs
+  # Non-hyphenated routes safely use [NC] to catch any capitalization variant without looping
+  RewriteRule ^home/?$ https://collegemap.in/ [R=301,L,NC]
+
+  RewriteRule ^EnergyBatch/?$ https://collegemap.in/mentorship [R=301,L,NC]
+  RewriteRule ^energy-batch/?$ https://collegemap.in/mentorship [R=301,L,NC]
+  RewriteRule ^Mentorship/?$ https://collegemap.in/mentorship [R=301,L]
+
+  RewriteRule ^StudyWithIITians/?$ https://collegemap.in/study-with-iitians [R=301,L,NC]
+  RewriteRule ^jee-community/?$ https://collegemap.in/study-with-iitians [R=301,L,NC]
+  RewriteRule ^community/?$ https://collegemap.in/study-with-iitians [R=301,L,NC]
+
+  RewriteRule ^CollegePredictor/?$ https://collegemap.in/college-predictor [R=301,L,NC]
+  RewriteRule ^CollegePredictor/tool/?$ https://collegemap.in/college-predictor/tool [R=301,L,NC]
+  RewriteRule ^CollegePredictor/results/?$ https://collegemap.in/college-predictor/results [R=301,L,NC]
+
+  RewriteRule ^BranchComparision/?$ https://collegemap.in/branch-comparison [R=301,L,NC]
+  RewriteRule ^BranchComparision/tool/?$ https://collegemap.in/branch-comparison/tool [R=301,L,NC]
+  RewriteRule ^BranchComparison/?$ https://collegemap.in/branch-comparison [R=301,L,NC]
+  RewriteRule ^BranchComparison/tool/?$ https://collegemap.in/branch-comparison/tool [R=301,L,NC]
+
+  RewriteRule ^TalkToIITians/?$ https://collegemap.in/talk-to-iitians [R=301,L,NC]
+
+  RewriteRule ^practice-mock-tests/?$ https://collegemap.in/jee-mock-tests [R=301,L,NC]
+  RewriteRule ^cbt-portal/?$ https://collegemap.in/jee-mock-tests [R=301,L,NC]
+  RewriteRule ^cbt-portal/.+$ https://collegemap.in/jee-mock-tests [R=301,L,NC]
+  RewriteRule ^exams/?$ https://collegemap.in/jee-mock-tests [R=301,L,NC]
+
+  RewriteRule ^AboutUs/?$ https://collegemap.in/about-us [R=301,L,NC]
+  RewriteRule ^Contact-Us/?$ https://collegemap.in/contact [R=301,L,NC]
+  RewriteRule ^HowItWorks/?$ https://collegemap.in/how-it-works [R=301,L,NC]
+  RewriteRule ^HowItWorks2/?$ https://collegemap.in/how-it-works [R=301,L,NC]
+  RewriteRule ^Privacy-Policy/?$ https://collegemap.in/privacy-policy [R=301,L]
+  RewriteRule ^Our-Team/?$ https://collegemap.in/team [R=301,L,NC]
+  RewriteRule ^Cancellation-and-Refund/?$ https://collegemap.in/refund [R=301,L]
+  RewriteRule ^Terms-and-Conditions/?$ https://collegemap.in/terms-and-conditions [R=301,L]
+  RewriteRule ^ComingSoon/?$ https://collegemap.in/coming-soon [R=301,L,NC]
+  RewriteRule ^SeminarPage/?$ https://collegemap.in/seminar [R=301,L,NC]
+  RewriteRule ^Resources/?$ https://collegemap.in/resources [R=301,L]
+  RewriteRule ^Resources/(.+?)/?$ https://collegemap.in/resources/$1 [R=301,L]
+  RewriteRule ^resource/?$ https://collegemap.in/resources [R=301,L]
+  RewriteRule ^pyq-advanced/?$ https://collegemap.in/pyq [R=301,L,NC]
+  RewriteRule ^College/?$ https://collegemap.in/colleges [R=301,L,NC]
+  RewriteRule ^Questionaire/?$ https://collegemap.in/questionnaire [R=301,L,NC]
+  RewriteRule ^ResultsPage/?$ https://collegemap.in/results [R=301,L,NC]
+  RewriteRule ^MobileLogin/?$ https://collegemap.in/login [R=301,L,NC]
+  RewriteRule ^EnhancedQuestions/?$ https://collegemap.in/enhanced-questions [R=301,L,NC]
+
+  # 3. Trailing-slash normalization: /path/ -> /path (301), leaving root "/" untouched
+  RewriteCond %{THE_REQUEST} \s/+(.+?)/+(?:\?|\s) [NC]
+  RewriteRule ^ https://collegemap.in/%1 [R=301,L]
+
+  # 4. Serve root homepage directly when DirectorySlash is Off
+  RewriteRule ^$ index.html [L]
+
+  # 5. Serve real static files directly (JS, CSS, images, sitemaps, robots, 404.html, JSON)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 6. Internally serve prerendered <route>/index.html WITHOUT adding a trailing slash
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
+
+  # 7. Dynamic parameterized SPA test route (testId created at runtime for custom tests)
+  RewriteRule ^exams/test/[^/]+$ index.html [L]
+
+  # 8. Everything else returns HTTP 404 (prevents soft-404 homepage shells)
+  RewriteRule ^ - [R=404,L]
+</IfModule>

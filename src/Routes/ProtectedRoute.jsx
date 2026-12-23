@@ -26,7 +26,7 @@ const ProtectedRoute = ({ children, requirePayment = true }) => {
     }
 
     if (requirePayment && !isPaid) {
-        return <Navigate to="/ResultsPage" />;
+        return <Navigate to="/results" />;
     }
 
     return children;

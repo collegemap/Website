@@ -24,6 +24,29 @@ const sendPageView = (pagePath, pageTitle) => {
   }
 };
 
+const extractCleanDescription = (blog) => {
+  if (!blog) return "";
+  const raw = blog.meta_description || blog.excerpt || "";
+  if (raw && raw.trim()) {
+    return raw.trim().slice(0, 155);
+  }
+  const textSource = blog.content_start || blog.content || blog.content_body || "";
+  if (textSource) {
+    const plain = textSource
+      .replace(/!\[.*?\]\(.*?\)/g, "")
+      .replace(/\[(.*?)\]\(.*?\)/g, "$1")
+      .replace(/#{1,6}\s+/g, "")
+      .replace(/(\*\*|__)(.*?)\1/g, "$2")
+      .replace(/(\*|_)(.*?)\1/g, "$2")
+      .replace(/`{1,3}.*?`{1,3}/gs, "")
+      .replace(/>\s+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    return plain.slice(0, 155);
+  }
+  return `${blog.title} — Comprehensive guide and insights by CollegeMap IITians.`;
+};
+
 export default function BlogPost() {
   const { slug } = useParams();
   const [blog, setBlog] = useState(null);
@@ -38,6 +61,11 @@ export default function BlogPost() {
   // Scroll-depth tracking refs
   const scrollMilestonesRef = useRef(new Set());
   const startTimeRef = useRef(Date.now());
+
+  const normalizeAuthorName = (name) => {
+    if (!name) return "Karthik Bansal";
+    return name.replace(/\bKartik\b/gi, "Karthik");
+  };
 
   useEffect(() => {
     async function fetchBlogAndRelated() {
@@ -58,7 +86,10 @@ export default function BlogPost() {
           return;
         }
 
-        setBlog(currentBlog);
+        setBlog({
+          ...currentBlog,
+          author_name: normalizeAuthorName(currentBlog.author_name),
+        });
 
         // Fetch related & sidebar posts (excluding current post)
         const { data: related } = await supabase
@@ -173,6 +204,8 @@ export default function BlogPost() {
     });
   };
 
+  const displayAuthorName = blog ? normalizeAuthorName(blog.author_name) : "Karthik Bansal";
+
   const getReadTime = (article) => {
     if (article.read_time) return article.read_time;
     if (!article.content) return "3 min read";
@@ -213,25 +246,65 @@ export default function BlogPost() {
     );
   }
 
+  const cleanDescription = extractCleanDescription(blog);
+
+  const postSlug = blog ? (blog.slug || "").toLowerCase().trim() : "";
+  const canonicalUrl = `https://collegemap.in/blog/${postSlug}`;
+  const postTitle = blog ? `${blog.title} | CollegeMap` : "CollegeMap Blog";
+
   const currentUrl = encodeURIComponent(window.location.href);
   const currentTitle = encodeURIComponent(blog.title);
 
   return (
     <div className="blog-page blog-page--details">
       <Helmet>
-        <title>{blog.title} | CollegeMap Blog</title>
-        {blog.meta_description && (
-          <meta name="description" content={blog.meta_description} />
-        )}
+        <title>{postTitle}</title>
+        <meta name="description" content={cleanDescription} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
         {/* Open Graph */}
-        <meta property="og:title" content={`${blog.title} | CollegeMap`} />
-        {blog.meta_description && (
-          <meta property="og:description" content={blog.meta_description} />
-        )}
-        {blog.image_url && (
-          <meta property="og:image" content={blog.image_url} />
-        )}
         <meta property="og:type" content="article" />
+        <meta property="og:title" content={postTitle} />
+        <meta property="og:description" content={cleanDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        {blog.image_url && <meta property="og:image" content={blog.image_url} />}
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={postTitle} />
+        <meta name="twitter:description" content={cleanDescription} />
+        {blog.image_url && <meta name="twitter:image" content={blog.image_url} />}
+
+        {/* BlogPosting Structured Data (JSON-LD) */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": blog.title,
+            "description": cleanDescription,
+            "image": blog.image_url ? [blog.image_url] : ["https://collegemap.in/main_banner.png"],
+            "datePublished": blog.created_at,
+            "dateModified": blog.updated_at || blog.created_at,
+            "author": {
+              "@type": "Person",
+              "name": displayAuthorName,
+              "url": "https://collegemap.in"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "CollegeMap",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://collegemap.in/logo512.png"
+              }
+            },
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": canonicalUrl
+            }
+          })}
+        </script>
       </Helmet>
 
       {/* Top Breadcrumb Bar */}
@@ -276,12 +349,12 @@ export default function BlogPost() {
                 <div className="blog-post__author-avatar">
                   <img
                     src={blog.author_avatar || "/karthik_bansal.jpg"}
-                    alt={blog.author_name || "Karthik Bansal"}
+                    alt={displayAuthorName}
                   />
                 </div>
                 <div className="blog-post__author-info">
                   <span className="blog-post__author-name">
-                    {blog.author_name || "Karthik Bansal"}
+                    {displayAuthorName}
                   </span>
                   <span className="blog-post__author-role">
                     {blog.author_role || "Editor, NIT Delhi"}
@@ -394,7 +467,7 @@ export default function BlogPost() {
             <h3 className="sidebar-widget__title">EXPLORE OUR TOOLS</h3>
             <ul className="sidebar-tools-list">
               <li>
-                <Link to="/CollegePredictor" className="sidebar-tool-item">
+                <Link to="/college-predictor" className="sidebar-tool-item">
                   <div className="sidebar-tool-item__info">
                     <strong>College Predictor</strong>
                     <span>See colleges within your rank range</span>
@@ -405,7 +478,7 @@ export default function BlogPost() {
                 </Link>
               </li>
               <li>
-                <Link to="/BranchComparision" className="sidebar-tool-item">
+                <Link to="/branch-comparison" className="sidebar-tool-item">
                   <div className="sidebar-tool-item__info">
                     <strong>Branch Comparison</strong>
                     <span>Compare branches side by side</span>
@@ -416,7 +489,7 @@ export default function BlogPost() {
                 </Link>
               </li>
               <li>
-                <Link to="/TalkToIITians" className="sidebar-tool-item">
+                <Link to="/talk-to-iitians" className="sidebar-tool-item">
                   <div className="sidebar-tool-item__info">
                     <strong>Talk to IITians</strong>
                     <span>1:1 mentorship from IITians</span>
@@ -427,7 +500,7 @@ export default function BlogPost() {
                 </Link>
               </li>
               <li>
-                <Link to="/Mentorship" className="sidebar-tool-item">
+                <Link to="/mentorship" className="sidebar-tool-item">
                   <div className="sidebar-tool-item__info">
                     <strong>Mentorship</strong>
                     <span>Structured, mentor-led prep</span>

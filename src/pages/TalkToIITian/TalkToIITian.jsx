@@ -326,7 +326,7 @@ const TalkToIITian = () => {
       <Helmet>
         <title>Talk to IITians | 1-on-1 Mentorship with IIT Students — CollegeMap</title>
         <meta name="description" content="Book a 1-on-1 session with a current IIT student. Get personalized advice on JEE strategy, college selection, branch choices, campus life, and placements." />
-        <link rel="canonical" href="https://collegemap.in/TalkToIITians" />
+        <link rel="canonical" href="https://collegemap.in/talk-to-iitians" />
       </Helmet>
       <section className="tti-layout">
         <p className="tti-page-label">Talk to IITians</p>

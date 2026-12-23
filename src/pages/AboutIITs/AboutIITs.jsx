@@ -1,13 +1,16 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BookOpen,
   Award,
   TrendingUp,
   Users,
-  ChevronRight,
+  ChevronDown,
   School,
   ArrowLeft
 } from 'lucide-react';
+import Seo from '../../components/Seo/Seo';
+import institutesIndex from '../../data/institutesIndex.json';
 import iithData from '../../IIT DATA/iith.json';
 import iitpData from '../../IIT DATA/iitp.json';
 import iitbbsData from '../../IIT DATA/iitbbs.json';
@@ -376,51 +379,232 @@ const CutoffSection = ({ data }) => {
 
 // --- MAIN SCREENS ---
 
+const IIT_REPORT_OPTIONS = [
+  { key: 'iith', label: 'IIT Hyderabad' },
+  { key: 'iitp', label: 'IIT Patna' },
+  { key: 'iitbbs', label: 'IIT Bhubaneswar' },
+  { key: 'iitmd', label: 'IIT Mandi' },
+  { key: 'iiti', label: 'IIT Indore' },
+  { key: 'iitbhu', label: 'IIT (BHU) Varanasi' },
+  { key: 'iitt', label: 'IIT Tirupati' },
+  { key: 'iitism', label: 'IIT (ISM) Dhanbad' },
+  { key: 'iitbh', label: 'IIT Bhilai' },
+  { key: 'iitdh', label: 'IIT Dharwad' },
+  { key: 'iitjmu', label: 'IIT Jammu' },
+  { key: 'iitgoa', label: 'IIT Goa' },
+];
+
 const SelectionScreen = ({ onSelect }) => {
+  const [directorySearch, setDirectorySearch] = useState('');
+  const [typeFilter, setTypeFilter] = useState('ALL');
+  const [reportMenuOpen, setReportMenuOpen] = useState(false);
+  const reportMenuRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (reportMenuRef.current && !reportMenuRef.current.contains(e.target)) {
+        setReportMenuOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setReportMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const sortedInstitutes = useMemo(() => {
+    return [...institutesIndex].sort(
+      (a, b) => (a.topClosingRank ?? 999999) - (b.topClosingRank ?? 999999)
+    );
+  }, []);
+
+  const typeCounts = useMemo(() => {
+    const counts = { ALL: sortedInstitutes.length, IIT: 0, NIT: 0, IIIT: 0, GFTI: 0 };
+    for (const inst of sortedInstitutes) {
+      const key = counts[inst.institutionType] !== undefined ? inst.institutionType : 'GFTI';
+      counts[key] += 1;
+    }
+    return counts;
+  }, [sortedInstitutes]);
+
+  const showFeatured = typeFilter === 'ALL' && directorySearch.trim() === '';
+  const mostCompetitive = useMemo(
+    () => (showFeatured ? sortedInstitutes.slice(0, 4) : []),
+    [showFeatured, sortedInstitutes]
+  );
+
+  const visibleInstitutes = useMemo(() => {
+    const q = directorySearch.toLowerCase().trim();
+    const baseList = showFeatured ? sortedInstitutes.slice(4) : sortedInstitutes;
+    return baseList.filter((inst) => {
+      const typeMatch = typeFilter === 'ALL' || inst.institutionType === typeFilter;
+      const textMatch =
+        !q ||
+        inst.shortName.toLowerCase().includes(q) ||
+        inst.fullName.toLowerCase().includes(q);
+      return typeMatch && textMatch;
+    });
+  }, [sortedInstitutes, showFeatured, typeFilter, directorySearch]);
+
+  const filterTabs = [
+    { key: 'ALL', label: `All ${typeCounts.ALL}` },
+    { key: 'IIT', label: `IITs ${typeCounts.IIT}` },
+    { key: 'NIT', label: `NITs ${typeCounts.NIT}` },
+    { key: 'IIIT', label: `IIITs ${typeCounts.IIIT}` },
+    { key: 'GFTI', label: `GFTIs ${typeCounts.GFTI}` },
+  ];
+
   return (
-    <div className="iit-selection-screen">
-      <div className="iit-background-shapes">
-        <div className="iit-shape iit-shape-1"></div>
-        <div className="iit-shape iit-shape-2"></div>
-      </div>
-
-      <div className="iit-selection-content">
-        <div className="iit-selection-header">
-          <div className="logo-box">
-
-          </div>
-          <h1>CollegeMap</h1>
-          <p>By IITians for Future IITians</p>
-        </div>
-
-        <div className="iit-selection-card">
-          <label>Select Target Institute</label>
-          <div className="iit-select-wrapper">
-            <select
-              onChange={(e) => onSelect(e.target.value)}
-              defaultValue=""
-            >
-              <option value="" disabled>Choose an IIT...</option>
-              <option value="iith">IIT Hyderabad</option>
-              <option value="iitp">IIT Patna</option>
-              <option value="iitbbs">IIT Bhubaneswar</option>
-              <option value="iitmd">IIT Mandi</option>
-              <option value="iiti">IIT Indore</option>
-              <option value="iitbhu">IIT BHU</option>
-              <option value="iitt">IIT Tirupati</option>
-              <option value="iitism">IIT ISM Dhanbad</option>
-              <option value="iitbh">IIT Bhilai</option>
-              <option value="iitdh">IIT Dharwad</option>
-              <option value="iitjmu">IIT Jammu</option>
-              <option value="iitgoa">IIT Goa</option>
-            </select>
-            <ChevronRight className="iit-select-arrow" />
-          </div>
-          <p className="iit-helper-text">
-            Select an institute to view detailed analytics, placements, and cutoffs.
+    <div className="iit-colleges-hub-page">
+      {/* ── Mint-Teal Header Hero ── */}
+      <section className="cm-colleges-hero">
+        <div className="cm-colleges-container">
+          <h1 className="cm-colleges-title">Explore IITs, NITs &amp; IIITs</h1>
+          <p className="cm-colleges-subtitle">
+            Browse JoSAA 2026 cutoffs across {institutesIndex.length} institutes
           </p>
+
+          <div className="cm-colleges-actions">
+            <div className="cm-colleges-search">
+              <input
+                type="text"
+                aria-label="Search college"
+                placeholder="Search college, e.g. IIT Jammu"
+                value={directorySearch}
+                onChange={(e) => setDirectorySearch(e.target.value)}
+              />
+              {directorySearch && (
+                <button
+                  type="button"
+                  className="cm-search-clear"
+                  aria-label="Clear search"
+                  onClick={() => setDirectorySearch('')}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
+            <div className="cm-report-dropdown" ref={reportMenuRef}>
+              <button
+                type="button"
+                className="cm-report-btn"
+                aria-expanded={reportMenuOpen}
+                aria-haspopup="listbox"
+                onClick={() => setReportMenuOpen((prev) => !prev)}
+              >
+                <span>IIT placement report</span>
+                <ChevronDown size={16} className={reportMenuOpen ? 'rotated' : ''} />
+              </button>
+              {reportMenuOpen && (
+                <div className="cm-report-menu" role="listbox" aria-label="Choose an IIT Placement Report">
+                  {IIT_REPORT_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      className="cm-report-option"
+                      onClick={() => {
+                        setReportMenuOpen(false);
+                        onSelect(opt.key);
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* ── Main Directory Body ── */}
+      <main className="cm-colleges-main">
+        <div className="cm-colleges-container">
+          {showFeatured && mostCompetitive.length > 0 && (
+            <section className="cm-featured-section" aria-label="Most competitive institutes">
+              <h2 className="cm-section-heading">Most competitive</h2>
+              <div className="cm-featured-grid">
+                {mostCompetitive.map((inst) => (
+                  <Link
+                    key={inst.slug}
+                    to={`/colleges/${inst.slug}`}
+                    className="cm-featured-card"
+                  >
+                    <span className="cm-featured-branches">{inst.totalBranches} branches</span>
+                    <h3 className="cm-featured-name">{inst.shortName}</h3>
+                    <span className="cm-featured-rank-label">Top OPEN closing</span>
+                    <span className="cm-featured-rank">
+                      {inst.topClosingRank ? inst.topClosingRank.toLocaleString() : '—'}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="cm-all-section" aria-label="All institutes">
+            <div className="cm-all-header">
+              <h2 className="cm-section-heading">
+                {directorySearch.trim() ? 'Matching institutes' : 'All institutes'}
+              </h2>
+              <div className="cm-filter-pills" role="tablist" aria-label="Filter institutes by type">
+                {filterTabs.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={typeFilter === tab.key}
+                    className={`cm-filter-pill ${typeFilter === tab.key ? 'active' : ''}`}
+                    onClick={() => setTypeFilter(tab.key)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {visibleInstitutes.length > 0 ? (
+              <div className="cm-compact-grid">
+                {visibleInstitutes.map((inst) => (
+                  <Link
+                    key={inst.slug}
+                    to={`/colleges/${inst.slug}`}
+                    className="cm-compact-card"
+                    title={inst.fullName}
+                  >
+                    <span className="cm-compact-name">{inst.shortName}</span>
+                    <span className="cm-compact-rank">
+                      {inst.topClosingRank ? inst.topClosingRank.toLocaleString() : '—'}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="cm-empty-state">
+                <p>No institutes match &ldquo;{directorySearch}&rdquo;.</p>
+                <button
+                  type="button"
+                  className="cm-reset-btn"
+                  onClick={() => {
+                    setDirectorySearch('');
+                    setTypeFilter('ALL');
+                  }}
+                >
+                  Show all {institutesIndex.length} institutes
+                </button>
+              </div>
+            )}
+
+            <p className="cm-rank-footnote">Number shows Top OPEN closing rank</p>
+          </section>
+        </div>
+      </main>
     </div>
   );
 };
@@ -541,6 +725,11 @@ export default function App() {
 
   return (
     <div className="app-root">
+      <Seo
+        title="Explore Top Engineering Colleges in India | IITs, NITs & IIITs — CollegeMap"
+        description={`Explore all ${institutesIndex.length} IITs, NITs, IIITs, and GFTIs in India. View JoSAA 2026 branch-wise cutoffs, NIRF rankings, courses offered, and placement statistics.`}
+        path="/colleges"
+      />
       {selectedCollege ? (
         <CollegeDashboard
           data={getCollegeData(selectedCollege)}

@@ -1,4 +1,5 @@
 import React from 'react';
+import Seo from '../Seo/Seo';
 import './Team.scss';
 import defaultphoto from "../../assets/default_photo.jpg";
 import tanvi from "../../assets/Team/tanvi1.png";
@@ -21,13 +22,20 @@ const teamMembers = [
     { iit: "IIT Bombay", name: 'Bhoomi Singhvi', role: 'Strategic Partnerships Lead', img: bhoomi, url: "https://www.linkedin.com/in/bhoomisinghvi/" },
 ];
 
-const Team = () => {
+const Team = ({ showSeo = false }) => {
     const handleImageError = (e) => {
         e.target.src = defaultphoto;
     };
 
     return (
         <section className="team" id='Team'>
+            {showSeo && (
+                <Seo
+                    title="Our Team | IITians & Engineers Behind CollegeMap"
+                    description="Meet the team of IITians, developers, and educators building CollegeMap to simplify college admissions and JEE preparation."
+                    path="/team"
+                />
+            )}
 
             {/* 4 dot corner spans */}
             <span className="dot-tl" aria-hidden="true" />

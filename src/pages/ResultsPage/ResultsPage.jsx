@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import Seo from "../../components/Seo/Seo";
 import "./ResultsPage.scss";
 import VideoEmbedComponent from "../../components/VideoEmbedComponent/VideoEmbedComponent";
 
@@ -57,7 +58,7 @@ const ResultsPage = () => {
         const preferences = JSON.parse(localStorage.getItem("preferences") || "{}");
         const selectedYesAnswers = Object.keys(preferences).filter(key => preferences[key] === true);
         const userSession = JSON.parse(localStorage.getItem("userSession"));
-        navigate("/EnhancedQuestions", {
+        navigate("/enhanced-questions", {
             state: {
                 preferences: selectedYesAnswers,
                 userSession,
@@ -70,11 +71,17 @@ const ResultsPage = () => {
 
     return (
         <>
+            <Seo
+                title="Your College Recommendations | CollegeMap"
+                description="Personalized college recommendation results based on your JEE rank and preferences."
+                path="/results"
+                noindex
+            />
             {showLoginPopup && (
                 <div className="popup-overlay">
                     <div className="popup">
                         <p>Please log in to access Advanced results.</p>
-                        <button onClick={() => navigate("/MobileLogin", { state: { redirectTo: "/EnhancedQuestions" } })}>
+                        <button onClick={() => navigate("/login", { state: { redirectTo: "/enhanced-questions" } })}>
                             Log In
                         </button>
                         <button className="popup-close" onClick={() => setShowLoginPopup(false)}>

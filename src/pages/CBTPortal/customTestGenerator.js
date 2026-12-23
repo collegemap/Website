@@ -125,6 +125,16 @@ const TEST_REGISTRY = [
     subjectFolders: { physics: 'Physics', chemistry: 'Chemistry', mathematics: 'Maths' }
   },
   {
+    folder: 'jee-main-2025-23rd-jan-shift-2',
+    hasAnswerKey: true,
+    subjectFolders: { physics: 'physics', chemistry: 'chemistry', mathematics: 'maths' }
+  },
+  {
+    folder: 'jee-main-2025-24th-jan-shift-1',
+    hasAnswerKey: true,
+    subjectFolders: { physics: 'physics', chemistry: 'chemistry', mathematics: 'maths' }
+  },
+  {
     folder: 'jee-main-2025-24th-jan-shift-2',
     hasAnswerKey: true,
     subjectFolders: { physics: 'Physics', chemistry: 'Chemistry', mathematics: 'Maths' }
@@ -528,6 +538,8 @@ export const buildQuestionPool = async () => {
         }
 
         for (const [qNum, qData] of Object.entries(questionsMap)) {
+          if (testInfo.hasAnswerKey && !answerKeyQuestions[qNum]) continue;
+
           const lesson = qData.lesson || 'Unknown';
           const difficulty = (qData.difficulty || 'medium').toLowerCase();
           const type = qData.type || 'MCQ';
@@ -887,5 +899,3 @@ export const loadCustomTest = () => {
   }
   return null;
 };
-
-

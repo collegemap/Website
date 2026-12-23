@@ -21,6 +21,17 @@ const Home2 = () => {
         <title>CollegeMap | College Counseling by IITians — Branch Comparison & Predictor</title>
         <meta name="description" content="Get expert college counseling from IITians. Compare branches, predict your college with real JoSAA data, and connect with IIT students for personalized guidance." />
         <link rel="canonical" href="https://collegemap.in/" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://collegemap.in/" />
+        <meta property="og:site_name" content="CollegeMap" />
+        <meta property="og:title" content="CollegeMap | College Counseling by IITians — Branch Comparison & Predictor" />
+        <meta property="og:description" content="Get expert college counseling from IITians. Compare branches, predict your college with real JoSAA data, and connect with IIT students for personalized guidance." />
+        <meta property="og:image" content="https://collegemap.in/main_banner.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="CollegeMap | College Counseling by IITians — Branch Comparison & Predictor" />
+        <meta name="twitter:description" content="Get expert college counseling from IITians. Compare branches, predict your college with real JoSAA data, and connect with IIT students for personalized guidance." />
+        <meta name="twitter:image" content="https://collegemap.in/main_banner.png" />
       </Helmet>
       <div className="home2-shell">
 
@@ -81,7 +92,7 @@ const Home2 = () => {
             </p>
 
             <div className="home2-btn-container">
-              <Link className="home2-btn home2-btn-accent home2-btn-talk home2-btn-wide" to="/TalkToIITians">
+              <Link className="home2-btn home2-btn-accent home2-btn-talk home2-btn-wide" to="/talk-to-iitians">
                 Talk now
               </Link>
             </div>

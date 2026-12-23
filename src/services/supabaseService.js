@@ -885,8 +885,8 @@ export const getDailyTargetLeaderboardSupabase = async (type = 'daily', todayDat
         const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
         query = query.gte('submitted_at', sevenDaysAgo);
       } else if (type === 'monthly') {
-        const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
-        query = query.gte('submitted_at', startOfMonth);
+        const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+        query = query.gte('submitted_at', thirtyDaysAgo);
       }
 
       const { data, error } = await query;
@@ -926,9 +926,12 @@ export const getDailyTargetLeaderboardSupabase = async (type = 'daily', todayDat
     } else if (type === 'weekly') {
       const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).getTime();
       allRecords = localList.filter(r => new Date(r.submitted_at || Date.now()).getTime() >= sevenDaysAgo && (r.user_email || r.userEmail) !== 'user@collegemap.in');
+    } else if (type === 'monthly') {
+      const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).getTime();
+      allRecords = localList.filter(r => new Date(r.submitted_at || Date.now()).getTime() >= thirtyDaysAgo && (r.user_email || r.userEmail) !== 'user@collegemap.in');
     } else {
-      const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime();
-      allRecords = localList.filter(r => new Date(r.submitted_at || Date.now()).getTime() >= startOfMonth && (r.user_email || r.userEmail) !== 'user@collegemap.in');
+      // all-time
+      allRecords = localList.filter(r => (r.user_email || r.userEmail) !== 'user@collegemap.in');
     }
   } else if (localList.length > 0) {
     // If Supabase returned records, also merge any local record belonging to current user that isn't yet reflected

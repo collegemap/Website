@@ -4,6 +4,7 @@ import api from '../../api';
 import "./EnhancedQuestions.scss";
 import * as XLSX from 'xlsx';
 import RazorPayment from "../../components/RazorpayPayment/RazorpayPayment";
+import Seo from "../../components/Seo/Seo";
 
 const EnhancedQuestions = () => {
     const location = useLocation();
@@ -316,6 +317,12 @@ const EnhancedQuestions = () => {
 
     return (
         <>
+            <Seo
+                title="Advanced Branch & College Preferences | CollegeMap"
+                description="Customize your branch and institute preferences."
+                path="/enhanced-questions"
+                noindex
+            />
             {showConsistencyPopup && (
                 <div className="confirmation-popup">
                     <div className="popup-content">

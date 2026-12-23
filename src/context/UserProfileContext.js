@@ -1,9 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getUserProfile, getCachedProfile, clearCachedProfile } from '../services/supabaseService';
+import { useAuth } from './AuthContext';
 
 const UserProfileContext = createContext();
 
 export const UserProfileProvider = ({ children }) => {
+  const auth = useAuth();
+  const authUser = auth?.user || null;
   const [userProfile, setUserProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -36,6 +39,38 @@ export const UserProfileProvider = ({ children }) => {
 
     loadProfile();
   }, []);
+
+  // Keep userProfile synchronized when AuthContext signs in/out (e.g. OAuth redirect onto Home Page)
+  useEffect(() => {
+    if (!authUser) {
+      return;
+    }
+    const email = authUser.email?.toLowerCase();
+    if (!email) return;
+    if (userProfile?.email?.toLowerCase() === email) return;
+
+    let cancelled = false;
+    getUserProfile(email)
+      .then((profile) => {
+        if (cancelled) return;
+        if (profile) {
+          setUserProfile(profile);
+        } else if (authUser.name || email) {
+          setUserProfile({
+            email,
+            name: authUser.name || email.split('@')[0],
+            phone: authUser.phone || '',
+          });
+        }
+      })
+      .catch((error) => {
+        console.error('Error syncing user profile from auth:', error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authUser, userProfile]);
 
   // Refresh profile from Supabase (skips cache)
   const refreshProfile = async (email) => {

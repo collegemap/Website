@@ -22,6 +22,39 @@ function getSupabase() {
 // Fallback in-memory store if Supabase is unavailable
 const memorySubmissions = [];
 
+// Older Daily Target rows used the same data with test-result column names
+// (`total_marks`, `percentage`, etc.).  Keep reads backward compatible so a
+// completed target never renders as a zero-score attempt after a reload.
+function firstDefined(...values) {
+  return values.find(value => value !== undefined && value !== null && value !== '');
+}
+
+function numberOr(value, fallback = 0) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : fallback;
+}
+
+function normalizeSubmission(record = {}) {
+  const correctAnswers = numberOr(firstDefined(record.correct_answers, record.correctAnswers, record.correct_count));
+  const incorrectAnswers = numberOr(firstDefined(record.incorrect_answers, record.incorrectAnswers, record.incorrect_count));
+  const scoreValue = firstDefined(record.score, record.total_marks, record.totalMarks, record.marks);
+
+  return {
+    ...record,
+    user_email: firstDefined(record.user_email, record.userEmail, record.email, ''),
+    user_name: firstDefined(record.user_name, record.userName, record.name, ''),
+    target_date: firstDefined(record.target_date, record.targetDate, ''),
+    score: scoreValue === undefined ? (correctAnswers * 4) - incorrectAnswers : numberOr(scoreValue),
+    total_questions: numberOr(firstDefined(record.total_questions, record.totalQuestions), correctAnswers + incorrectAnswers + numberOr(record.unattempted, 0) || 3),
+    correct_answers: correctAnswers,
+    incorrect_answers: incorrectAnswers,
+    unattempted: numberOr(firstDefined(record.unattempted, record.skipped, record.unattempted_count)),
+    accuracy: numberOr(firstDefined(record.accuracy, record.percentage)),
+    time_taken_seconds: numberOr(firstDefined(record.time_taken_seconds, record.timeTakenSeconds, record.time_taken)),
+    answers: firstDefined(record.answers, record.question_details, record.feedback, {})
+  };
+}
+
 // Helper to normalize any date input to strict YYYY-MM-DD
 function normalizeDateStr(val) {
   if (!val) return null;
@@ -51,7 +84,7 @@ function calculateUserStreakStats(userSubs, todayDateStr) {
     return { currentStreak: 0, bestStreak: 0, totalDaysAttempted: 0, totalQuestionsAttempted: 0 };
   }
 
-  const dates = [...new Set(userSubs.map(s => normalizeDateStr(s.target_date)).filter(Boolean))].sort().reverse();
+  const dates = [...new Set(userSubs.map(s => normalizeDateStr(s.target_date || s.submitted_at || s.created_at)).filter(Boolean))].sort().reverse();
   const totalDays = dates.length;
   
   let totalQuestions = 0;
@@ -116,10 +149,36 @@ function calculateUserStreakStats(userSubs, todayDateStr) {
 
   return {
     currentStreak,
+    isStreakActive: currentStreak > 0,
     bestStreak,
     totalDaysAttempted: totalDays,
     totalQuestionsAttempted: totalQuestions
   };
+}
+
+// Helper: calculate max consecutive streak achieved in a set of dates (e.g. 7-day or 30-day window)
+function calculateMaxConsecutiveStreak(datesArray) {
+  if (!datesArray || datesArray.length === 0) return 0;
+  const dates = [...new Set(datesArray.map(normalizeDateStr).filter(Boolean))].sort();
+  if (dates.length === 0) return 0;
+  let maxS = 1;
+  let currentRun = 1;
+  const parseD = (str) => {
+    const parts = str.split('-').map(Number);
+    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  };
+  for (let i = 1; i < dates.length; i++) {
+    const prev = parseD(dates[i - 1]);
+    const curr = parseD(dates[i]);
+    const diff = Math.round((curr.getTime() - prev.getTime()) / 86400000);
+    if (diff === 1) {
+      currentRun++;
+      if (currentRun > maxS) maxS = currentRun;
+    } else if (diff > 1) {
+      currentRun = 1;
+    }
+  }
+  return maxS;
 }
 
 function registerDailyTargetRoutes(app) {
@@ -184,21 +243,28 @@ function registerDailyTargetRoutes(app) {
         dateDisplay: targetData.dateDisplay,
         timeRemainingSeconds: targetData.timeRemainingSeconds,
         questions: targetData.questions,
+        questionSetId: targetData.questionSetId,
         userStreak,
-        userSubmission: userSubmission ? {
-          score: userSubmission.score,
-          correctAnswers: userSubmission.correct_answers,
-          incorrectAnswers: userSubmission.incorrect_answers,
-          unattempted: userSubmission.unattempted,
-          accuracy: userSubmission.accuracy,
-          timeTakenSeconds: userSubmission.time_taken_seconds,
-          submittedAt: userSubmission.submitted_at,
-          answers: userSubmission.answers
-        } : null
+        userSubmission: userSubmission ? (() => {
+          const submission = normalizeSubmission(userSubmission);
+          return {
+            score: submission.score,
+            correctAnswers: submission.correct_answers,
+            incorrectAnswers: submission.incorrect_answers,
+            unattempted: submission.unattempted,
+            accuracy: submission.accuracy,
+            timeTakenSeconds: submission.time_taken_seconds,
+            submittedAt: submission.submitted_at,
+            answers: submission.answers
+          };
+        })() : null
       });
     } catch (err) {
       console.error('[API] /api/daily-target error:', err);
-      res.status(500).json({ success: false, error: 'Failed to fetch daily target questions.' });
+      res.status(500).json({
+        success: false,
+        error: err.message || 'Failed to fetch daily target questions.'
+      });
     }
   });
 
@@ -208,7 +274,7 @@ function registerDailyTargetRoutes(app) {
    */
   router.post('/daily-target/submit', async (req, res) => {
     try {
-      const { userEmail, userName, answers, timeTakenSeconds } = req.body;
+      const { userEmail, userName, answers, timeTakenSeconds, questionSetId } = req.body;
 
       const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
       const authClient = getPublicSupabase();
@@ -243,7 +309,7 @@ function registerDailyTargetRoutes(app) {
       if (supabase) {
         const { data } = await supabase
           .from('jee_daily_submissions')
-          .select('id')
+          .select('*')
           .eq('user_email', emailClean)
           .eq('target_date', targetDate)
           .maybeSingle();
@@ -253,9 +319,27 @@ function registerDailyTargetRoutes(app) {
       }
 
       if (existing) {
+        const previousSubmission = normalizeSubmission(existing);
         return res.status(409).json({
           success: false,
-          error: 'You have already submitted today\'s JEE Daily Target! Only 1 attempt per day is allowed.'
+          error: 'You have already submitted today\'s JEE Daily Target! Only 1 attempt per day is allowed.',
+          submission: {
+            score: previousSubmission.score,
+            correctAnswers: previousSubmission.correct_answers,
+            incorrectAnswers: previousSubmission.incorrect_answers,
+            unattempted: previousSubmission.unattempted,
+            accuracy: previousSubmission.accuracy,
+            timeTakenSeconds: previousSubmission.time_taken_seconds,
+            answers: previousSubmission.answers
+          }
+        });
+      }
+
+      if (!questionSetId || questionSetId !== targetData.questionSetId) {
+        return res.status(409).json({
+          success: false,
+          code: 'QUESTION_SET_MISMATCH',
+          error: "Today's questions changed after this page loaded. Reload the current target before submitting."
         });
       }
 
@@ -372,41 +456,40 @@ function registerDailyTargetRoutes(app) {
       const supabase = getSupabase();
 
       if (supabase) {
-        let query = supabase.from('jee_daily_submissions').select('*');
-
-        if (type === 'daily') {
-          query = query.eq('target_date', dateInfo.yyyyMMdd);
-        } else if (type === 'weekly') {
-          const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-          query = query.gte('submitted_at', sevenDaysAgo);
-        } else if (type === 'monthly') {
-          const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
-          query = query.gte('submitted_at', startOfMonth);
-        }
-
-        const { data, error } = await query;
+        // Fetch all submissions so rolling dates, streak history, and all-time search work reliably
+        const { data, error } = await supabase.from('jee_daily_submissions').select('*').limit(5000);
         if (error) {
           console.error('[API] Supabase leaderboard query error:', error);
-          // Returning a successful but incomplete in-memory leaderboard
-          // prevents the frontend from using its direct Supabase fallback.
           return res.status(503).json({ success: false, error: 'Leaderboard is temporarily unavailable.' });
         }
-        if (data) {
-          allRecords = data;
-        }
-
-        const { data: historyData } = await supabase
-          .from('jee_daily_submissions')
-          .select('user_email, target_date, total_questions, correct_answers, incorrect_answers, unattempted');
-        if (historyData) {
-          allHistoryRecords = historyData;
-        } else {
-          allHistoryRecords = memorySubmissions;
-        }
+        allRecords = data || [];
+        allHistoryRecords = allRecords;
       } else {
         allRecords = memorySubmissions;
         allHistoryRecords = memorySubmissions;
       }
+
+      // Filter allRecords by period with full support for target_date and submitted_at
+      const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const thirtyDaysAgoMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+
+      allRecords = allRecords.filter(r => {
+        const normDate = normalizeDateStr(r.target_date);
+        if (type === 'daily') {
+          return normDate === dateInfo.yyyyMMdd;
+        }
+        const targetTime = normDate ? new Date(normDate + 'T00:00:00Z').getTime() : NaN;
+        const subTime = r.submitted_at ? new Date(r.submitted_at).getTime() : NaN;
+        const effectiveTime = !isNaN(subTime) ? subTime : targetTime;
+
+        if (type === 'weekly') {
+          return !isNaN(effectiveTime) && effectiveTime >= sevenDaysAgoMs;
+        }
+        if (type === 'monthly') {
+          return !isNaN(effectiveTime) && effectiveTime >= thirtyDaysAgoMs;
+        }
+        return true;
+      });
 
       // Pre-compute user streak map
       const userHistoryMap = {};
@@ -428,7 +511,8 @@ function registerDailyTargetRoutes(app) {
       if (type === 'daily') {
         // Direct rank by score DESC, time_taken_seconds ASC
         rankedList = allRecords
-          .filter(r => r.target_date === dateInfo.yyyyMMdd)
+          .map(normalizeSubmission)
+          .filter(r => normalizeDateStr(r.target_date) === dateInfo.yyyyMMdd)
           .map(r => {
             const em = (r.user_email || '').toLowerCase();
             const sStats = userStreakMap[em] || { currentStreak: 1, bestStreak: 1, totalDaysAttempted: 1, totalQuestionsAttempted: 3 };
@@ -441,6 +525,8 @@ function registerDailyTargetRoutes(app) {
               time_taken_seconds: r.time_taken_seconds,
               submitted_at: r.submitted_at,
               streak: activeStreak,
+              currentStreak: activeStreak,
+              isStreakActive: true,
               bestStreak: Math.max(activeStreak, sStats.bestStreak || 1),
               totalDaysAttempted: Math.max(1, sStats.totalDaysAttempted || 1),
               totalQuestionsAttempted: Math.max(3, sStats.totalQuestionsAttempted || 3)
@@ -449,7 +535,7 @@ function registerDailyTargetRoutes(app) {
       } else {
         // Aggregated for weekly or monthly
         const userMap = {};
-        allRecords.forEach(r => {
+        allRecords.map(normalizeSubmission).forEach(r => {
           const email = (r.user_email || '').toLowerCase();
           if (!userMap[email]) {
             userMap[email] = {
@@ -458,9 +544,13 @@ function registerDailyTargetRoutes(app) {
               score: 0,
               totalAccuracySum: 0,
               totalTimeSeconds: 0,
-              attemptsCount: 0
+              attemptsCount: 0,
+              datesSeen: new Set()
             };
           }
+          const d = normalizeDateStr(r.target_date) || normalizeDateStr(r.submitted_at) || normalizeDateStr(r.created_at);
+          if (d && userMap[email].datesSeen.has(d)) return;
+          if (d) userMap[email].datesSeen.add(d);
           userMap[email].score += (Number(r.score) || 0);
           userMap[email].totalAccuracySum += Number(r.accuracy || 0);
           userMap[email].totalTimeSeconds += Number(r.time_taken_seconds || 0);
@@ -470,8 +560,9 @@ function registerDailyTargetRoutes(app) {
         rankedList = Object.values(userMap).map(u => {
           const em = u.user_email;
           const sStats = userStreakMap[em] || { currentStreak: 0, bestStreak: 0, totalDaysAttempted: 0, totalQuestionsAttempted: 0 };
-          const resolvedStreak = sStats.currentStreak > 0 ? sStats.currentStreak : Math.max(1, sStats.bestStreak || u.attemptsCount || 1);
-          const resolvedBest = Math.max(resolvedStreak, sStats.bestStreak || 1, u.attemptsCount || 1);
+          const hasCurrentStreak = (sStats.currentStreak || 0) > 0;
+          const maxStreakInWindow = calculateMaxConsecutiveStreak(Array.from(u.datesSeen));
+          const resolvedBest = Math.max(maxStreakInWindow, sStats.bestStreak || 0, u.attemptsCount || 1);
           return {
             user_email: u.user_email,
             user_name: u.user_name,
@@ -479,7 +570,9 @@ function registerDailyTargetRoutes(app) {
             accuracy: u.attemptsCount > 0 ? parseFloat((u.totalAccuracySum / u.attemptsCount).toFixed(1)) : 0,
             time_taken_seconds: Math.round(u.totalTimeSeconds / u.attemptsCount),
             attemptsCount: u.attemptsCount,
-            streak: resolvedStreak,
+            streak: maxStreakInWindow,
+            currentStreak: sStats.currentStreak || 0,
+            isStreakActive: hasCurrentStreak,
             bestStreak: resolvedBest,
             totalDaysAttempted: Math.max(u.attemptsCount, sStats.totalDaysAttempted || 1),
             totalQuestionsAttempted: Math.max(u.attemptsCount * 3, sStats.totalQuestionsAttempted || 3)

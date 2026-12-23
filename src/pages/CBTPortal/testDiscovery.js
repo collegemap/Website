@@ -4,6 +4,7 @@
  */
 
 import { isCustomTest } from './customTestGenerator';
+import { loadAnswerKey, normalizeTestFolder } from './testLoader';
 
 // 2025 tests with metadata JSONs but no answerKey.json
 const NEW_TEST_FOLDERS = [
@@ -160,25 +161,11 @@ export const discoverTests = async () => {
  * @returns {Promise<Object|null>} Test metadata or null if not found
  */
 export const loadTestMetadata = async (testFolder) => {
-  const snakeFolder = testFolder.toLowerCase().replace(/\s+/g, '_').replace(/-/g, '_');
-  const candidateFiles = [
-    'answerKey.json',
-    `${snakeFolder}_answer_key.json`,
-    `${testFolder.toLowerCase().replace(/\s+/g, '-')}_answer_key.json`
-  ];
-
-  for (const fileName of candidateFiles) {
-    try {
-      const response = await fetch(`/tests/${encodeURIComponent(testFolder)}/${encodeURIComponent(fileName)}`);
-      if (!response.ok) continue;
-      const text = await response.text();
-      if (!text || text.trimStart().startsWith('<')) continue;
-      return JSON.parse(text);
-    } catch (error) {
-      // try next candidate
-    }
+  try {
+    return await loadAnswerKey(testFolder);
+  } catch (error) {
+    return null;
   }
-  return null;
 };
 
 /**
@@ -220,8 +207,10 @@ const formatDuration = (seconds) => {
  * @returns {Promise<Object|null>} Test metadata or null
  */
 export const getTestById = async (testId) => {
+  const normId = normalizeTestFolder(testId) || testId;
+
   // Check if it's a custom test
-  if (isCustomTest(testId)) {
+  if (isCustomTest(testId) || isCustomTest(normId)) {
     // Custom tests are loaded from sessionStorage in TestInterface
     return {
       id: testId,
@@ -236,38 +225,38 @@ export const getTestById = async (testId) => {
   }
 
   // Regular test with answer key
-  const metadata = await loadTestMetadata(testId);
+  const metadata = await loadTestMetadata(normId) || await loadTestMetadata(testId);
   if (metadata) {
     return {
-      id: testId,
-      title: metadata.paperTitle || formatTestName(testId),
+      id: normId,
+      title: metadata.paperTitle || formatTestName(normId),
       type: metadata.paperType || 'JEE Main',
       duration: formatDuration(metadata.duration),
       totalQuestions: metadata.totalQuestions || 0,
       subjects: metadata.sections?.map(s => s.sectionName) || ['Physics', 'Chemistry', 'Mathematics'],
-      description: `Full-length test from ${testId}`,
-      testFolder: testId,
+      description: `Full-length test from ${normId}`,
+      testFolder: normId,
       isDifficultyBased: false
     };
   }
 
   // Could be a 2025 test without answer key - try loading its metadata JSON
   for (const testInfo of NEW_TEST_FOLDERS) {
-    if (testInfo.folder === testId) {
+    if (testInfo.folder === testId || testInfo.folder === normId) {
       try {
         const url = `/tests/${encodeURIComponent(testInfo.folder)}/${encodeURIComponent(testInfo.jsonFile)}`;
         const response = await fetch(url);
         if (response.ok) {
           const meta = await response.json();
           return {
-            id: testId,
-            title: meta.paperTitle || formatTestName(testId),
+            id: testInfo.folder,
+            title: meta.paperTitle || formatTestName(testInfo.folder),
             type: 'JEE Main 2025',
             duration: '3 hours',
             totalQuestions: 75,
             subjects: ['Physics', 'Chemistry', 'Mathematics'],
             description: 'Practice paper from JEE Main 2025',
-            testFolder: testId,
+            testFolder: testInfo.folder,
             isPracticeOnly: true
           };
         }

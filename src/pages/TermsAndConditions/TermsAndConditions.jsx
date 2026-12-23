@@ -1,9 +1,15 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import './TermsAndConditions.scss';
 
 const TermsAndConditions = () => {
     return (
         <div className="terms-page">
+            <Helmet>
+                <title>Terms and Conditions | CollegeMap</title>
+                <meta name="description" content="Review the Terms and Conditions governing your use of CollegeMap's website, tools, and services." />
+                <link rel="canonical" href="https://collegemap.in/terms-and-conditions" />
+            </Helmet>
             <div className="container">
                 <h1>Terms and Conditions</h1>
                 <p className="last-updated">Last updated: April 23, 2025</p>

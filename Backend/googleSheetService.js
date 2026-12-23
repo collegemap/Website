@@ -1,4 +1,9 @@
+const axios = require('axios');
+const { createHash } = require('crypto');
+
 const SPREADSHEET_ID = process.env.SHEET_ID || '1xm32z1Gqd5qKpX98wPxj7ToXTjF_9pU6h2CFbZzDx8o';
+const SHEET_WRITER_URL = process.env.DAILY_TARGET_SHEET_WRITER_URL;
+const SHEET_WRITER_TOKEN = process.env.DAILY_TARGET_SHEET_WRITER_TOKEN;
 
 // Subject Sheet Tab GIDs (Edit these GIDs or set environment variables when splitting into separate tabs)
 const SHEET_TAB_GIDS = {
@@ -104,58 +109,81 @@ function parseCorrectOption(ansRaw, options) {
   return 0;
 }
 
+function normalizeSheetDate(value) {
+  const dateText = String(value || '').trim();
+  if (!dateText) return '';
+
+  const isoMatch = dateText.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|T)/);
+  if (isoMatch) {
+    const [, year, month, day] = isoMatch;
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  }
+
+  const slashMatch = dateText.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (slashMatch) {
+    let [, month, day, year] = slashMatch;
+    if (Number(month) > 12 && Number(day) <= 12) {
+      [month, day] = [day, month];
+    }
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  }
+
+  const parsedDate = new Date(dateText);
+  if (!Number.isNaN(parsedDate.getTime())) {
+    return `${parsedDate.getFullYear()}-${String(parsedDate.getMonth() + 1).padStart(2, '0')}-${String(parsedDate.getDate()).padStart(2, '0')}`;
+  }
+
+  return '';
+}
+
 /**
  * Parse raw rows from a sheet tab into structured question objects
  */
-function parseSheetRows(rawRows, defaultSubject = 'Physics') {
-  const dataRows = (rawRows[0][1]?.toLowerCase() === 'question' || rawRows[0][0]?.toLowerCase() === 'subject')
-    ? rawRows.slice(1)
-    : rawRows;
+function parseSheetRows(rawRows, defaultSubject = 'Physics', sheetTabGid) {
+  const header = (rawRows[0] || []).map(value =>
+    String(value || '').trim().toLowerCase().replace(/[\s_-]/g, '')
+  );
+  const firstQuestion = rawRows[0]?.[0] || '';
+  const questionFirst = header[0] === 'question' ||
+    (header[0] !== 'subject' && firstQuestion.length > 15 && rawRows[0]?.[1] && rawRows[0]?.[2]);
+  const hasHeader = header[0] === 'question' || header[0] === 'subject';
+  const dataRows = hasHeader ? rawRows.slice(1) : rawRows;
 
   return dataRows.map((r, index) => {
-    let subjectRaw = (r[0] || '').trim().toLowerCase();
-    let subject = defaultSubject;
-    if (subjectRaw.includes('chem')) subject = 'Chemistry';
-    else if (subjectRaw.includes('math')) subject = 'Mathematics';
-    else if (subjectRaw.includes('phys')) subject = 'Physics';
-
-    // If col 0 looks like question text instead of subject name in single-subject tab
-    let questionText = r[1] || '';
-    let optionA = r[2] || '';
-    let optionB = r[3] || '';
-    let optionC = r[4] || '';
-    let optionD = r[5] || '';
-    let ansRaw = r[6] || '';
-    let dateCol1 = r[7] || '';
-    let dateCol2 = r[8] || '';
-
-    if (!questionText && r[0] && r[0].length > 15 && r[1] && r[2]) {
-      // 0-indexed tab format: Question, OptA, OptB, OptC, OptD, Ans, Date
-      questionText = r[0];
-      optionA = r[1];
-      optionB = r[2];
-      optionC = r[3];
-      optionD = r[4];
-      ansRaw = r[5] || '';
-      dateCol1 = r[6] || '';
-      dateCol2 = r[7] || '';
-    }
-
-    const options = [optionA, optionB, optionC, optionD];
+    const subjectRaw = (r[0] || '').trim().toLowerCase();
+    const subject = questionFirst
+      ? defaultSubject
+      : subjectRaw.includes('chem')
+        ? 'Chemistry'
+        : subjectRaw.includes('math')
+          ? 'Mathematics'
+          : subjectRaw.includes('phys')
+            ? 'Physics'
+            : defaultSubject;
+    const questionOffset = questionFirst ? 0 : 1;
+    const questionText = r[questionOffset] || '';
+    const optionOffset = questionOffset + 1;
+    const options = r.slice(optionOffset, optionOffset + 4);
+    const ansRaw = r[optionOffset + 4] || '';
+    const usedRaw = String(r[optionOffset + 5] || '').trim().toLowerCase();
+    const used = ['true', 'yes', 'used'].includes(usedRaw);
     const correctOption = parseCorrectOption(ansRaw, options);
-
-    let dateTag = '';
-    if (dateCol2 && dateCol2.includes('/')) dateTag = dateCol2.trim();
-    else if (dateCol1 && dateCol1.includes('/')) dateTag = dateCol1.trim();
+    const dateTag = r.slice(optionOffset + 5)
+      .map(normalizeSheetDate)
+      .find(Boolean) || '';
 
     return {
-      id: `${defaultSubject.toLowerCase()}_q_${index + 1}`,
+      id: `${subject.toLowerCase()}_q_${index + 1}`,
       subject,
       question: questionText,
       options,
       correctOption,
+      used,
       dateTag,
-      rawIndex: index + 1
+      rawIndex: index + 1,
+      sheetRow: index + (hasHeader ? 2 : 1),
+      sheetTabGid,
+      usedColumn: optionOffset + 6
     };
   }).filter(q => q.question && q.options[0]);
 }
@@ -185,14 +213,23 @@ async function fetchQuestionsFromSheet(forceRefresh = false) {
         axios.get(getTabCsvUrl(SHEET_TAB_GIDS.math), { timeout: 10000 }).catch(e => ({ data: '' }))
       ]);
 
-      const physQs = physRes.data ? parseSheetRows(parseCSV(physRes.data), 'Physics') : [];
-      const chemQs = chemRes.data ? parseSheetRows(parseCSV(chemRes.data), 'Chemistry') : [];
-      const mathQs = mathRes.data ? parseSheetRows(parseCSV(mathRes.data), 'Mathematics') : [];
+      const physQs = physRes.data ? parseSheetRows(parseCSV(physRes.data), 'Physics', SHEET_TAB_GIDS.physics) : [];
+      const chemQs = chemRes.data ? parseSheetRows(parseCSV(chemRes.data), 'Chemistry', SHEET_TAB_GIDS.chemistry) : [];
+      const mathQs = mathRes.data ? parseSheetRows(parseCSV(mathRes.data), 'Mathematics', SHEET_TAB_GIDS.math) : [];
 
       allParsed = [...physQs, ...chemQs, ...mathQs];
     } else {
       const response = await axios.get(getTabCsvUrl(SHEET_TAB_GIDS.physics), { timeout: 10000 });
-      allParsed = parseSheetRows(parseCSV(response.data), 'Physics');
+      allParsed = parseSheetRows(parseCSV(response.data), 'Physics', SHEET_TAB_GIDS.physics);
+    }
+
+    // Each tab request is allowed to fail independently so that one unavailable
+    // subject does not take down the daily target.  Do not cache an empty
+    // result, though: an empty cache makes the scoring route silently score
+    // against a different fallback set than the questions the student saw.
+    if (allParsed.length === 0) {
+      console.warn('[GoogleSheet] No questions were returned; using the built-in daily target set.');
+      return getFallbackQuestions();
     }
 
     questionsCache = allParsed;
@@ -262,11 +299,19 @@ async function getTodayTargetQuestions() {
   // Helper to find question matching date tag or fallback to deterministic rotation
   const selectQuestion = (pool, seedOffset) => {
     if (pool.length === 0) return null;
-    // 1. Try dateTag match (M/D/YYYY or MM/DD/YYYY)
-    const matched = pool.find(q => q.dateTag === dateInfo.mdYYYY || q.dateTag === dateInfo.mmddYYYY);
+    // Prefer the question rows that the Form automation marked for today's date.
+    const matched = pool.find(q => q.dateTag === dateInfo.yyyyMMdd);
     if (matched) return matched;
 
-    // 2. Deterministic pick using dayOfYear hash to rotate unserved questions
+    // 2. Form-selected rows are marked Used=true before DataUsed is populated.
+    // Prefer the last such row so the app follows the current Google Form set.
+    let latestUndatedFormQuestion = null;
+    for (const question of pool) {
+      if (question.used && !question.dateTag) latestUndatedFormQuestion = question;
+    }
+    if (latestUndatedFormQuestion) return latestUndatedFormQuestion;
+
+    // 3. Deterministic pick when the sheet has no dated or Form-selected row.
     const index = (dateInfo.dayOfYear + seedOffset) % pool.length;
     return pool[index];
   };
@@ -281,24 +326,54 @@ async function getTodayTargetQuestions() {
     todayMath || getFallbackQuestions()[2]
   ];
 
+  const sheetQuestions = questions.filter(q => q.sheetTabGid && q.sheetRow && q.usedColumn);
+  if (sheetQuestions.length > 0) {
+    await markQuestionsUsed(sheetQuestions, dateInfo.mdYYYY);
+  }
+
+  const publicQuestions = questions.map(q => ({
+    id: q.id,
+    subject: q.subject,
+    question: q.question,
+    options: q.options,
+    rawIndex: q.rawIndex
+  }));
+  const questionSetId = createHash('sha256')
+    .update(JSON.stringify(publicQuestions.map(q => [q.id, q.subject, q.question, q.options])))
+    .digest('hex');
+
   return {
     targetDate: dateInfo.yyyyMMdd,
     dateDisplay: dateInfo.mdYYYY,
     timeRemainingSeconds: dateInfo.timeRemainingSeconds,
-    questions: questions.map(q => ({
-      id: q.id,
-      subject: q.subject,
-      question: q.question,
-      options: q.options,
-      rawIndex: q.rawIndex
-      // Note: We hide correctOption when sending to frontend before submission!
-    })),
+    questions: publicQuestions,
+    questionSetId,
     // Private answer lookup table for scoring
     _answersMap: questions.reduce((acc, q) => {
       acc[q.id] = q.correctOption;
       return acc;
     }, {})
   };
+}
+
+async function markQuestionsUsed(questions, date) {
+  if (!SHEET_WRITER_URL || !SHEET_WRITER_TOKEN) {
+    throw new Error('Daily Target sheet writer is not configured. Set DAILY_TARGET_SHEET_WRITER_URL and DAILY_TARGET_SHEET_WRITER_TOKEN.');
+  }
+
+  const response = await axios.post(SHEET_WRITER_URL, {
+    token: SHEET_WRITER_TOKEN,
+    date,
+    questions: questions.map(q => ({
+      sheetTabGid: q.sheetTabGid,
+      sheetRow: q.sheetRow,
+      usedColumn: q.usedColumn
+    }))
+  }, { timeout: 10000 });
+
+  if (!response.data?.success) {
+    throw new Error(response.data?.error || 'Google Sheets did not confirm the Used/date update.');
+  }
 }
 
 /**

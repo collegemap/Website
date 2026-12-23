@@ -1,9 +1,15 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import './CancellationRefundPolicy.scss';
 
 const CancellationRefundPolicy = () => {
     return (
         <div className="cancellation-refund">
+            <Helmet>
+                <title>Cancellation & Refund Policy | CollegeMap</title>
+                <meta name="description" content="Read the CollegeMap cancellation and refund policy for paid counseling sessions and advanced tool access." />
+                <link rel="canonical" href="https://collegemap.in/refund" />
+            </Helmet>
             <div className="container">
                 <h1>Cancellation and Refund Policy</h1>
                 <p className="last-updated">Effective Date: April 25, 2025</p>

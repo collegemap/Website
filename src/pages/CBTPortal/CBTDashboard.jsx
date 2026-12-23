@@ -6,8 +6,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import './CBTDashboard.scss';
 import ProfileIcon from '../../components/ProfileIcon/ProfileIcon';
 import { downloadTestAnalysisPDF } from './pdfGenerator';
-import { loadImageBasedTest, resolveImageUrl } from './testLoader';
+import { loadImageBasedTest, resolveImageUrl, formatCleanAnswer } from './testLoader';
 import { getTestResults } from '../../services/supabaseService';
+import { getTestResultsByEmail } from './backend/localStorageManager';
+import QuestionHintWidget from './QuestionHintWidget';
+import Seo from '../../components/Seo/Seo';
 
 const CBTDashboard = () => {
   const [testHistory, setTestHistory] = useState([]);
@@ -21,40 +24,36 @@ const CBTDashboard = () => {
   const { isLoggedIn, user } = useAuth();
   const { userProfile, refreshProfile } = useUserProfile();
 
-  useEffect(() => {
-    // Check profile and load if needed
-    const loadAndFetch = async () => {
-      if (!userProfile) {
-        const emailStored = sessionStorage.getItem('userEmail');
-        if (!emailStored) {
-          navigate('/login', { state: { redirectTo: '/exams/dashboard' } });
-          return;
+  const resolveUserEmail = () => {
+    return (
+      userProfile?.email ||
+      user?.email ||
+      sessionStorage.getItem('userEmail') ||
+      localStorage.getItem('userEmail') ||
+      (() => {
+        try {
+          return JSON.parse(localStorage.getItem('userSession') || '{}')?.email;
+        } catch {
+          return null;
         }
-        // Fetch profile from Supabase
-        await refreshProfile(emailStored);
-      }
-      // Profile exists, fetch test history
-      fetchTestHistory();
-    };
-    
-    loadAndFetch();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+      })() ||
+      (() => {
+        try {
+          return JSON.parse(localStorage.getItem('userProfile') || '{}')?.email;
+        } catch {
+          return null;
+        }
+      })()
+    );
+  };
 
-  const fetchTestHistory = async () => {
+  const fetchTestHistory = async (targetEmail) => {
     try {
       setLoading(true);
-      if (!userProfile?.email) {
-        console.warn('⚠️ [DASHBOARD] No user profile found');
-        setTestHistory([]);
-        setLoading(false);
-        return;
-      }
-
-      const userEmail = userProfile.email;
+      const userEmail = targetEmail || resolveUserEmail();
 
       if (!userEmail) {
-        console.warn('⚠️ [DASHBOARD] No email in user profile');
+        console.warn('⚠️ [DASHBOARD] No user email found');
         setTestHistory([]);
         setLoading(false);
         return;
@@ -63,13 +62,24 @@ const CBTDashboard = () => {
       console.log('📊 [DASHBOARD] Fetching test history for:', userEmail);
 
       // Fetch from Supabase
-      const results = await getTestResults(userEmail);
-      
-      console.log(`✅ [DASHBOARD] Fetched ${results.length} results from Supabase`);
-      
-      // Sort by date (most recent first)
-      const sortedResults = sortTestsByDate(results);
-      
+      const supabaseResults = (await getTestResults(userEmail)) || [];
+      // Also fetch from local storage
+      const localResults = getTestResultsByEmail(userEmail) || [];
+
+      // Merge and deduplicate by testId + timestamp (within 10s) or id
+      const combined = [...supabaseResults];
+      for (const local of localResults) {
+        const alreadyExists = combined.some(r =>
+          (r.testId === local.testId && Math.abs(new Date(r.completedAt).getTime() - new Date(local.completedAt).getTime()) < 10000) ||
+          (r.id && local.id && r.id === local.id)
+        );
+        if (!alreadyExists) {
+          combined.push(local);
+        }
+      }
+
+      console.log(`✅ [DASHBOARD] Fetched ${supabaseResults.length} from Supabase, ${localResults.length} from local storage (Total: ${combined.length})`);
+      const sortedResults = sortTestsByDate(combined);
       setTestHistory(sortedResults);
     } catch (error) {
       console.error('❌ [DASHBOARD] Error fetching test history:', error);
@@ -78,6 +88,21 @@ const CBTDashboard = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const emailStored = resolveUserEmail();
+    if (!emailStored && !userProfile) {
+      navigate('/login', { state: { redirectTo: '/exams/dashboard' } });
+      return;
+    }
+
+    if (emailStored) {
+      fetchTestHistory(emailStored);
+      if (!userProfile) {
+        refreshProfile(emailStored);
+      }
+    }
+  }, [userProfile?.email, user?.email]);
 
   const formatTime = (seconds) => {
     if (!seconds) return '0s';
@@ -204,6 +229,12 @@ const CBTDashboard = () => {
 
   return (
     <div className="cbt-dashboard">
+      <Seo
+        title="My Test Dashboard | CollegeMap"
+        description="Review your JEE mock test history, subject accuracy, and time analysis."
+        path="/exams/dashboard"
+        noindex
+      />
       <motion.div
         className="dashboard-header"
         initial={{ opacity: 0, y: -20 }}
@@ -217,7 +248,7 @@ const CBTDashboard = () => {
         <div className="header-actions">
           <button
             className="back-button"
-            onClick={() => navigate('/practice-mock-tests')}
+            onClick={() => navigate('/jee-mock-tests')}
           >
             ← Back to Portal
           </button>
@@ -237,7 +268,7 @@ const CBTDashboard = () => {
             <p>Start taking tests to see your results and analysis here</p>
             <button
               className="start-test-button"
-              onClick={() => navigate('/practice-mock-tests')}
+              onClick={() => navigate('/jee-mock-tests')}
             >
               Take Your First Test
             </button>
@@ -591,11 +622,17 @@ const CBTDashboard = () => {
                         </div>
                       )}
 
-                      {question.questionType !== 'integer' && question.options && question.options.length > 0 && (
+                      {/* Display options breakdown only when options contain meaningful distinct text */}
+                      {question.questionType !== 'integer' && question.options && question.options.some(opt => 
+                        opt.optionText && 
+                        opt.optionText.trim() !== '' && 
+                        opt.optionText.trim().toLowerCase() !== 'undefined' && 
+                        opt.optionText.trim().toLowerCase() !== (opt.optionId || '').toLowerCase()
+                      ) && (
                         <div className="options-breakdown">
                           {question.options.map((option, optIndex) => (
                             <div key={option.optionKey || option.optionId || optIndex} className="option-item">
-                              <strong>{option.optionId}.</strong> {option.optionText || option.optionText}
+                              <strong>{option.optionId}.</strong> {option.optionText}
                             </div>
                           ))}
                         </div>
@@ -605,15 +642,18 @@ const CBTDashboard = () => {
                         <div className="answer-row">
                           <span className="answer-label">Your Answer:</span>
                           <span className={`answer-value ${question.isCorrect ? 'correct' : question.userAnswer !== 'Not Attempted' ? 'incorrect' : 'unattempted'}`}>
-                            {question.userAnswer || 'Not Attempted'}
+                            {formatCleanAnswer(question.userAnswer, question.questionType)}
                           </span>
                         </div>
                         <div className="answer-row">
                           <span className="answer-label">Correct Answer:</span>
                           <span className="answer-value correct">
-                            {question.questionType === 'integer' 
-                              ? (question.correctAnswer || question.correctIntegerAnswer || 'N/A')
-                              : (question.correctAnswer || 'N/A')}
+                            {formatCleanAnswer(
+                              question.questionType === 'integer' 
+                                ? (question.correctIntegerAnswer ?? question.correctAnswer)
+                                : (question.correctAnswer || question.correctAnswerKeys),
+                              question.questionType
+                            )}
                           </span>
                         </div>
                         <div className="answer-row">
@@ -623,6 +663,10 @@ const CBTDashboard = () => {
                           </span>
                         </div>
                       </div>
+
+                      {!question.isCorrect && (
+                        <QuestionHintWidget question={question} testId={selectedTest?.testId || selectedTest?.id} />
+                      )}
                     </div>
                   ))
                 ) : (

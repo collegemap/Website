@@ -90,9 +90,9 @@ const Navbar = () => {
                     {userType === 'jee' ? (
                         <>
                             <li><Link to="/" onClick={() => setIsMenuOpen(false)}>Home</Link></li>
-                            <li><Link to="/Resources" onClick={() => setIsMenuOpen(false)}>Top Resources</Link></li>
-                            <li><Link to="/StudyWithIITians" onClick={() => setIsMenuOpen(false)}>Study With IITians</Link></li>
-                            <li><Link to="/Mentorship" onClick={() => setIsMenuOpen(false)}>Mentorship</Link></li>
+                            <li><Link to="/resources" onClick={() => setIsMenuOpen(false)}>Top Resources</Link></li>
+                            <li><Link to="/study-with-iitians" onClick={() => setIsMenuOpen(false)}>Study With IITians</Link></li>
+                            <li><Link to="/mentorship" onClick={() => setIsMenuOpen(false)}>Mentorship</Link></li>
                             
                             <li
                                 className="nav-dropdown"
@@ -109,7 +109,7 @@ const Navbar = () => {
                                 </span>
                                 {pyqDropdownOpen && (
                                     <ul className="dropdown-menu">
-                                        <li><Link to="/practice-mock-tests" onClick={() => setIsMenuOpen(false)}>Test Portal</Link></li>
+                                        <li><Link to="/jee-mock-tests" onClick={() => setIsMenuOpen(false)}>Test Portal</Link></li>
                                         <li><Link to="/pyq" onClick={() => setIsMenuOpen(false)}>Past Year Papers</Link></li>
                                         <li><Link to="/jee-daily-target" onClick={() => setIsMenuOpen(false)}>JEE Daily Target</Link></li>
                                     </ul>
@@ -139,21 +139,21 @@ const Navbar = () => {
                                                 Switch to Find Colleges
                                             </button>
                                         </li>
-                                        <li><Link to="/TalkToIITians" onClick={() => { handleSwitchNav('college', '/TalkToIITians'); setCollegeDropdownOpen(false); }}>Talk to IITians</Link></li>
-                                        <li><Link to="/BranchComparision" onClick={() => { handleSwitchNav('college', '/BranchComparision'); setCollegeDropdownOpen(false); }}>Branch Comparison</Link></li>
-                                        <li><Link to="/CollegePredictor" onClick={() => { handleSwitchNav('college', '/CollegePredictor'); setCollegeDropdownOpen(false); }}>College Predictor</Link></li>
-                                        <li><Link to="/College" onClick={() => { handleSwitchNav('college', '/College'); setCollegeDropdownOpen(false); }}>Read About Colleges</Link></li>
+                                        <li><Link to="/talk-to-iitians" onClick={() => { handleSwitchNav('college', '/talk-to-iitians'); setCollegeDropdownOpen(false); }}>Talk to IITians</Link></li>
+                                        <li><Link to="/branch-comparison" onClick={() => { handleSwitchNav('college', '/branch-comparison'); setCollegeDropdownOpen(false); }}>Branch Comparison</Link></li>
+                                        <li><Link to="/college-predictor" onClick={() => { handleSwitchNav('college', '/college-predictor'); setCollegeDropdownOpen(false); }}>College Predictor</Link></li>
+                                        <li><Link to="/colleges" onClick={() => { handleSwitchNav('college', '/colleges'); setCollegeDropdownOpen(false); }}>Read About Colleges</Link></li>
                                     </ul>
                                 )}
                             </li>
                         </>
                     ) : (
                         <>
-                            <li><Link to="/home" onClick={() => setIsMenuOpen(false)}>Home</Link></li>
-                            <li><Link to="/TalkToIITians" onClick={() => setIsMenuOpen(false)}>Talk to IITian</Link></li>
-                            <li><Link to="/BranchComparision" onClick={() => setIsMenuOpen(false)}>Branch Comparison</Link></li>
-                            <li><Link to="/CollegePredictor" onClick={() => setIsMenuOpen(false)}>College Predictor</Link></li>
-                            <li><Link to="/College" onClick={() => setIsMenuOpen(false)}>Read About Colleges</Link></li>
+                            <li><Link to="/" onClick={() => setIsMenuOpen(false)}>Home</Link></li>
+                            <li><Link to="/talk-to-iitians" onClick={() => setIsMenuOpen(false)}>Talk to IITian</Link></li>
+                            <li><Link to="/branch-comparison" onClick={() => setIsMenuOpen(false)}>Branch Comparison</Link></li>
+                            <li><Link to="/college-predictor" onClick={() => setIsMenuOpen(false)}>College Predictor</Link></li>
+                            <li><Link to="/colleges" onClick={() => setIsMenuOpen(false)}>Read About Colleges</Link></li>
                             
                             <li
                                 className="nav-dropdown"
@@ -178,10 +178,10 @@ const Navbar = () => {
                                                 Switch to JEE Preparation
                                             </button>
                                         </li>
-                                        <li><Link to="/Resources" onClick={() => { handleSwitchNav('jee', '/Resources'); setJeeDropdownOpen(false); }}>Top Resources</Link></li>
-                                        <li><Link to="/StudyWithIITians" onClick={() => { handleSwitchNav('jee', '/StudyWithIITians'); setJeeDropdownOpen(false); }}>Study With IITians</Link></li>
-                                        <li><Link to="/Mentorship" onClick={() => { handleSwitchNav('jee', '/Mentorship'); setJeeDropdownOpen(false); }}>Mentorship</Link></li>
-                                        <li><Link to="/practice-mock-tests" onClick={() => { handleSwitchNav('jee', '/practice-mock-tests'); setJeeDropdownOpen(false); }}>Test Portal</Link></li>
+                                        <li><Link to="/resources" onClick={() => { handleSwitchNav('jee', '/resources'); setJeeDropdownOpen(false); }}>Top Resources</Link></li>
+                                        <li><Link to="/study-with-iitians" onClick={() => { handleSwitchNav('jee', '/study-with-iitians'); setJeeDropdownOpen(false); }}>Study With IITians</Link></li>
+                                        <li><Link to="/mentorship" onClick={() => { handleSwitchNav('jee', '/mentorship'); setJeeDropdownOpen(false); }}>Mentorship</Link></li>
+                                        <li><Link to="/jee-mock-tests" onClick={() => { handleSwitchNav('jee', '/jee-mock-tests'); setJeeDropdownOpen(false); }}>Test Portal</Link></li>
                                         <li><Link to="/pyq" onClick={() => { handleSwitchNav('jee', '/pyq'); setJeeDropdownOpen(false); }}>Past Year Papers</Link></li>
                                         <li><Link to="/jee-daily-target" onClick={() => { handleSwitchNav('jee', '/jee-daily-target'); setJeeDropdownOpen(false); }}>JEE Daily Target</Link></li>
                                     </ul>

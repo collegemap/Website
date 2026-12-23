@@ -6,7 +6,7 @@ const tools = [
     title: "College Predictor",
     desc: "Predict colleges you can get based on your rank",
     cta: "Try Now",
-    to: "/CollegePredictor",
+    to: "/college-predictor",
     color: "#10c3bc",
     // bg: "#e6faf9",
     // icon: (
@@ -20,7 +20,7 @@ const tools = [
     title: "Branch Comparison",
     desc: "Compare branches, placements, fees, ROI and more",
     cta: "Compare",
-    to: "/BranchComparision",
+    to: "/branch-comparison",
     color: "#10c3bc",
     bg: "#f0effe",
     // icon: (
@@ -33,7 +33,7 @@ const tools = [
     title: "Talk to IITians",
     desc: "Connect with seniors from top colleges",
     cta: "Connect",
-    to: "/TalkToIITians",
+    to: "/talk-to-iitians",
     color: "#10c3bc",
     bg: "#fefce8",
     // icon: (
@@ -48,7 +48,7 @@ const tools = [
     title: "Counselling Guide",
     desc: "Complete JoSAA counselling process explained",
     cta: "Explore",
-    to: "/College",
+    to: "/colleges",
     color: "#10c3bc",
     bg: "#ecfdf5",
     // icon: (
@@ -63,7 +63,7 @@ const tools = [
     title: "Read About Colleges",
     desc: "Detailed insights about colleges across India",
     cta: "Read Now",
-    to: "/College",
+    to: "/colleges",
     color: "#10c3bc",
     bg: "#eff6ff",
     // icon: (

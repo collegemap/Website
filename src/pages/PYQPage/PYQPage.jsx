@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import Seo from '../../components/Seo/Seo';
 import './PYQPage.scss';
 import { pyqData } from './PYQData';
 
@@ -98,13 +99,47 @@ const PYQPage = () => {
   const cardLabel = (paper) =>
     `${paper.exam} ${paper.year} – ${paper.date} (${paper.shift})`;
 
+  const descriptiveTitle = (paper) =>
+    `${paper.exam} ${paper.year} ${paper.date} ${paper.shift} Paper with Solutions`;
+
+  const pyqFaqs = [
+    {
+      q: 'Are all JEE Main previous year question papers free to download?',
+      a: 'Yes. All 50+ official JEE Main shift-wise question papers and answer keys listed on CollegeMap are completely free to view and download in PDF format.',
+    },
+    {
+      q: 'Which years and sessions are covered in the PYQ archive?',
+      a: 'Our archive includes shift-by-shift JEE Main Session 1 (January/February) and Session 2 (April) question papers from 2023, 2024, and 2025 along with official answer keys.',
+    },
+    {
+      q: 'Can I attempt these past papers as timed online mock tests instead of PDFs?',
+      a: 'Yes! You can attempt official previous-year JEE Main papers in a live NTA Computer Based Test (CBT) interface with timers and instant analytics on the CollegeMap JEE Mock Tests portal.',
+    },
+    {
+      q: 'How many previous year papers should I solve before JEE Main?',
+      a: 'Most 99+ percentile scorers solve at least 15 to 25 recent shift papers under strict 3-hour exam conditions to master time allocation and spot repeated question patterns.',
+    },
+  ];
+
+  const pyqFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pyqFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   return (
     <div className="pyq-page">
-      <Helmet>
-        <title>JEE Main Previous Year Papers | Download PYQs with Solutions — CollegeMap</title>
-        <meta name="description" content="Download JEE Main previous year question papers with detailed solutions and answer keys. Browse by year, session, and shift. Free PDFs for JEE 2023, 2024 & 2025 papers." />
-        <link rel="canonical" href="https://collegemap.in/pyq" />
-      </Helmet>
+      <Seo
+        title="JEE Main Previous Year Question Papers (2023–2025) | Shift-wise PDFs & Solutions — CollegeMap"
+        description="Download official JEE Main previous year question papers with answer keys and solutions. Filter 50+ shift-wise Session 1 and Session 2 PDFs or attempt them in live CBT mode."
+        path="/pyq"
+      >
+        <script type="application/ld+json">{JSON.stringify(pyqFaqSchema)}</script>
+      </Seo>
       {/* ── Header ─────────────────────────────── */}
       <motion.div
         className="pyq-header"
@@ -221,15 +256,28 @@ const PYQPage = () => {
 
                   <div className="pyq-card-actions">
                     {paper.paperUrl ? (
-                      <button
-                        className="pyq-btn pyq-btn--paper"
-                        onClick={() => openModal(`${cardLabel(paper)} — Question Paper`, paper.paperUrl)}
-                      >
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                        </svg>
-                        View Paper
-                      </button>
+                      <>
+                        <button
+                          className="pyq-btn pyq-btn--paper"
+                          onClick={() => openModal(`${cardLabel(paper)} — Question Paper`, paper.paperUrl)}
+                        >
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                          </svg>
+                          View Paper
+                        </button>
+                        <a
+                          href={paper.paperUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={descriptiveTitle(paper)}
+                          aria-label={descriptiveTitle(paper)}
+                          className="pyq-btn pyq-btn--answer"
+                          style={{ textDecoration: 'none' }}
+                        >
+                          PDF Link ↗
+                        </a>
+                      </>
                     ) : (
                       <button className="pyq-btn pyq-btn--disabled" disabled>
                         Paper Coming Soon
@@ -237,15 +285,19 @@ const PYQPage = () => {
                     )}
 
                     {paper.answerUrl && (
-                      <button
+                      <a
+                        href={paper.answerUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`${descriptiveTitle(paper)} Answer Key`}
                         className="pyq-btn pyq-btn--answer"
-                        onClick={() => openModal(`${cardLabel(paper)} — Answer Key`, paper.answerUrl)}
+                        style={{ textDecoration: 'none' }}
                       >
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
                           <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
                         </svg>
                         Answer Key
-                      </button>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -254,6 +306,34 @@ const PYQPage = () => {
           </div>
         )}
       </motion.div>
+
+      {/* ── SEO Guide & FAQ Section (Fix 8) ───── */}
+      <section style={{ maxWidth: '1100px', margin: '36px auto 48px', padding: '28px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', color: '#334155', lineHeight: 1.75 }}>
+        <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', marginBottom: '12px' }}>
+          How to Use JEE Main Previous Year Question Papers (PYQs) Effectively
+        </h2>
+        <p style={{ marginBottom: '12px' }}>
+          Solving official NTA JEE Main previous year papers is the single highest-ROI activity in the final months before Session 1 and Session 2. Every shift paper on this page reflects the exact difficulty distribution, NTA wording style, and numerical-value formatting tested in the real exam across Physics, Chemistry, and Mathematics.
+        </p>
+        <p style={{ marginBottom: '12px' }}>
+          Start by filtering by <strong>Year</strong>, <strong>Session</strong> (January Session 1 or April Session 2), and <strong>Shift</strong> above. Download the paper PDF for offline revision or attempt the shift interactively inside our <Link to="/jee-mock-tests" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>Free JEE Mock Test CBT Portal</Link> with a 3-hour countdown timer and automated score breakdown.
+        </p>
+        <p style={{ marginBottom: '20px' }}>
+          After solving each paper, log recurring conceptual errors, check topic frequency against our <Link to="/resources" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>JEE Busters Short Notes &amp; Formula Sheets</Link>, and benchmark your target percentile against real institute closing ranks using the <Link to="/college-predictor/tool" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>CollegeMap College Predictor</Link>.
+        </p>
+
+        <h3 style={{ fontSize: '1.18rem', fontWeight: 700, color: '#0f172a', marginBottom: '12px' }}>
+          Frequently Asked Questions — JEE Main PYQs
+        </h3>
+        <div style={{ display: 'grid', gap: '12px' }}>
+          {pyqFaqs.map((faq, idx) => (
+            <div key={idx} style={{ background: '#f8fafc', border: '1px solid #f1f5f9', borderRadius: '10px', padding: '14px 16px' }}>
+              <h4 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#0f172a', margin: '0 0 6px' }}>{faq.q}</h4>
+              <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0 }}>{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* ── PDF Modal ──────────────────────────── */}
       <AnimatePresence>

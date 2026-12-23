@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from "react-router-dom";
 import './SeminarPage.scss';
 import mentorImage from '../../assets/mentor.png';
@@ -81,6 +82,11 @@ const SeminarPage = () => {
 
     return (
         <div className="seminar-page">
+            <Helmet>
+                <title>JEE Strategy Online Seminar | Free IITian Guidance — CollegeMap</title>
+                <meta name="description" content="Join our free live online strategy seminar by IIT Bombay students. Learn proven time management, exam-day techniques, and score boosting strategies for JEE." />
+                <link rel="canonical" href="https://collegemap.in/seminar" />
+            </Helmet>
             {/* --- Hero Section --- */}
             <header className="hero-section">
                 <p className="subtitle">By IITians, for Future IITians</p>

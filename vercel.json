@@ -7,5 +7,71 @@
     "env": {
       "REACT_APP_COLLEGEMAP_API_URL": "https://backend-college-map.vercel.app"
     }
-  }
+  },
+  "trailingSlash": false,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.collegemap.in"
+        }
+      ],
+      "destination": "https://collegemap.in/:path*",
+      "statusCode": 301
+    },
+    { "source": "/EnergyBatch", "destination": "/mentorship", "statusCode": 301 },
+    { "source": "/energybatch", "destination": "/mentorship", "statusCode": 301 },
+    { "source": "/energy-batch", "destination": "/mentorship", "statusCode": 301 },
+    { "source": "/StudyWithIITians", "destination": "/study-with-iitians", "statusCode": 301 },
+    { "source": "/studywithiitians", "destination": "/study-with-iitians", "statusCode": 301 },
+    { "source": "/jee-community", "destination": "/study-with-iitians", "statusCode": 301 },
+    { "source": "/community", "destination": "/study-with-iitians", "statusCode": 301 },
+    { "source": "/CollegePredictor", "destination": "/college-predictor", "statusCode": 301 },
+    { "source": "/collegepredictor", "destination": "/college-predictor", "statusCode": 301 },
+    { "source": "/CollegePredictor/results", "destination": "/college-predictor/results", "statusCode": 301 },
+    { "source": "/CollegePredictor/tool", "destination": "/college-predictor/tool", "statusCode": 301 },
+    { "source": "/BranchComparision", "destination": "/branch-comparison", "statusCode": 301 },
+    { "source": "/branchcomparision", "destination": "/branch-comparison", "statusCode": 301 },
+    { "source": "/BranchComparision/tool", "destination": "/branch-comparison/tool", "statusCode": 301 },
+    { "source": "/BranchComparison", "destination": "/branch-comparison", "statusCode": 301 },
+    { "source": "/branchcomparison", "destination": "/branch-comparison", "statusCode": 301 },
+    { "source": "/BranchComparison/tool", "destination": "/branch-comparison/tool", "statusCode": 301 },
+    { "source": "/practice-mock-tests", "destination": "/jee-mock-tests", "statusCode": 301 },
+    { "source": "/HowItWorks2", "destination": "/how-it-works", "statusCode": 301 },
+    { "source": "/HowItWorks", "destination": "/how-it-works", "statusCode": 301 },
+    { "source": "/howitworks", "destination": "/how-it-works", "statusCode": 301 },
+    { "source": "/AboutUs", "destination": "/about-us", "statusCode": 301 },
+    { "source": "/aboutus", "destination": "/about-us", "statusCode": 301 },
+    { "source": "/Mentorship", "destination": "/mentorship", "statusCode": 301 },
+    { "source": "/TalkToIITians", "destination": "/talk-to-iitians", "statusCode": 301 },
+    { "source": "/talktoiitians", "destination": "/talk-to-iitians", "statusCode": 301 },
+    { "source": "/College", "destination": "/colleges", "statusCode": 301 },
+    { "source": "/Privacy-Policy", "destination": "/privacy-policy", "statusCode": 301 },
+    { "source": "/Terms-and-Conditions", "destination": "/terms-and-conditions", "statusCode": 301 },
+    { "source": "/ComingSoon", "destination": "/coming-soon", "statusCode": 301 },
+    { "source": "/Resources", "destination": "/resources", "statusCode": 301 },
+    { "source": "/Resources/:path*", "destination": "/resources/:path*", "statusCode": 301 },
+    { "source": "/Questionaire", "destination": "/questionnaire", "statusCode": 301 },
+    { "source": "/MobileLogin", "destination": "/login", "statusCode": 301 },
+    { "source": "/cbt-portal", "destination": "/jee-mock-tests", "statusCode": 301 },
+    { "source": "/cbt-portal/:path*", "destination": "/jee-mock-tests", "statusCode": 301 },
+    { "source": "/exams", "destination": "/jee-mock-tests", "statusCode": 301 },
+    { "source": "/home", "destination": "/", "statusCode": 301 },
+    { "source": "/resource", "destination": "/resources", "statusCode": 301 },
+    { "source": "/EnhancedQuestions", "destination": "/enhanced-questions", "statusCode": 301 },
+    { "source": "/Contact-Us", "destination": "/contact", "statusCode": 301 },
+    { "source": "/contact-us", "destination": "/contact", "statusCode": 301 },
+    { "source": "/Our-Team", "destination": "/team", "statusCode": 301 },
+    { "source": "/our-team", "destination": "/team", "statusCode": 301 },
+    { "source": "/Cancellation-and-Refund", "destination": "/refund", "statusCode": 301 },
+    { "source": "/cancellation-and-refund", "destination": "/refund", "statusCode": 301 },
+    { "source": "/ResultsPage", "destination": "/results", "statusCode": 301 },
+    { "source": "/resultspage", "destination": "/results", "statusCode": 301 },
+    { "source": "/SeminarPage", "destination": "/seminar", "statusCode": 301 },
+    { "source": "/seminarpage", "destination": "/seminar", "statusCode": 301 },
+    { "source": "/pyq-advanced", "destination": "/pyq", "statusCode": 301 }
+  ]
 }

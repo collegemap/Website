@@ -166,12 +166,12 @@ const MobileLogin = () => {
                 login({ token: data.token });
 
 
-                if (redirectTo === "/EnhancedQuestions") {
-                    navigate(redirectTo);
+                if (redirectTo === "/EnhancedQuestions" || redirectTo === "/enhanced-questions") {
+                    navigate("/enhanced-questions");
                 } else if (redirectTo) {
                     navigate(redirectTo);
                 } else {
-                    navigate("/Questionaire");
+                    navigate("/questionnaire");
                 }
 
             } else {

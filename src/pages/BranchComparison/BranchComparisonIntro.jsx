@@ -11,7 +11,7 @@ export default function BranchComparisonIntro() {
       <Helmet>
         <title>Branch Comparison Tool | Compare Different College Branches — CollegeMap</title>
         <meta name="description" content="Compare different college branches side-by-side on placements, packages, future scope, and opportunities. Make a data-driven decision between college vs branch with real IITian insights." />
-        <link rel="canonical" href="https://collegemap.in/BranchComparision" />
+        <link rel="canonical" href="https://collegemap.in/branch-comparison" />
       </Helmet>
       <section className="bc-hero">
         <div className="bc-hero-left">
@@ -23,7 +23,7 @@ export default function BranchComparisonIntro() {
             <div className="bc-tag">"Should I prioritize <b>college</b> or <b>branch</b>?"</div>
             <div className="bc-tag">"Which choice fits my <b>goals</b> better?"</div>
             <div className="bc-tag">"Which option gives better <b>opportunities</b>?"</div>
-            <button className="bc-hero-start-btn" onClick={() => navigate('/BranchComparision/tool')}>
+            <button className="bc-hero-start-btn" onClick={() => navigate('/branch-comparison/tool')}>
               Start Now
             </button>
           </div>
@@ -55,7 +55,7 @@ export default function BranchComparisonIntro() {
           <span className="bc-nav-arrow">→</span>
           <span>Make a smarter choice</span>
         </div>
-        <button className="bc-start-btn" onClick={() => navigate('/BranchComparision/tool')}>
+        <button className="bc-start-btn" onClick={() => navigate('/branch-comparison/tool')}>
           Start Now
         </button>
       </div>

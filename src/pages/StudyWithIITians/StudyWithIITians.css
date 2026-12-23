@@ -1,7 +1,18 @@
 .study-with-iitians-page {
-	background: #f5f5f5;
+	background: #f8fafc;
 	min-height: 100vh;
 	padding: 3rem 1rem 5rem;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	color: #0f172a;
+}
+
+.study-with-iitians-page *,
+.study-with-iitians-page *::before,
+.study-with-iitians-page *::after {
+	box-sizing: border-box;
+	font-family: inherit;
 }
 
 .swi-layout {
@@ -11,11 +22,11 @@
 
 .swi-page-label {
 	color: #0d9488;
-	font-size: 1.8rem;
-	font-weight: 800;
-	margin: 0 0 0.8rem;
+	font-size: 1.5rem;
+	font-weight: 700;
+	margin: 0 0 0.5rem;
 	text-transform: uppercase;
-	letter-spacing: 2px;
+	letter-spacing: 0.5px;
 	text-align: center;
 }
 
@@ -27,86 +38,567 @@
 }
 
 .swi-title {
-	font-size: clamp(2rem, 3vw, 2.6rem);
-	color: #222;
+	font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+	color: #0f172a;
 	margin: 0 0 2rem;
 	padding: 0;
 	border-bottom: none;
 	text-align: center;
-	font-weight: 800;
+	font-weight: 700;
+	letter-spacing: -0.5px;
 }
 
-.swi-cards-grid {
+/* ==========================================================================
+   TOP FEATURED SECTION: JEE Mains 2027 Test Series
+   ========================================================================== */
+.swi-featured-card {
+	border-radius: 24px;
+	padding: 2.2rem 2.5rem;
+	background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 60%, #e6fffa 100%);
+	border: 1.5px solid #99f6e4;
+	box-shadow: 0 16px 40px rgba(13, 148, 136, 0.08);
+	margin-bottom: 2rem;
+	position: relative;
+	overflow: hidden;
+}
+
+.swi-featured-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 5px;
+	background: linear-gradient(90deg, #0d9488, #10c3bc, #06b6d4);
+}
+
+.swi-featured-header {
+	margin-bottom: 1.5rem;
+}
+
+.swi-tag-group {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-bottom: 0.8rem;
+	flex-wrap: wrap;
+}
+
+.swi-pill-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	background: #0d9488;
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	padding: 0.35rem 0.75rem;
+	border-radius: 9999px;
+	box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+}
+
+.swi-pill-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	background: #ecfdf5;
+	color: #059669;
+	border: 1px solid #a7f3d0;
+	font-size: 0.8rem;
+	font-weight: 700;
+	padding: 0.3rem 0.75rem;
+	border-radius: 9999px;
+}
+
+.swi-featured-title {
+	font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+	color: #0f172a;
+	font-weight: 700;
+	margin: 0 0 0.4rem;
+	letter-spacing: -0.4px;
+}
+
+.swi-featured-subtitle {
+	font-size: 1rem;
+	color: #475569;
+	margin: 0 0 1rem;
+	line-height: 1.5;
+}
+
+.swi-featured-body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+	width: 100%;
+}
+
+.swi-featured-info {
+	flex: 1 1 56%;
+	display: flex;
+	flex-direction: column;
+}
+
+.swi-featured-illustration-col {
+	flex: 0 0 380px;
+	max-width: 44%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.swi-featured-illustration-img {
+	width: 100%;
+	height: auto;
+	max-height: 290px;
+	object-fit: contain;
+	display: block;
+	filter: drop-shadow(0 10px 24px rgba(13, 148, 136, 0.1));
+	transition: transform 0.3s ease;
+}
+
+.swi-featured-illustration-img:hover {
+	transform: scale(1.02);
+}
+
+.swi-featured-list {
+	margin-bottom: 0.5rem;
+}
+
+.swi-featured-list li {
+	font-size: 1rem;
+	font-weight: 600;
+	color: #1e293b;
+	padding: 0.3rem 0;
+}
+
+.swi-featured-list li::before {
+	font-size: 1.2rem;
+	color: #0d9488;
+}
+
+.swi-footnote {
+	font-size: 0.8rem;
+	color: #64748b;
+	font-style: italic;
+	margin: 0.2rem 0 0.8rem;
+	line-height: 1.4;
+}
+
+/* Pricing strip inside left info column */
+.swi-pricing-strip {
+	background: #ffffff;
+	border: 1.5px solid #ccfbf1;
+	border-radius: 14px;
+	padding: 0.85rem 1.1rem;
+	margin-top: 0.5rem;
+	box-shadow: 0 4px 14px rgba(13, 148, 136, 0.05);
+}
+
+.swi-pricing-strip-main {
+	display: flex;
+	align-items: baseline;
+	gap: 0.35rem;
+	margin-bottom: 0.2rem;
+}
+
+.swi-pricing-curr {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.swi-pricing-amount {
+	font-size: 2rem;
+	font-weight: 800;
+	color: #0f172a;
+	line-height: 1;
+}
+
+.swi-pricing-tag {
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: #0d9488;
+	background: #f0fdfa;
+	padding: 0.2rem 0.6rem;
+	border-radius: 6px;
+	border: 1px solid #99f6e4;
+	margin-left: 0.4rem;
+}
+
+.swi-pricing-strip-desc {
+	font-size: 0.82rem;
+	color: #475569;
+	margin: 0;
+	line-height: 1.4;
+}
+
+.swi-featured-btns {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.5rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	width: 100%;
+	margin-top: 1.5rem;
+	align-items: stretch;
+}
+
+.swi-btn-yt,
+.swi-btn-wa {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.5rem !important;
+	height: 100% !important;
+	min-height: 48px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+	padding: 0.75rem 1.25rem !important;
+	font-size: 0.92rem !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	border-radius: 12px !important;
+	text-align: center !important;
+	white-space: nowrap !important;
+	align-self: stretch !important;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.swi-btn-yt {
+	background: #dc2626 !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 14px rgba(220, 38, 38, 0.22);
+}
+
+.swi-btn-yt:hover {
+	background: #b91c1c !important;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 18px rgba(220, 38, 38, 0.32);
+}
+
+.swi-btn-wa {
+	background: #16a34a !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 14px rgba(22, 163, 74, 0.22);
+}
+
+.swi-btn-wa:hover {
+	background: #15803d !important;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 18px rgba(22, 163, 74, 0.32);
+}
+
+/* ==========================================================================
+   FAQ SECTION (Middle Section)
+   ========================================================================== */
+.swi-faq-section {
+	background: #ffffff;
+	border-radius: 24px;
+	padding: 2.2rem 2.5rem;
+	border: 1.5px solid #e2e8f0;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+	margin-bottom: 2rem;
+}
+
+.swi-faq-header {
+	text-align: center;
+	margin-bottom: 1.8rem;
+}
+
+.swi-faq-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	background: #f0fdfa;
+	color: #0d9488;
+	border: 1px solid #99f6e4;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	padding: 0.3rem 0.75rem;
+	border-radius: 9999px;
+	margin-bottom: 0.6rem;
+}
+
+.swi-faq-title {
+	font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+	color: #0f172a;
+	font-weight: 700;
+	margin: 0 0 0.35rem;
+	letter-spacing: -0.4px;
+}
+
+.swi-faq-subtitle {
+	font-size: 0.95rem;
+	color: #64748b;
+	margin: 0;
+	line-height: 1.5;
+}
+
+.swi-faq-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	max-width: 860px;
+	margin: 0 auto;
+}
+
+.swi-faq-item {
+	background: #f8fafc;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 14px;
+	overflow: hidden;
+	transition: all 0.2s ease;
+}
+
+.swi-faq-item:hover {
+	border-color: #99f6e4;
+	background: #ffffff;
+}
+
+.swi-faq-item.open {
+	border-color: #0d9488;
+	background: #ffffff;
+	box-shadow: 0 8px 22px rgba(13, 148, 136, 0.08);
+}
+
+.swi-faq-question-btn {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.05rem 1.3rem;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	text-align: left;
+	color: inherit;
+}
+
+.swi-faq-q-text {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #0f172a;
+	line-height: 1.4;
+	transition: color 0.2s ease;
+}
+
+.swi-faq-item.open .swi-faq-q-text {
+	color: #0d9488;
+}
+
+.swi-faq-chevron-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #e2e8f0;
+	color: #475569;
+	flex-shrink: 0;
+	transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.swi-faq-chevron-wrap.rotated {
+	transform: rotate(180deg);
+	background: #ccfbf1;
+	color: #0d9488;
+}
+
+.swi-faq-answer {
+	padding: 0 1.3rem 1.1rem;
+	color: #475569;
+	font-size: 0.93rem;
+	line-height: 1.6;
+	border-top: 1px solid #f1f5f9;
+	margin-top: -0.2rem;
+	padding-top: 0.75rem;
+}
+
+.swi-faq-answer p {
+	margin: 0;
+}
+
+/* ==========================================================================
+   2-COLUMN SECTION: Daily Target (Left) + Join Community (Right)
+   ========================================================================== */
+.swi-two-col-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.8rem;
 	padding: 0 0 2rem;
 	align-items: stretch;
 }
 
 .swi-card {
-	border: none;
+	border: 1.5px solid #e2e8f0;
 	border-radius: 20px;
-	padding: 1.6rem;
+	padding: 1.8rem;
 	background: #ffffff;
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 	display: flex;
 	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.swi-card-link {
-	text-decoration: none;
-	color: inherit;
-	cursor: pointer;
-	transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.swi-card-link:hover {
+.swi-card:hover {
 	transform: translateY(-4px);
-	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+	border-color: #cbd5e1;
 }
 
-.swi-card-link:focus-visible {
-	outline: 3px solid #10c3bc;
-	outline-offset: 2px;
+.swi-daily-target-card:hover {
+	border-color: #fed7aa;
 }
 
-.swi-card h2 {
-	margin: 0;
-	color: #222;
-	font-size: clamp(1.2rem, 2vw, 1.5rem);
-	font-weight: 700;
+.swi-community-card:hover {
+	border-color: #99f6e4;
+}
+
+.swi-card-top-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.8rem;
 	margin-bottom: 1rem;
+	min-height: 38px;
+}
+
+.swi-card-top-bar h2 {
+	margin: 0;
+	color: #0f172a;
+	font-size: clamp(1.25rem, 2vw, 1.55rem);
+	font-weight: 700;
+}
+
+.swi-card-badge {
+	font-size: 0.78rem;
+	font-weight: 700;
+	padding: 0.3rem 0.75rem;
+	border-radius: 9999px;
+	white-space: nowrap;
+}
+
+.swi-card-badge.target {
+	background: #fff7ed;
+	color: #ea580c;
+	border: 1px solid #ffedd5;
+}
+
+.swi-card-badge.community {
+	background: #f0fdfa;
+	color: #0d9488;
+	border: 1px solid #ccfbf1;
+}
+
+/* Free T-Shirt & Perks Callout Box */
+.swi-perk-box {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+	border: 1.5px dashed #f59e0b;
+	border-radius: 14px;
+	padding: 0.85rem 1.1rem;
+	margin: 0 0 0.8rem;
+	min-height: 72px;
+}
+
+.swi-perk-box.community-perk {
+	background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+	border: 1.5px dashed #14b8a6;
+}
+
+.swi-perk-icon-wrapper {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.swi-perk-shirt-icon {
+	color: #d97706;
+}
+
+.swi-perk-sparkle-icon {
+	color: #0d9488;
+}
+
+.swi-perk-details {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+
+.swi-perk-details strong {
+	font-size: 0.9rem;
+	color: #78350f;
+	font-weight: 700;
+}
+
+.swi-perk-box.community-perk .swi-perk-details strong {
+	color: #0f766e;
+}
+
+.swi-perk-details span {
+	font-size: 0.82rem;
+	color: #92400e;
+	line-height: 1.35;
+}
+
+.swi-perk-box.community-perk .swi-perk-details span {
+	color: #115e59;
+}
+
+.swi-card .swi-footnote {
+	min-height: 20px;
+	margin: 0 0 1.2rem;
 }
 
 .swi-list {
 	list-style: none;
-	margin: 0 0 1.5rem;
+	margin: 0 0 1rem;
 	padding: 0;
 	display: grid;
-	gap: 0.8rem;
+	gap: 0.75rem;
+	flex: 1 1 auto;
 }
 
 .swi-list li {
-	color: #555;
-	font-size: 1rem;
+	color: #334155;
+	font-size: 0.98rem;
 	line-height: 1.5;
 	display: flex;
 	gap: 0.6rem;
-	align-items: center;
+	align-items: flex-start;
 }
 
 .swi-list li::before {
 	content: "✓";
 	color: #10c3bc;
-	font-weight: 800;
+	font-weight: 700;
 	flex: 0 0 auto;
 	font-size: 1.1rem;
+	margin-top: 1px;
 }
 
 .swi-action-btn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 0.6rem;
 	border: none;
 	border-radius: 12px;
@@ -119,6 +611,7 @@
 	transition: all 0.3s ease;
 	margin-top: auto;
 	align-self: flex-start;
+	width: 100%;
 }
 
 .swi-action-btn:hover {
@@ -176,8 +669,8 @@
 	margin: 0;
 	text-align: center;
 	font-size: 1.6rem;
-	font-weight: 800;
-	color: #222;
+	font-weight: 700;
+	color: #0f172a;
 }
 
 .swi-marquee-subtitle {
@@ -236,21 +729,46 @@
 }
 
 .swi-talk-section {
-	padding: 2rem 3rem;
+	padding: 2.4rem 2rem;
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: space-between;
-	gap: 2rem;
+	text-align: center;
+	gap: 1.1rem;
 	background: #ffffff;
 	border-radius: 20px;
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+	border: 1.5px solid #e2e8f0;
 }
 
-.swi-talk-section h2 {
+.swi-talk-content {
+	max-width: 680px;
+	margin: 0 auto;
+}
+
+.swi-talk-content h2 {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+	color: #0f172a;
+	font-weight: 700;
+	letter-spacing: -0.3px;
+}
+
+.swi-talk-desc {
 	margin: 0;
-	font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-	color: #222;
-	font-weight: 800;
+	font-size: 1.02rem;
+	color: #475569;
+	line-height: 1.6;
+}
+
+.swi-talk-btn {
+	width: auto !important;
+	min-width: 200px !important;
+	padding: 0.85rem 2.2rem !important;
+	font-size: 1rem !important;
+	margin: 0.3rem auto 0 !important;
+	align-self: center !important;
+	box-shadow: 0 6px 18px rgba(16, 195, 188, 0.28) !important;
 }
 
 @keyframes swi-marquee-scroll {
@@ -264,8 +782,21 @@
 }
 
 @media (max-width: 1024px) {
-	.swi-cards-grid {
+	.swi-featured-body {
+		flex-direction: column;
+		gap: 1.8rem;
+	}
+
+	.swi-featured-illustration-col {
+		flex: 1 1 auto;
+		width: 100%;
+		max-width: 340px;
+		margin: 0 auto;
+	}
+
+	.swi-two-col-grid {
 		grid-template-columns: 1fr;
+		gap: 1.5rem;
 	}
 
 	.swi-talk-section {
@@ -279,13 +810,42 @@
 		padding: 1.5rem 1rem 3rem;
 	}
 
+	.swi-featured-card {
+		padding: 1.5rem;
+		border-radius: 18px;
+		margin-bottom: 1.5rem;
+	}
+
+	.swi-featured-btns {
+		grid-template-columns: 1fr;
+	}
+
+	.swi-faq-section {
+		padding: 1.5rem 1.2rem;
+		border-radius: 18px;
+		margin-bottom: 1.5rem;
+	}
+
+	.swi-faq-question-btn {
+		padding: 0.9rem 1rem;
+	}
+
+	.swi-faq-q-text {
+		font-size: 0.92rem;
+	}
+
+	.swi-faq-answer {
+		padding: 0 1rem 0.95rem;
+		font-size: 0.88rem;
+	}
+
 	.swi-title {
 		font-size: 1.8rem;
 		margin-bottom: 1.5rem;
 	}
 
-	.swi-cards-grid {
-		gap: 1rem;
+	.swi-two-col-grid {
+		gap: 1.2rem;
 		padding: 0 0 1.5rem;
 	}
 
@@ -309,10 +869,10 @@
 	}
 
 	.swi-talk-section {
-		padding: 1.5rem;
+		padding: 1.8rem 1.25rem;
 	}
 
-	.swi-talk-section h2 {
+	.swi-talk-content h2 {
 		font-size: 1.4rem;
 	}
 }
@@ -324,7 +884,7 @@
 
 	.swi-page-label {
 		font-size: 1.1rem;
-		letter-spacing: 1px;
+		letter-spacing: 0.5px;
 		margin-bottom: 0.5rem;
 		/* prevent awkward wrapping */
 		white-space: nowrap;
@@ -336,8 +896,36 @@
 		margin-bottom: 1.25rem;
 	}
 
+	.swi-featured-card {
+		padding: 1.25rem;
+	}
+
+	.swi-featured-btns {
+		grid-template-columns: 1fr;
+	}
+
+	.swi-faq-section {
+		padding: 1.25rem 1rem;
+	}
+
+	.swi-featured-title {
+		font-size: 1.35rem;
+	}
+
+	.swi-featured-subtitle {
+		font-size: 0.95rem;
+	}
+
+	.swi-featured-pricing-card {
+		padding: 1.2rem;
+	}
+
 	.swi-card {
 		padding: 1.25rem;
+	}
+
+	.swi-card-top-bar h2 {
+		font-size: 1.2rem;
 	}
 
 	.swi-card h2 {
@@ -352,6 +940,10 @@
 	.swi-action-btn {
 		font-size: 0.9rem;
 		padding: 0.7rem 1.2rem;
+	}
+
+	.swi-talk-btn {
+		width: 100% !important;
 	}
 
 	.swi-youtube-row {
@@ -369,10 +961,10 @@
 	}
 
 	.swi-talk-section {
-		padding: 1.25rem;
+		padding: 1.5rem 1rem;
 	}
 
-	.swi-talk-section h2 {
-		font-size: 1.1rem;
+	.swi-talk-content h2 {
+		font-size: 1.25rem;
 	}
 }

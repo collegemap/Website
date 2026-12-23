@@ -1,4 +1,5 @@
 import React from "react";
+import { Helmet } from 'react-helmet-async';
 import "./HowItWorks.scss";
 
 const steps = [
@@ -50,6 +51,11 @@ const HowItWorks = () => {
 
     return (
         <div className="how-it-works-ladder">
+            <Helmet>
+                <title>How It Works: Data-Driven College & Branch Guidance | CollegeMap</title>
+                <meta name="description" content="Discover how CollegeMap's smart algorithm and 3rd/4th year IITian insights predict cutoffs and match you to your ideal engineering college and branch." />
+                <link rel="canonical" href="https://collegemap.in/how-it-works" />
+            </Helmet>
             <h2 className="main-heading">How It Works</h2>
             <p className="quote-block">
                 We use data gathered manually from students of 3rd and 4th year across all IITs, to find out about the different branches.

@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useUserProfile } from '../../context/UserProfileContext';
+import Seo from '../../components/Seo/Seo';
+import PromoSidebar from '../../components/PromoSidebar/PromoSidebar';
 import './CBTPortal.scss';
 import { discoverTests, getTestById } from './testDiscovery';
 import ProfileIcon from '../../components/ProfileIcon/ProfileIcon';
@@ -148,7 +149,7 @@ const CBTPortal = () => {
 
   const handleStartTest = (testId) => {
     if (!userProfile) {
-      navigate('/login', { state: { testId, redirectTo: '/practice-mock-tests' } });
+      navigate('/login', { state: { testId, redirectTo: '/jee-mock-tests' } });
       return;
     }
     getTestById(testId)
@@ -159,12 +160,12 @@ const CBTPortal = () => {
           setTermsAccepted(false);
         } else {
           console.error('Test not found:', testId);
-          navigate('/practice-mock-tests');
+          navigate('/jee-mock-tests');
         }
       })
       .catch(error => {
         console.error('Error loading test:', error);
-        navigate('/practice-mock-tests');
+        navigate('/jee-mock-tests');
       });
   };
 
@@ -179,13 +180,44 @@ const CBTPortal = () => {
     }
   };
 
+  const mockTestFaqs = [
+    {
+      q: 'Are the JEE Main mock tests on CollegeMap completely free?',
+      a: 'Yes. All official previous-year JEE Main shift papers and Custom Test Builder sessions on the CollegeMap CBT portal are 100% free to attempt with instant score and time analysis.',
+    },
+    {
+      q: 'How many mock tests and questions are available?',
+      a: `You can attempt ${tests.length || '20+'} full-length official JEE Main papers in real NTA CBT mode, or build custom tests from over 10,000 JEE Main PYQs and 7,500+ curated CollegeMap questions across Physics, Chemistry, and Mathematics.`,
+    },
+    {
+      q: 'How does the JEE Main CBT scoring and analysis work?',
+      a: 'Tests follow the official NTA marking scheme (+4 marks for each correct answer, -1 mark for incorrect single-choice MCQs, and 0 for unattempted questions). Your report breaks down accuracy, time per question, rapid guesses, and overtime questions.',
+    },
+    {
+      q: 'Does the test portal simulate the exact NTA exam screen?',
+      a: 'Yes. The CBT interface includes the official question palette (Not Visited, Not Answered, Answered, Marked for Review), 180-minute countdown timer, scientific calculator, and section switching between Physics, Chemistry, and Mathematics.',
+    },
+  ];
+
+  const mockTestFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: mockTestFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   return (
     <div className="cbt-portal-page">
-      <Helmet>
-        <title>JEE Mock Tests | Exam Practice with PYQs — CollegeMap</title>
-        <meta name="description" content="Attempt JEE Main mock tests in a real JEE Mains environment. Practice previous year papers with a timer, question palette, and instant results. 10,000+ JEE questions curated by IITians." />
-        <link rel="canonical" href="https://collegemap.in/practice-mock-tests" />
-      </Helmet>
+      <Seo
+        title="JEE Main Mock Tests 2027 Free | Real NTA CBT Portal & Custom Test Builder — CollegeMap"
+        description="Attempt free JEE Main mock tests in an authentic NTA CBT interface. Practice 2023–2026 shift papers and 10,000+ Physics, Chemistry & Maths questions with instant +4/-1 analysis."
+        path="/jee-mock-tests"
+      >
+        <script type="application/ld+json">{JSON.stringify(mockTestFaqSchema)}</script>
+      </Seo>
       {/* ─── Header Section ─── */}
       <motion.div
         className="cbt-portal-header"
@@ -218,7 +250,10 @@ const CBTPortal = () => {
         </div>
       </motion.div>
 
-      {/* ─── Make-your-own Test Section ─── */}
+      {/* ─── Main Body + Right Promo Sidebar ─── */}
+      <div className="cbt-body-shell">
+        <div className="cbt-body-main">
+          {/* ─── Make-your-own Test Section ─── */}
       <motion.div
         className="custom-test-section"
         initial={{ opacity: 0, y: 20 }}
@@ -227,11 +262,11 @@ const CBTPortal = () => {
       >
         <h2 className="custom-section-title">Make-your-own Test</h2>
         <p className="custom-section-desc">
-          Choose your subject, topic, difficulty &amp; number of questions to create a personalized practice test from 10000+ JEE Main and 7500+ special CollgeMap questions
+          Choose your subject, topic, difficulty &amp; number of questions to create a personalized practice test from 10000+ JEE Main and 7500+ special CollegeMap questions
         </p>
         <motion.button
           className="custom-build-btn"
-          onClick={() => navigate('/jee-mock-tests')}
+          onClick={() => navigate('/jee-mock-tests/custom')}
           whileHover={{ scale: 1.04, x: 4 }}
           whileTap={{ scale: 0.97 }}
         >
@@ -496,16 +531,21 @@ const CBTPortal = () => {
           </div>
         </div>
 
-        {/* Filtered test results */}
+        {/* Test results: displays all tests by default or filtered tests when filter is active */}
         <AnimatePresence>
-          {filterYear && filteredTests.length > 0 && (
+          {(filterYear ? filteredTests : enrichedTests).length > 0 && (
             <motion.div
               className="pyt-results"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
             >
-              {filteredTests.map(test => (
+              {!filterYear && enrichedTests.length > 0 && (
+                <div style={{ padding: '4px 0 12px', color: '#64748b', fontSize: '0.95rem', fontWeight: 500 }}>
+                  Showing all official JEE Main papers ({enrichedTests.length} tests). Use the dropdowns above to filter by year/shift:
+                </div>
+              )}
+              {(filterYear ? filteredTests : enrichedTests).map(test => (
                 <motion.div className="pyt-test-card" key={test.id} whileHover={{ scale: 1.01 }}>
                   <div className="pyt-test-info">
                     <h4>{test.title}</h4>
@@ -525,6 +565,49 @@ const CBTPortal = () => {
           )}
         </AnimatePresence>
       </motion.div>
+
+      {/* ─── SEO Guide, Sample Question & FAQ (Fix 8) ─── */}
+      <section style={{ margin: '36px 0 48px', padding: '28px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', color: '#334155', lineHeight: 1.75 }}>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', marginBottom: '12px' }}>
+          About CollegeMap JEE Main Mock Tests &amp; NTA CBT Simulator
+        </h2>
+        <p style={{ marginBottom: '12px' }}>
+          Practicing inside an authentic Computer Based Test (CBT) environment is one of the fastest ways to boost your JEE Main percentile. CollegeMap’s free JEE Mock Tests portal lets you attempt full-length official JEE Main shift papers and chapter-wise practice tests curated by IITians across <strong>Physics, Chemistry, and Mathematics</strong>.
+        </p>
+        <p style={{ marginBottom: '12px' }}>
+          <strong>What our tests cover:</strong> Access full 300-mark papers (75 questions — 20 single-correct MCQs and 5 numerical integer-type questions per subject) covering the entire NCERT Class 11 &amp; 12 JEE syllabus. You can choose official shift papers from 2023–2026 or launch the <Link to="/jee-mock-tests/custom" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>Custom Test Builder</Link> to practice specific weak chapters, difficulty levels, or question types from a bank of 10,000+ PYQs and 7,500+ CollegeMap questions.
+        </p>
+        <p style={{ marginBottom: '18px' }}>
+          <strong>Scoring &amp; Performance Analytics:</strong> Every mock test uses NTA’s official <strong>+4 / -1 marking scheme</strong> and tracks your exact seconds spent per question. Immediately after submission, your analytics matrix highlights productive time, wasted time on trapped questions, subject accuracy, and detailed step-by-step hints—helping you fix pacing mistakes before exam day. Looking for PDF downloads instead? Browse our <Link to="/pyq" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>JEE Main Previous Year Question Papers archive</Link> or practice daily with <Link to="/jee-daily-target" style={{ color: '#005d63', fontWeight: 700, textDecoration: 'underline' }}>JEE Daily Target</Link>.
+        </p>
+
+        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '18px 20px', marginBottom: '22px' }}>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>
+            Sample JEE Main Practice Question (Physics)
+          </h3>
+          <p style={{ margin: '0 0 8px', fontSize: '0.95rem' }}>
+            <strong>Q:</strong> A particle executes simple harmonic motion with amplitude <em>A</em> and angular frequency &omega;. At what displacement from the mean position is its kinetic energy equal to three times its potential energy?
+          </p>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: '#005d63', fontWeight: 600 }}>
+            Answer: x = A / 2 &nbsp;(Since KE = 3·PE &rArr; total energy = 4·PE &rArr; ½kA² = 4·½kx² &rArr; x = ±A/2).
+          </p>
+        </div>
+
+        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '12px' }}>
+          Frequently Asked Questions — JEE Mock Tests
+        </h3>
+        <div style={{ display: 'grid', gap: '12px' }}>
+          {mockTestFaqs.map((faq, idx) => (
+            <div key={idx} style={{ background: '#f8fafc', border: '1px solid #f1f5f9', borderRadius: '10px', padding: '14px 16px' }}>
+              <h4 style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0f172a', margin: '0 0 6px' }}>{faq.q}</h4>
+              <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0 }}>{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+        </div>
+        <PromoSidebar />
+      </div>
     </div>
   );
 };

@@ -25,19 +25,19 @@ const HeroSection = () => {
         </p>
 
         <div className="home2-cta-row">
-          <Link className="home2-btn home2-btn-primary" to="/CollegePredictor">
+          <Link className="home2-btn home2-btn-primary" to="/college-predictor">
             Predict My College
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </Link>
-          <Link className="home2-btn home2-btn-ghost" to="/BranchComparision">
+          <Link className="home2-btn home2-btn-ghost" to="/branch-comparison">
             Compare Colleges
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </Link>
-          <Link className="home2-btn home2-btn-ghost" to="/TalkToIITians">
+          <Link className="home2-btn home2-btn-ghost" to="/talk-to-iitians">
             Talk to IITian
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -97,7 +97,7 @@ const HeroSection = () => {
               <span className="home2-chance home2-chance--good">Good Chance</span>
             </div>
           </div>
-          <Link className="home2-view-full" to="/CollegePredictor">
+          <Link className="home2-view-full" to="/college-predictor">
             View full prediction
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 4 }}>
               <path d="M5 12h14M12 5l7 7-7 7" />

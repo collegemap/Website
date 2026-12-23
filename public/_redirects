@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────
+# Netlify / Cloudflare Pages 301 Redirect Rules (Fix 5)
+# Enforces lowercase canonical URLs and eliminates duplicate indexing.
+# ─────────────────────────────────────────────────────────────
+
+# Canonical host redirect (www → non-www)
+https://www.collegemap.in/*    https://collegemap.in/:splat    301!
+
+# Canonical redirects for uppercase / PascalCase / legacy routes
+/home                          /                             301!
+/BranchComparision             /branch-comparison            301!
+/BranchComparison              /branch-comparison            301!
+/BranchComparision/tool        /branch-comparison/tool       301!
+/BranchComparison/tool         /branch-comparison/tool       301!
+/CollegePredictor              /college-predictor            301!
+/CollegePredictor/tool         /college-predictor/tool       301!
+/CollegePredictor/results      /college-predictor/results    301!
+/StudyWithIITians              /study-with-iitians           301!
+/jee-community                 /study-with-iitians           301!
+/community                     /study-with-iitians           301!
+/AboutUs                       /about-us                     301!
+/Contact-Us                    /contact                      301!
+/HowItWorks                    /how-it-works                 301!
+/HowItWorks2                   /how-it-works                 301!
+/Privacy-Policy                /privacy-policy               301!
+/Our-Team                      /team                         301!
+/Cancellation-and-Refund       /refund                       301!
+/Terms-and-Conditions          /terms-and-conditions         301!
+/ComingSoon                    /coming-soon                  301!
+/SeminarPage                   /seminar                      301!
+/Resources                     /resources                    301!
+/resource                      /resources                    301!
+/pyq-advanced                  /pyq                          301!
+/Mentorship                    /mentorship                   301!
+/energy-batch                  /mentorship                   301!
+/EnergyBatch                   /mentorship                   301!
+/TalkToIITians                 /talk-to-iitians              301!
+/practice-mock-tests           /jee-mock-tests               301!
+/cbt-portal                    /jee-mock-tests               301!
+/exams                         /jee-mock-tests               301!
+/College                       /colleges                     301!
+/Questionaire                  /questionnaire                301!
+/ResultsPage                   /results                      301!
+/MobileLogin                   /login                        301!
+/EnhancedQuestions             /enhanced-questions           301!
+
+# SPA 200 rewrite for dynamic parameterized test routes (custom tests)
+/exams/test/*                  /index.html                   200
+
+# Return real 404 for unknown URLs instead of soft-404 homepage shell
+/*                             /404.html                     404

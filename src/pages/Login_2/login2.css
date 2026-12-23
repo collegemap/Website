@@ -208,11 +208,78 @@
 
 .login2-form input:disabled,
 .login2-submit:disabled,
+.login2-google-btn:disabled,
 .login2-toggle:disabled,
 .login2-resend-btn:disabled,
 .login2-inline-link:disabled {
   opacity: 0.75;
   cursor: not-allowed;
+}
+
+.login2-google-gis-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.login2-google-gis-slot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+}
+
+.login2-google-gis-slot.ready {
+  min-height: 44px;
+}
+
+.login2-google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #dadce0;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 130ms ease;
+}
+
+.login2-google-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.login2-google-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.login2-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 8px;
+  color: var(--login2-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.login2-divider::before,
+.login2-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
 }
 
 .login2-password-wrap {

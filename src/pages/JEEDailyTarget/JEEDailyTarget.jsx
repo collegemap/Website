@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -18,59 +18,14 @@ import {
   ChevronRight,
   RefreshCw,
   UserCheck,
-  Flame
+  Flame,
+  Search,
+  X
 } from "lucide-react";
 import "./JEEDailyTarget.css";
 
-// Use the production API configured for the site before legacy fallbacks.
-// The Vercel frontend defines REACT_APP_COLLEGEMAP_API_URL; ignoring it sent
-// Daily Target requests to the stale collegemapbackend deployment instead.
+// The API is the source of truth for both displayed questions and scoring.
 const API_BASE_URL = process.env.REACT_APP_COLLEGEMAP_API_URL || process.env.REACT_APP_API_URL || process.env.REACT_APP_URL || 'https://backend-college-map.vercel.app';
-const SPREADSHEET_ID = "1xm32z1Gqd5qKpX98wPxj7ToXTjF_9pU6h2CFbZzDx8o";
-
-// Subject Sheet Tab GIDs (Update GIDs here when splitting into separate subject tabs in Google Sheets)
-const SHEET_TAB_GIDS = {
-  physics: process.env.REACT_APP_SHEET_GID_PHYSICS || "743977408",
-  chemistry: process.env.REACT_APP_SHEET_GID_CHEMISTRY || "113602565",
-  math: process.env.REACT_APP_SHEET_GID_MATH || "1766363191"
-};
-
-const getTabCsvUrl = (gid) => `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${gid}`;
-
-// Fallback questions if both API and Google Sheet fetch fail
-const HARDCODED_FALLBACK_QUESTIONS = [
-  {
-    id: 'q_fb_1',
-    subject: 'Physics',
-    question: 'A vertical wall is in south-north direction. A current carrying wire is kept in the wall such that to the west of the wall magnetic field due to wire is towards south. Then the wire should be:',
-    options: [
-      'Vertical and current is downwards',
-      'Horizontal and current is towards west',
-      'Vertical and current is upwards',
-      'Horizontal and current is towards east'
-    ],
-    correctOption: 0
-  },
-  {
-    id: 'q_fb_2',
-    subject: 'Chemistry',
-    question: 'The ionisation potential of "X+" ion is equal to:',
-    options: [
-      'The electron affinity of "X" atom',
-      'The electronegativity of "X" atom',
-      'The ionisation energy of "X" atom',
-      'The electron affinity of "X2+" ion'
-    ],
-    correctOption: 2
-  },
-  {
-    id: 'q_fb_3',
-    subject: 'Mathematics',
-    question: 'The mean and standard deviation of 100 observations are 40 and 5.1 respectively. By mistake one observation is taken as 50 instead of 40. If the correct mean and standard deviation are µ and σ respectively, then 100(µ+σ) is equal to:',
-    options: ['4490', '3692', '4390', '4400'],
-    correctOption: 3
-  }
-];
 
 // Helper to get IST Date strings
 const getISTDateStrings = () => {
@@ -94,98 +49,14 @@ const getISTDateStrings = () => {
   const dPadded = day.padStart(2, '0');
 
   const mdYYYY = `${month}/${day}/${year}`;
-  const mmddYYYY = `${mPadded}/${dPadded}/${year}`;
   const yyyyMMdd = `${year}-${mPadded}-${dPadded}`;
 
   const nowInIST = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
   const midnightIST = new Date(nowInIST);
   midnightIST.setHours(24, 0, 0, 0);
   const timeRemainingSeconds = Math.max(0, Math.floor((midnightIST.getTime() - nowInIST.getTime()) / 1000));
-  const dayOfYear = Math.floor((nowInIST - new Date(nowInIST.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
 
-  return { mdYYYY, mmddYYYY, yyyyMMdd, timeRemainingSeconds, dayOfYear };
-};
-
-// Client-side CSV parser
-const parseCSVText = (text) => {
-  const p = [[]];
-  let row = p[0];
-  let col = '';
-  let inQuote = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    const next = text[i + 1];
-    if (c === '"') {
-      if (inQuote && next === '"') { col += '"'; i++; }
-      else { inQuote = !inQuote; }
-    } else if (c === ',' && !inQuote) {
-      row.push(col.trim());
-      col = '';
-    } else if ((c === '\r' || c === '\n') && !inQuote) {
-      if (c === '\r' && next === '\n') { i++; }
-      row.push(col.trim());
-      col = '';
-      row = [];
-      p.push(row);
-    } else {
-      col += c;
-    }
-  }
-  if (col || row.length > 0) {
-    row.push(col.trim());
-  }
-  return p.filter(r => r.length >= 6 && r[1] && r[1].length > 0);
-};
-
-// Helper to parse correct option index (0, 1, 2, or 3) from Answer column (r[6])
-const parseCorrectOption = (ansRaw, options) => {
-  if (ansRaw === null || ansRaw === undefined || ansRaw === '') return 0;
-  const ansStr = String(ansRaw).trim();
-  if (!ansStr) return 0;
-
-  const ansUpper = ansStr.toUpperCase();
-
-  // 1. Direct exact text match against options
-  for (let i = 0; i < options.length; i++) {
-    const optText = (options[i] || '').trim();
-    if (optText && optText.toLowerCase() === ansStr.toLowerCase()) {
-      return i;
-    }
-  }
-
-  // 2. Cleaned text exact match against options
-  const cleanAns = ansStr.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-  if (cleanAns) {
-    for (let i = 0; i < options.length; i++) {
-      const cleanOpt = (options[i] || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      if (cleanOpt && cleanOpt === cleanAns) {
-        return i;
-      }
-    }
-  }
-
-  // 3. Option letter labels ('A', 'B', 'C', 'D', 'Option A', 'Option A.', etc.)
-  if (ansUpper === 'A' || ansUpper.startsWith('OPTION A') || ansUpper.startsWith('OPTIONA') || ansUpper.startsWith('OPT A')) return 0;
-  if (ansUpper === 'B' || ansUpper.startsWith('OPTION B') || ansUpper.startsWith('OPTIONB') || ansUpper.startsWith('OPT B')) return 1;
-  if (ansUpper === 'C' || ansUpper.startsWith('OPTION C') || ansUpper.startsWith('OPTIONC') || ansUpper.startsWith('OPT C')) return 2;
-  if (ansUpper === 'D' || ansUpper.startsWith('OPTION D') || ansUpper.startsWith('OPTIOND') || ansUpper.startsWith('OPT D')) return 3;
-
-  // 4. Index matching ('0', '1', '2', '3')
-  if (['0', '1', '2', '3'].includes(ansStr)) {
-    return parseInt(ansStr, 10);
-  }
-
-  // 5. Substring match fallback (for long text strings)
-  if (cleanAns && cleanAns.length >= 4) {
-    for (let i = 0; i < options.length; i++) {
-      const cleanOpt = (options[i] || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      if (cleanOpt && (cleanOpt.includes(cleanAns) || cleanAns.includes(cleanOpt))) {
-        return i;
-      }
-    }
-  }
-
-  return 0;
+  return { mdYYYY, yyyyMMdd, timeRemainingSeconds };
 };
 
 const JEEDailyTarget = () => {
@@ -204,6 +75,9 @@ const JEEDailyTarget = () => {
   const [dateDisplay, setDateDisplay] = useState("");
   const [timeRemainingSeconds, setTimeRemainingSeconds] = useState(86400);
   const [questions, setQuestions] = useState([]);
+  const [questionSetId, setQuestionSetId] = useState("");
+  const [questionLoadError, setQuestionLoadError] = useState("");
+  const [questionLoadAttempt, setQuestionLoadAttempt] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState(null);
@@ -221,11 +95,33 @@ const JEEDailyTarget = () => {
   // Leaderboard state
   const [leaderboardTab, setLeaderboardTab] = useState("daily");
   const [leaderboard, setLeaderboard] = useState([]);
+  const [allTimeLeaderboard, setAllTimeLeaderboard] = useState([]);
   const [currentUserRank, setCurrentUserRank] = useState(null);
   const [leaderboardLoading, setLeaderboardLoading] = useState(false);
+  const [leaderboardSearch, setLeaderboardSearch] = useState("");
+
+  const isSearching = Boolean(leaderboardSearch.trim());
+
+  // Search filters across the complete ALL-TIME candidate database
+  // so any student who attempted a question (even months ago) shows up!
+  const filteredLeaderboard = useMemo(() => {
+    if (!isSearching) return leaderboard;
+    const query = leaderboardSearch.toLowerCase().trim();
+    const pool = (allTimeLeaderboard && allTimeLeaderboard.length > 0)
+      ? allTimeLeaderboard
+      : leaderboard;
+
+    return pool.filter((row) => {
+      const name = (row.user_name || row.name || "").toLowerCase();
+      const email = (row.user_email || row.email || "").toLowerCase();
+      const rankStr = String(row.rank || "");
+      return name.includes(query) || email.includes(query) || rankStr === query;
+    });
+  }, [isSearching, leaderboardSearch, leaderboard, allTimeLeaderboard]);
 
   const timerRef = useRef(null);
   const elapsedTimerRef = useRef(null);
+  const targetRefreshTriggeredRef = useRef(false);
 
   // 1. A daily-target attempt needs a real Supabase Auth session. Browser
   // storage is not authentication and must not unlock the quiz.
@@ -274,12 +170,18 @@ const JEEDailyTarget = () => {
     };
   }, [authUser]);
 
-  // 2. Fetch questions (Express API primary -> Direct Sheet CSV Fallback -> Hardcoded Fallback)
+  // 2. Fetch the canonical question set used by the scoring API.
   useEffect(() => {
     if (!authChecked) return;
 
     const fetchDailyTarget = async () => {
       setLoading(true);
+      setQuestionLoadError("");
+      setQuestions([]);
+      setQuestionSetId("");
+      setUserAnswers({});
+      setSubmissionResult(null);
+      setAttemptedToday(false);
       const userEmail = user?.email || "";
       const dateInfo = getISTDateStrings();
       setTargetDate(dateInfo.yyyyMMdd);
@@ -288,7 +190,6 @@ const JEEDailyTarget = () => {
 
       let loadedSuccessfully = false;
 
-      // Try Primary Backend API
       try {
         // The email is already part of the query string. Keeping this a simple
         // GET for guests avoids a preflight; signed-in users send their token
@@ -300,168 +201,92 @@ const JEEDailyTarget = () => {
           ? { Authorization: `Bearer ${session.access_token}` }
           : undefined;
         const res = await fetch(`${API_BASE_URL}/api/daily-target?userEmail=${encodeURIComponent(userEmail)}`, { headers });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.questions && data.questions.length > 0) {
-            setTargetDate(data.targetDate || dateInfo.yyyyMMdd);
-            setDateDisplay(data.dateDisplay || dateInfo.mdYYYY);
-            setTimeRemainingSeconds(data.timeRemainingSeconds || dateInfo.timeRemainingSeconds);
-            setQuestions(data.questions);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `Could not load today's target (HTTP ${res.status}).`);
+        }
+        if (data.success && Array.isArray(data.questions) && data.questions.length > 0 && !data.questionSetId) {
+          throw new Error(
+            "The Daily Target backend is outdated. Deploy the latest Backend changes, then retry."
+          );
+        }
+        const validQuestions = Array.isArray(data.questions) &&
+          data.questions.length > 0 &&
+          data.questions.every(q =>
+            q &&
+            typeof q.id === "string" &&
+            typeof q.question === "string" &&
+            q.question.trim() &&
+            Array.isArray(q.options) &&
+            q.options.length >= 4 &&
+            q.options.slice(0, 4).every(option => typeof option === "string" && option.trim())
+          );
+        if (data.success && data.questionSetId && validQuestions) {
+          setTargetDate(data.targetDate || dateInfo.yyyyMMdd);
+          setDateDisplay(data.dateDisplay || dateInfo.mdYYYY);
+          setTimeRemainingSeconds(data.timeRemainingSeconds ?? dateInfo.timeRemainingSeconds);
+          setQuestions(data.questions);
+          setQuestionSetId(data.questionSetId);
+          targetRefreshTriggeredRef.current = false;
 
-            if (data.userStreak) {
-              setUserStreak(data.userStreak);
-            }
-
-            if (data.userSubmission) {
-              setAttemptedToday(true);
-              const sub = data.userSubmission;
-              setSubmissionResult({
-                score: sub.score ?? sub.total_marks ?? 0,
-                correctAnswers: sub.correctAnswers ?? sub.correct_answers ?? 0,
-                incorrectAnswers: sub.incorrectAnswers ?? sub.incorrect_answers ?? 0,
-                unattempted: sub.unattempted ?? 0,
-                accuracy: sub.accuracy ?? sub.percentage ?? 0,
-                timeTakenSeconds: sub.timeTakenSeconds ?? sub.time_taken_seconds ?? 0,
-                answers: sub.answers || sub.question_details || {}
-              });
-              if (sub.answers) {
-                const ansObj = {};
-                Object.keys(sub.answers).forEach(qId => {
-                  ansObj[qId] = sub.answers[qId]?.selectedOption !== undefined ? sub.answers[qId].selectedOption : sub.answers[qId];
-                });
-                setUserAnswers(ansObj);
-              }
-            }
-            loadedSuccessfully = true;
+          if (data.userStreak) {
+            setUserStreak(data.userStreak);
           }
+
+          if (data.userSubmission) {
+            setAttemptedToday(true);
+            const sub = data.userSubmission;
+            setSubmissionResult({
+              score: sub.score ?? sub.total_marks ?? 0,
+              correctAnswers: sub.correctAnswers ?? sub.correct_answers ?? 0,
+              incorrectAnswers: sub.incorrectAnswers ?? sub.incorrect_answers ?? 0,
+              unattempted: sub.unattempted ?? 0,
+              accuracy: sub.accuracy ?? sub.percentage ?? 0,
+              timeTakenSeconds: sub.timeTakenSeconds ?? sub.time_taken_seconds ?? 0,
+              answers: sub.answers || sub.question_details || {}
+            });
+            if (sub.answers) {
+              const ansObj = {};
+              Object.keys(sub.answers).forEach(qId => {
+                ansObj[qId] = sub.answers[qId]?.selectedOption !== undefined ? sub.answers[qId].selectedOption : sub.answers[qId];
+              });
+              setUserAnswers(ansObj);
+            }
+          }
+          loadedSuccessfully = true;
+        } else {
+          throw new Error("The daily target service returned an invalid question set.");
         }
       } catch (err) {
-        console.warn("[JEEDailyTarget] Express API unreachable, trying direct Sheet fetch...", err);
+        console.error("[JEEDailyTarget] Failed to load today's questions:", err);
+        setQuestionLoadError(err.message || "Unable to load today's questions. Please retry.");
       }
 
-      // Fallback 1: Direct Google Sheet CSV fetch client-side
       if (!loadedSuccessfully) {
-        try {
-          const isMultiTab = (
-            SHEET_TAB_GIDS.physics !== SHEET_TAB_GIDS.chemistry ||
-            SHEET_TAB_GIDS.physics !== SHEET_TAB_GIDS.math
-          );
-
-          const parseSheetRows = (rawRows, defaultSubject = 'Physics') => {
-            const dataRows = (rawRows[0][1]?.toLowerCase() === 'question' || rawRows[0][0]?.toLowerCase() === 'subject')
-              ? rawRows.slice(1)
-              : rawRows;
-
-            return dataRows.map((r, index) => {
-              let subjectRaw = (r[0] || '').trim().toLowerCase();
-              let subject = defaultSubject;
-              if (subjectRaw.includes('chem')) subject = 'Chemistry';
-              else if (subjectRaw.includes('math')) subject = 'Mathematics';
-              else if (subjectRaw.includes('phys')) subject = 'Physics';
-
-              let questionText = r[1] || '';
-              let optionA = r[2] || '';
-              let optionB = r[3] || '';
-              let optionC = r[4] || '';
-              let optionD = r[5] || '';
-              let ansRaw = r[6] || '';
-              let dateCol1 = r[7] || '';
-              let dateCol2 = r[8] || '';
-
-              if (!questionText && r[0] && r[0].length > 15 && r[1] && r[2]) {
-                questionText = r[0];
-                optionA = r[1];
-                optionB = r[2];
-                optionC = r[3];
-                optionD = r[4];
-                ansRaw = r[5] || '';
-                dateCol1 = r[6] || '';
-                dateCol2 = r[7] || '';
-              }
-
-              const options = [optionA, optionB, optionC, optionD];
-              const correctOption = parseCorrectOption(ansRaw, options);
-
-              let dateTag = '';
-              if (dateCol2 && dateCol2.includes('/')) dateTag = dateCol2.trim();
-              else if (dateCol1 && dateCol1.includes('/')) dateTag = dateCol1.trim();
-
-              return {
-                id: `${defaultSubject.toLowerCase()}_q_${index + 1}`,
-                subject,
-                question: questionText,
-                options,
-                correctOption,
-                dateTag
-              };
-            }).filter(q => q.question && q.options[0]);
-          };
-
-          let allQs = [];
-
-          if (isMultiTab) {
-            const [physRes, chemRes, mathRes] = await Promise.all([
-              fetch(getTabCsvUrl(SHEET_TAB_GIDS.physics)).then(r => r.ok ? r.text() : '').catch(() => ''),
-              fetch(getTabCsvUrl(SHEET_TAB_GIDS.chemistry)).then(r => r.ok ? r.text() : '').catch(() => ''),
-              fetch(getTabCsvUrl(SHEET_TAB_GIDS.math)).then(r => r.ok ? r.text() : '').catch(() => '')
-            ]);
-
-            const physQs = physRes ? parseSheetRows(parseCSVText(physRes), 'Physics') : [];
-            const chemQs = chemRes ? parseSheetRows(parseCSVText(chemRes), 'Chemistry') : [];
-            const mathQs = mathRes ? parseSheetRows(parseCSVText(mathRes), 'Mathematics') : [];
-
-            allQs = [...physQs, ...chemQs, ...mathQs];
-          } else {
-            const sheetRes = await fetch(getTabCsvUrl(SHEET_TAB_GIDS.physics));
-            if (sheetRes.ok) {
-              const csvText = await sheetRes.text();
-              allQs = parseSheetRows(parseCSVText(csvText), 'Physics');
-            }
-          }
-
-          if (allQs.length > 0) {
-
-            const pPool = allQs.filter(q => q.subject === 'Physics');
-            const cPool = allQs.filter(q => q.subject === 'Chemistry');
-            const mPool = allQs.filter(q => q.subject === 'Mathematics');
-
-            const pick = (pool, seedOffset) => {
-              if (!pool.length) return null;
-              const matched = pool.find(q => q.dateTag === dateInfo.mdYYYY || q.dateTag === dateInfo.mmddYYYY);
-              if (matched) return matched;
-              return pool[(dateInfo.dayOfYear + seedOffset) % pool.length];
-            };
-
-            const selected = [
-              pick(pPool, 1) || HARDCODED_FALLBACK_QUESTIONS[0],
-              pick(cPool, 2) || HARDCODED_FALLBACK_QUESTIONS[1],
-              pick(mPool, 3) || HARDCODED_FALLBACK_QUESTIONS[2]
-            ];
-
-            setQuestions(selected.map(q => ({ id: q.id, subject: q.subject, question: q.question, options: q.options })));
-
-            loadedSuccessfully = true;
-          }
-        } catch (csvErr) {
-          console.warn("[JEEDailyTarget] Direct Sheet CSV fetch error, using hardcoded questions...", csvErr);
-        }
-      }
-
-      // Fallback 2: Hardcoded fallback questions
-      if (!loadedSuccessfully) {
-        setQuestions(HARDCODED_FALLBACK_QUESTIONS.map(q => ({ id: q.id, subject: q.subject, question: q.question, options: q.options })));
+        setQuestionLoadError(currentError =>
+          currentError || "Today's questions could not be loaded from the scoring service. Please retry."
+        );
       }
 
       setLoading(false);
     };
 
     fetchDailyTarget();
-  }, [authChecked, user]);
+  }, [authChecked, user, questionLoadAttempt]);
 
   // 3. Countdown timer until midnight IST
   useEffect(() => {
     timerRef.current = setInterval(() => {
-      setTimeRemainingSeconds(prev => (prev > 0 ? prev - 1 : 86400));
+      setTimeRemainingSeconds(prev => {
+        if (prev <= 1) {
+          if (!targetRefreshTriggeredRef.current) {
+            targetRefreshTriggeredRef.current = true;
+            setQuestionLoadAttempt(attempt => attempt + 1);
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
 
     return () => clearInterval(timerRef.current);
@@ -480,40 +305,281 @@ const JEEDailyTarget = () => {
     return () => clearInterval(elapsedTimerRef.current);
   }, [attemptedToday, user, loading]);
 
-  // 5. Fetch Leaderboard (Express API -> Supabase Fallback)
+  // Client-side rolling leaderboard calculator (resilient fallback for 7D/30D rolling periods and All-Time)
+const computeLeaderboardFromSubmissions = (records, type, todayStr) => {
+  const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const thirtyDaysAgoMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+
+  const normalizeDateStrLocal = (val) => {
+    if (!val) return null;
+    const s = String(val).trim();
+    if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) {
+      const [y, m, d] = s.split('-').map(Number);
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+    if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) {
+      let [part1, part2, y] = s.split('/').map(Number);
+      let m = part1, d = part2;
+      if (part1 > 12 && part2 <= 12) { d = part1; m = part2; }
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+    try {
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(parsed);
+      }
+    } catch (e) {}
+    if (s.includes('T')) return s.split('T')[0];
+    return s;
+  };
+
+  const calculateMaxConsecutiveStreak = (datesArray) => {
+    if (!datesArray || datesArray.length === 0) return 0;
+    const dates = [...new Set(datesArray.map(normalizeDateStrLocal).filter(Boolean))].sort();
+    if (dates.length === 0) return 0;
+    let maxS = 1;
+    let currentRun = 1;
+    const parseD = (str) => {
+      const parts = str.split('-').map(Number);
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    };
+    for (let i = 1; i < dates.length; i++) {
+      const prev = parseD(dates[i - 1]);
+      const curr = parseD(dates[i]);
+      const diff = Math.round((curr.getTime() - prev.getTime()) / 86400000);
+      if (diff === 1) {
+        currentRun++;
+        if (currentRun > maxS) maxS = currentRun;
+      } else if (diff > 1) {
+        currentRun = 1;
+      }
+    }
+    return maxS;
+  };
+
+  const filtered = records.filter(r => {
+    const normDate = normalizeDateStrLocal(r.target_date);
+    if (type === 'daily') {
+      return normDate === todayStr;
+    }
+    const targetTime = normDate ? new Date(normDate + 'T00:00:00Z').getTime() : NaN;
+    const subTime = r.submitted_at ? new Date(r.submitted_at).getTime() : (r.created_at ? new Date(r.created_at).getTime() : NaN);
+    const effectiveTime = !isNaN(subTime) ? subTime : targetTime;
+
+    if (type === 'weekly') {
+      return !isNaN(effectiveTime) && effectiveTime >= sevenDaysAgoMs;
+    }
+    if (type === 'monthly') {
+      return !isNaN(effectiveTime) && effectiveTime >= thirtyDaysAgoMs;
+    }
+    // 'all' or any other period includes all historical submissions
+    return true;
+  });
+
+  // Pre-calculate user submission dates to accurately determine active streak vs gone
+  const userDatesMap = {};
+  records.forEach(r => {
+    const email = (r.user_email || r.email || '').toLowerCase();
+    if (!email) return;
+    const d = normalizeDateStrLocal(r.target_date) || normalizeDateStrLocal(r.submitted_at) || normalizeDateStrLocal(r.created_at);
+    if (!d) return;
+    if (!userDatesMap[email]) userDatesMap[email] = new Set();
+    userDatesMap[email].add(d);
+  });
+
+  const getUserStreakInfo = (email) => {
+    const datesSet = userDatesMap[email];
+    if (!datesSet || datesSet.size === 0) {
+      return { streak: 0, isStreakActive: false };
+    }
+    const dates = Array.from(datesSet).sort().reverse();
+    const parseD = (s) => {
+      const parts = s.split('-').map(Number);
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    };
+
+    const tObj = parseD(todayStr);
+    const yObj = new Date(tObj.getTime() - 86400000);
+    const yesterdayStr = `${yObj.getUTCFullYear()}-${String(yObj.getUTCMonth() + 1).padStart(2, '0')}-${String(yObj.getUTCDate()).padStart(2, '0')}`;
+
+    let currentStreak = 0;
+    let startCheck = null;
+
+    if (dates.includes(todayStr)) {
+      startCheck = parseD(todayStr);
+    } else if (dates.includes(yesterdayStr)) {
+      startCheck = parseD(yesterdayStr);
+    }
+
+    if (startCheck) {
+      let curr = startCheck;
+      while (true) {
+        const cy = curr.getUTCFullYear();
+        const cm = String(curr.getUTCMonth() + 1).padStart(2, '0');
+        const cd = String(curr.getUTCDate()).padStart(2, '0');
+        const formatted = `${cy}-${cm}-${cd}`;
+        if (dates.includes(formatted)) {
+          currentStreak++;
+          curr = new Date(curr.getTime() - 86400000);
+        } else {
+          break;
+        }
+      }
+    }
+
+    return {
+      streak: currentStreak,
+      isStreakActive: currentStreak > 0
+    };
+  };
+
+  if (type === 'daily') {
+    const list = filtered.map(r => {
+      const email = (r.user_email || r.email || '').toLowerCase();
+      const score = Number(r.score ?? r.total_marks ?? 0);
+      const accuracy = Number(r.accuracy ?? r.percentage ?? 0);
+      const timeTaken = Number(r.time_taken_seconds || 0);
+      const sInfo = getUserStreakInfo(email);
+      const activeStreak = Math.max(1, sInfo.streak || Number(r.streak || 1));
+      return {
+        user_email: email,
+        email,
+        user_name: r.user_name || r.name || email.split('@')[0] || 'Student',
+        name: r.user_name || r.name || email.split('@')[0] || 'Student',
+        score,
+        accuracy,
+        time_taken_seconds: timeTaken,
+        streak: activeStreak,
+        currentStreak: activeStreak,
+        isStreakActive: true
+      };
+    }).sort((a, b) => b.score !== a.score ? b.score - a.score : a.time_taken_seconds - b.time_taken_seconds);
+
+    return list.map((item, idx) => ({ rank: idx + 1, ...item }));
+  }
+
+  // Weekly, Monthly, or All-Time rolling aggregation
+  const userMap = {};
+  filtered.forEach(r => {
+    const email = (r.user_email || r.email || '').toLowerCase();
+    if (!email) return;
+    if (!userMap[email]) {
+      userMap[email] = {
+        user_email: email,
+        email,
+        user_name: r.user_name || r.name || email.split('@')[0] || 'Student',
+        name: r.user_name || r.name || email.split('@')[0] || 'Student',
+        score: 0,
+        totalAccuracySum: 0,
+        totalTimeSeconds: 0,
+        attemptsCount: 0,
+        datesSeen: new Set()
+      };
+    }
+    const dateKey = normalizeDateStrLocal(r.target_date) || normalizeDateStrLocal(r.submitted_at) || normalizeDateStrLocal(r.created_at);
+    if (dateKey && userMap[email].datesSeen.has(dateKey)) {
+      return;
+    }
+    if (dateKey) userMap[email].datesSeen.add(dateKey);
+
+    userMap[email].score += Number(r.score ?? r.total_marks ?? 0);
+    userMap[email].totalAccuracySum += Number(r.accuracy ?? r.percentage ?? 0);
+    userMap[email].totalTimeSeconds += Number(r.time_taken_seconds || 0);
+    userMap[email].attemptsCount += 1;
+    if (r.user_name && r.user_name.trim() && !r.user_name.includes('@')) {
+      userMap[email].user_name = r.user_name.trim();
+      userMap[email].name = r.user_name.trim();
+    }
+  });
+
+  const list = Object.values(userMap).map(u => {
+    const sInfo = getUserStreakInfo(u.user_email);
+    const maxStreakInWindow = calculateMaxConsecutiveStreak(Array.from(u.datesSeen));
+    const streakToShow = (type === 'weekly' || type === 'monthly')
+      ? maxStreakInWindow
+      : (type === 'all' ? Math.max(maxStreakInWindow, sInfo.streak || 0) : sInfo.streak);
+    const hasCurrentStreak = Boolean(sInfo.isStreakActive && sInfo.streak > 0);
+    return {
+      user_email: u.user_email,
+      email: u.email,
+      user_name: u.user_name,
+      name: u.name,
+      score: u.score,
+      accuracy: u.attemptsCount > 0 ? parseFloat((u.totalAccuracySum / u.attemptsCount).toFixed(1)) : 0,
+      time_taken_seconds: Math.round(u.totalTimeSeconds / u.attemptsCount),
+      streak: streakToShow,
+      currentStreak: sInfo.streak,
+      isStreakActive: hasCurrentStreak,
+      attemptsCount: u.attemptsCount
+    };
+  }).sort((a, b) => b.score !== a.score ? b.score - a.score : a.time_taken_seconds - b.time_taken_seconds);
+
+  return list.map((item, idx) => ({ rank: idx + 1, ...item }));
+};
+
+  // 5. Fetch Leaderboard (Direct Supabase Primary -> Express API Fallback)
   const fetchLeaderboard = async (type = leaderboardTab) => {
     setLeaderboardLoading(true);
     try {
       const userEmail = user?.email || "";
       let fetched = false;
 
-      // Try Express API first
-      try {
-        // `userEmail` is supplied above, so do not send a custom header that
-        // forces a CORS preflight on the public API.
-        const res = await fetch(`${API_BASE_URL}/api/leaderboard?type=${type}&userEmail=${encodeURIComponent(userEmail)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success) {
-            setLeaderboard(data.leaderboard || []);
-            setCurrentUserRank(data.currentUserRank || null);
-            if (data.currentUserRank) {
-              setUserStreak(prev => ({
-                currentStreak: data.currentUserRank.streak || prev.currentStreak || 1,
-                bestStreak: data.currentUserRank.bestStreak || prev.bestStreak || data.currentUserRank.streak || 1,
-                totalDaysAttempted: data.currentUserRank.totalDaysAttempted || prev.totalDaysAttempted || 1,
-                totalQuestionsAttempted: data.currentUserRank.totalQuestionsAttempted || prev.totalQuestionsAttempted || 3
-              }));
+      // 1. Direct Supabase Query (Primary: instant, accurate 7D/30D rolling & All-Time calculation)
+      if (supabase) {
+        try {
+          const { data: sbData, error: sbErr } = await supabase
+            .from('jee_daily_submissions')
+            .select('*')
+            .limit(5000);
+
+          if (!sbErr && Array.isArray(sbData) && sbData.length > 0) {
+            const todayStr = getISTDateStrings().yyyyMMdd;
+            const calculatedList = computeLeaderboardFromSubmissions(sbData, type, todayStr);
+            setLeaderboard(calculatedList);
+
+            // Compute and cache all-time list simultaneously for global search
+            const allTimeList = computeLeaderboardFromSubmissions(sbData, 'all', todayStr);
+            setAllTimeLeaderboard(allTimeList);
+
+            if (userEmail) {
+              const myRank = calculatedList.find(u => u.user_email.toLowerCase() === userEmail.toLowerCase());
+              setCurrentUserRank(myRank || null);
             }
             fetched = true;
           }
+        } catch (sbEx) {
+          console.warn("[Leaderboard] Direct Supabase fetch note:", sbEx);
         }
-      } catch (err) {
-        console.warn("[Leaderboard] Express API unreachable, trying Supabase direct...", err);
       }
 
-      // Submission data is intentionally not read directly from Supabase in
-      // the browser; its RLS policy only permits the authenticated API.
+      // 2. Express API Fallback: if Supabase query failed or was empty
+      if (!fetched) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/leaderboard?type=${type}&userEmail=${encodeURIComponent(userEmail)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.success && Array.isArray(data.leaderboard) && data.leaderboard.length > 0) {
+              setLeaderboard(data.leaderboard);
+              if (type === 'all') {
+                setAllTimeLeaderboard(data.leaderboard);
+              }
+              setCurrentUserRank(data.currentUserRank || null);
+              if (data.currentUserRank) {
+                setUserStreak(prev => ({
+                  currentStreak: data.currentUserRank.currentStreak ?? (type === 'daily' ? data.currentUserRank.streak : undefined) ?? prev.currentStreak ?? 0,
+                  bestStreak: data.currentUserRank.bestStreak ?? prev.bestStreak ?? data.currentUserRank.streak ?? 0,
+                  totalDaysAttempted: data.currentUserRank.totalDaysAttempted || prev.totalDaysAttempted || 1,
+                  totalQuestionsAttempted: data.currentUserRank.totalQuestionsAttempted || prev.totalQuestionsAttempted || 3
+                }));
+              }
+              fetched = true;
+            }
+          }
+        } catch (err) {
+          console.warn("[Leaderboard] Express API fallback note:", err);
+        }
+      }
+
       if (!fetched) {
         setLeaderboard([]);
         setCurrentUserRank(null);
@@ -525,9 +591,40 @@ const JEEDailyTarget = () => {
     }
   };
 
+  // Pre-fetch All-Time leaderboard for global name search
+  const fetchAllTimeLeaderboard = async () => {
+    try {
+      if (supabase) {
+        const { data: sbData, error: sbErr } = await supabase
+          .from('jee_daily_submissions')
+          .select('*')
+          .limit(5000);
+
+        if (!sbErr && Array.isArray(sbData) && sbData.length > 0) {
+          const todayStr = getISTDateStrings().yyyyMMdd;
+          const allTimeList = computeLeaderboardFromSubmissions(sbData, 'all', todayStr);
+          setAllTimeLeaderboard(allTimeList);
+          return;
+        }
+      }
+
+      const res = await fetch(`${API_BASE_URL}/api/leaderboard?type=all`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && Array.isArray(data.leaderboard) && data.leaderboard.length > 0) {
+          setAllTimeLeaderboard(data.leaderboard);
+        }
+      }
+    } catch (e) {
+      console.warn("[Leaderboard] fetchAllTimeLeaderboard note:", e);
+    }
+  };
+
   useEffect(() => {
     fetchLeaderboard(leaderboardTab);
+    fetchAllTimeLeaderboard();
   }, [leaderboardTab, user]);
+
 
   // Format seconds into HH:MM:SS
   const formatTime = (seconds) => {
@@ -592,7 +689,8 @@ const JEEDailyTarget = () => {
         userEmail: cleanEmail,
         userName: cleanName,
         answers: userAnswers,
-        timeTakenSeconds: elapsedSeconds
+        timeTakenSeconds: elapsedSeconds,
+        questionSetId
       };
 
       let submittedOk = false;
@@ -625,8 +723,28 @@ const JEEDailyTarget = () => {
           }
         } else if (res.status === 409) {
           const data = await res.json().catch(() => ({}));
+          if (data.code === "QUESTION_SET_MISMATCH") {
+            setQuestionLoadError(data.error || "Today's questions changed. Reload the current target before submitting.");
+            setQuestions([]);
+            setQuestionSetId("");
+            setUserAnswers({});
+            return;
+          }
           alert(data.error || "You have already submitted today's target.");
           setAttemptedToday(true);
+          // A repeated click or a delayed response must show the score already
+          // stored by the server instead of leaving the result card at zeros.
+          if (data.submission) {
+            setSubmissionResult({
+              score: data.submission.score ?? data.submission.total_marks ?? 0,
+              correctAnswers: data.submission.correctAnswers ?? data.submission.correct_answers ?? 0,
+              incorrectAnswers: data.submission.incorrectAnswers ?? data.submission.incorrect_answers ?? 0,
+              unattempted: data.submission.unattempted ?? 0,
+              accuracy: data.submission.accuracy ?? data.submission.percentage ?? 0,
+              timeTakenSeconds: data.submission.timeTakenSeconds ?? data.submission.time_taken_seconds ?? 0,
+              answers: data.submission.answers || data.submission.question_details || {}
+            });
+          }
           submittedOk = true;
         } else {
           const data = await res.json().catch(() => ({}));
@@ -777,7 +895,16 @@ const JEEDailyTarget = () => {
                 ) : questions.length === 0 ? (
                   <div className="jdt-empty-state">
                     <AlertCircle size={36} />
-                    <p>Loading questions... If questions do not appear, please refresh.</p>
+                    <p role="alert">
+                      {questionLoadError || "Today's questions are not available."}
+                    </p>
+                    <button
+                      type="button"
+                      className="jdt-btn-primary"
+                      onClick={() => setQuestionLoadAttempt(attempt => attempt + 1)}
+                    >
+                      <RefreshCw size={16} /> Retry
+                    </button>
                   </div>
                 ) : (
                   <div className="jdt-questions-list">
@@ -934,11 +1061,23 @@ const JEEDailyTarget = () => {
           {/* RIGHT COLUMN SIDEBAR: Candidate Streak & Live Leaderboard */}
           <aside className="jdt-right-column">
             {/* Candidate Streak Banner Card */}
-            {user && (
+            {user && (() => {
+              const rankCurrentStreak = currentUserRank?.currentStreak !== undefined
+                ? Number(currentUserRank.currentStreak)
+                : (currentUserRank?.isStreakActive ? Number(currentUserRank?.streak || 0) : 0);
+              const activeUserStreak = Math.max(rankCurrentStreak, userStreak.currentStreak || 0, attemptedToday ? 1 : 0);
+              const hasActiveStreak = activeUserStreak > 0;
+              const bestUserStreak = Math.max(
+                currentUserRank?.bestStreak || 0,
+                userStreak.bestStreak || 0,
+                currentUserRank?.streak || 0,
+                activeUserStreak
+              );
+              return (
               <div className="jdt-streak-card">
                 <div className="jdt-streak-header">
-                  <div className="jdt-flame-icon-box">
-                    <Flame className="jdt-flame-icon" size={26} />
+                  <div className={`jdt-flame-icon-box ${hasActiveStreak ? '' : 'gone'}`}>
+                    <Flame className={`jdt-flame-icon ${hasActiveStreak ? '' : 'gray'}`} size={26} />
                   </div>
                   <div>
                     <h3 className="jdt-streak-title">Your Target Streak & Activity</h3>
@@ -947,12 +1086,17 @@ const JEEDailyTarget = () => {
                 </div>
 
                 <div className="jdt-streak-metrics-grid">
-                  <div className="jdt-streak-stat-box highlight">
-                    <span className="jdt-streak-num">🔥 {Math.max(currentUserRank?.streak || 0, userStreak.currentStreak || 0, attemptedToday ? 1 : 0)} Days</span>
-                    <span className="jdt-streak-lbl">Active Streak</span>
+                  <div className={`jdt-streak-stat-box highlight ${hasActiveStreak ? '' : 'gone'}`}>
+                    <span className="jdt-streak-num">
+                      <span className={`jdt-flame ${hasActiveStreak ? '' : 'gray'}`}>🔥</span>{' '}
+                      {activeUserStreak} Days
+                    </span>
+                    <span className="jdt-streak-lbl">
+                      {hasActiveStreak ? 'Active Streak' : 'Streak Inactive'}
+                    </span>
                   </div>
                   <div className="jdt-streak-stat-box">
-                    <span className="jdt-streak-num">🏆 {Math.max(currentUserRank?.bestStreak || 0, userStreak.bestStreak || 0, currentUserRank?.streak || 0, userStreak.currentStreak || 0, attemptedToday ? 1 : 0)} Days</span>
+                    <span className="jdt-streak-num">🏆 {bestUserStreak} Days</span>
                     <span className="jdt-streak-lbl">Best Streak</span>
                   </div>
                   <div className="jdt-streak-stat-box">
@@ -965,7 +1109,8 @@ const JEEDailyTarget = () => {
                   </div>
                 </div>
               </div>
-            )}
+              );
+            })()}
 
             {/* Sidebar Leaderboard Section */}
             <section className="jdt-leaderboard-section">
@@ -983,21 +1128,70 @@ const JEEDailyTarget = () => {
                   <button
                     className={`jdt-tab-btn ${leaderboardTab === "daily" ? "active" : ""}`}
                     onClick={() => setLeaderboardTab("daily")}
+                    title="Today's Target Submissions"
                   >
                     <Calendar size={13} /> Daily
                   </button>
                   <button
                     className={`jdt-tab-btn ${leaderboardTab === "weekly" ? "active" : ""}`}
                     onClick={() => setLeaderboardTab("weekly")}
+                    title="Past 7 Days Rolling Leaderboard"
                   >
-                    <Sparkles size={13} /> Weekly
+                    <Sparkles size={13} /> Weekly (7D)
                   </button>
                   <button
                     className={`jdt-tab-btn ${leaderboardTab === "monthly" ? "active" : ""}`}
                     onClick={() => setLeaderboardTab("monthly")}
+                    title="Last 30 Days Rolling Leaderboard"
                   >
-                    <Trophy size={13} /> Monthly
+                    <Trophy size={13} /> Monthly (30D)
                   </button>
+                  <button
+                    className={`jdt-tab-btn ${leaderboardTab === "all" ? "active" : ""}`}
+                    onClick={() => setLeaderboardTab("all")}
+                    title="All-Time Historical Leaderboard"
+                  >
+                    <Award size={13} /> All Time
+                  </button>
+                </div>
+              </div>
+
+              {/* Search Bar for Leaderboard (Searches All-Time Candidates) */}
+              <div className="jdt-lb-search-wrapper">
+                <div className="jdt-lb-search-box">
+                  <Search className="jdt-lb-search-icon" size={15} />
+                  <input
+                    type="text"
+                    className="jdt-lb-search-input"
+                    placeholder="Search candidate name, email, or rank (All-Time)..."
+                    value={leaderboardSearch}
+                    onChange={(e) => setLeaderboardSearch(e.target.value)}
+                  />
+                  {leaderboardSearch && (
+                    <button
+                      type="button"
+                      className="jdt-lb-search-clear"
+                      onClick={() => setLeaderboardSearch("")}
+                      title="Clear search"
+                      aria-label="Clear search"
+                    >
+                      <X size={12} />
+                    </button>
+                  )}
+                </div>
+                <div className="jdt-lb-search-meta">
+                  {isSearching ? (
+                    <>
+                      <span>
+                        Showing {filteredLeaderboard.length} student{filteredLeaderboard.length !== 1 ? 's' : ''} in <strong>All-Time</strong> records
+                      </span>
+                      <button type="button" className="jdt-search-clear-link" onClick={() => setLeaderboardSearch("")}>Clear filter</button>
+                    </>
+                  ) : leaderboard.length > 0 ? (
+                    <span>{leaderboard.length} student{leaderboard.length !== 1 ? 's' : ''} ranked</span>
+                  ) : (
+                    <span>No active participants yet</span>
+                  )}
                 </div>
               </div>
 
@@ -1009,7 +1203,22 @@ const JEEDailyTarget = () => {
                   </div>
                   <div className="jdt-user-rank-stats">
                     <span>Score: <strong>{currentUserRank.score ?? currentUserRank.total_marks ?? 0} pts</strong></span>
-                    <span>Streak: <strong>🔥 {currentUserRank.streak || userStreak.currentStreak || 1}d</strong></span>
+                    {(() => {
+                      const uStreak = currentUserRank.streak ?? userStreak.currentStreak ?? (attemptedToday ? 1 : 0);
+                      const hasCurrentStreak = Boolean(
+                        currentUserRank.isStreakActive &&
+                        (currentUserRank.currentStreak !== undefined
+                          ? Number(currentUserRank.currentStreak) > 0
+                          : (userStreak.currentStreak > 0 || attemptedToday))
+                      );
+                      return (
+                        <span>
+                          Streak: <strong className={hasCurrentStreak ? '' : 'jdt-streak-gone'}>
+                            <span className={`jdt-flame ${hasCurrentStreak ? '' : 'gray'}`}>🔥</span> {uStreak}d
+                          </strong>
+                        </span>
+                      );
+                    })()}
                   </div>
                 </div>
               )}
@@ -1020,10 +1229,18 @@ const JEEDailyTarget = () => {
                     <RefreshCw className="jdt-spin-icon" size={24} />
                     <p>Updating rankings...</p>
                   </div>
-                ) : leaderboard.length === 0 ? (
+                ) : (!isSearching && leaderboard.length === 0) ? (
                   <div className="jdt-table-empty">
                     <HelpCircle size={28} />
                     <p>No submissions yet for this period. Be the first to submit!</p>
+                  </div>
+                ) : filteredLeaderboard.length === 0 ? (
+                  <div className="jdt-table-empty">
+                    <Search size={28} />
+                    <p>No candidates found matching "{leaderboardSearch}" across all-time records.</p>
+                    <button type="button" className="jdt-search-clear-btn" onClick={() => setLeaderboardSearch("")}>
+                      Clear Search
+                    </button>
                   </div>
                 ) : (
                   <table className="jdt-lb-table">
@@ -1037,7 +1254,7 @@ const JEEDailyTarget = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {leaderboard.map((row) => {
+                      {filteredLeaderboard.map((row) => {
                         const rowEmail = (row.user_email || row.email || "").toLowerCase();
                         const isCurrentUser = user && rowEmail === user.email?.toLowerCase();
                         const studentName = row.user_name || row.name || (rowEmail ? rowEmail.split('@')[0] : "Student");
@@ -1065,10 +1282,31 @@ const JEEDailyTarget = () => {
                               <div className="jdt-name-cell">
                                 <span className="jdt-student-name" title={studentName}>{studentName}</span>
                                 {isCurrentUser && <span className="jdt-you-pill">YOU</span>}
+                                {isSearching && (
+                                  leaderboard.some(u => (u.user_email || u.email || '').toLowerCase() === rowEmail) ? (
+                                    <span className="jdt-active-pill" title="Attempted in current period">Active</span>
+                                  ) : (
+                                    <span className="jdt-history-pill" title="Historical candidate">All-Time</span>
+                                  )
+                                )}
                               </div>
                             </td>
                             <td className="jdt-col-streak">
-                              <span className="jdt-streak-pill">🔥 {row.streak || 1}d</span>
+                              {(() => {
+                                const sCount = Number(row.streak || 0);
+                                const hasCurrentStreak = Boolean(
+                                  row.isStreakActive &&
+                                  (row.currentStreak !== undefined ? Number(row.currentStreak) > 0 : sCount > 0)
+                                );
+                                return (
+                                  <span
+                                    className={`jdt-streak-pill ${hasCurrentStreak ? 'active' : 'gone'}`}
+                                    title={hasCurrentStreak ? `Active streak: ${sCount}d` : `Current streak inactive / Max in period: ${sCount}d`}
+                                  >
+                                    <span className={`jdt-flame ${hasCurrentStreak ? '' : 'gray'}`}>🔥</span> {sCount}d
+                                  </span>
+                                );
+                              })()}
                             </td>
                             <td className="jdt-col-score">
                               <strong className="jdt-score-text">{row.score ?? row.total_marks ?? 0} pts</strong>

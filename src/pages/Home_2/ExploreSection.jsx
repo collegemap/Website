@@ -46,7 +46,7 @@ const tools = [
     desc: "Explore top colleges in India with ratings, reviews, placements, campus life and more.",
     points: ["Ratings & Reviews", "Placements", "Campus Life,Cutoffs"],
     cta: "Explore Colleges",
-    to: "/College",
+    to: "/colleges",
   },
   {
     // icon: <CollegeComparisonIcon />,
@@ -55,7 +55,7 @@ const tools = [
     desc: "Compare colleges side-by-side on placements, fees, ranking, campus and other factors.",
     points: ["Side-by-side comparison", "Multiple filters", "Save & share"],
     cta: "Compare Colleges",
-    to: "/BranchComparision",
+    to: "/branch-comparison",
   },
   {
     // icon: <CutoffExplorerIcon />,
@@ -64,7 +64,7 @@ const tools = [
     desc: "Check previous year cutoffs for JEE Main to understand closing ranks and trends.",
     points: ["Year-wise cutoffs", "Category filters", "Branch-wise data"],
     cta: "Check Cutoffs",
-    to: "/CollegePredictor",
+    to: "/college-predictor",
   },
   {
     // icon: <PredictorIcon />,
@@ -73,7 +73,7 @@ const tools = [
     desc: "Predict colleges you can get based on your JEE Main rank and category.",
     points: ["AI-based prediction", "Probable chances", "Smart recommendations"],
     cta: "Try Predictor",
-    to: "/CollegePredictor",
+    to: "/college-predictor",
   },
 ];
 

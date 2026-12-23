@@ -1,9 +1,15 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import './PrivacyPolicy.scss';
 
 const PrivacyPolicy = () => {
     return (
         <div className="privacy-policy">
+            <Helmet>
+                <title>Privacy Policy | CollegeMap</title>
+                <meta name="description" content="Read the CollegeMap Privacy Policy to understand how we protect and handle your personal and academic data." />
+                <link rel="canonical" href="https://collegemap.in/privacy-policy" />
+            </Helmet>
             <div className="container">
                 <h1>Privacy Policy</h1>
                 <p className="last-updated">Last updated: April 25, 2025</p>

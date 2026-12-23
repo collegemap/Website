@@ -1,0 +1,14 @@
+"Paper ID","Subject","Question Number","Question ID","Hint 1 (Concept)","Hint 2 (Setup)","Hint 3 (Common Trap)","Detailed Solution"
+"jee-main-2024-1st-feb-shift-1","Physics",1,"physics-1","Conservation of Linear Momentum applies when no net external horizontal force acts on the system (F_ext = 0).","Equate total initial momentum to total final momentum: m1*v1 + m2*v2 = (m1 + m2)*V. Take direction to the right as positive.","Students often forget the negative sign for velocities moving in opposite directions or fail to account for kinetic energy loss in inelastic collisions.","Step 1: System consists of block A (mass m) and block B (mass 2m).
+Step 2: Since surface is frictionless, P_initial = P_final.
+Step 3: m(v) + 2m(0) = (3m)V_f => V_f = v/3."
+"jee-main-2024-1st-feb-shift-1","Chemistry",1,"chemistry-1","Recall Coordination Chemistry: Crystal Field Splitting Energy (CFSE) and spectrochemical series (strong field vs weak field ligands).","Determine the oxidation state of the central metal atom. Count the d-electrons and write the t2g and eg electronic distribution.","Assuming pairing occurs with weak field ligands like halides, or miscalculating the oxidation state when neutral ligands are involved.","Step 1: Metal is Fe in +3 oxidation state (d5).
+Step 2: CN- is a strong field ligand, forcing pairing.
+Step 3: Configuration is t2g^5 eg^0 with 1 unpaired electron."
+"jee-main-2024-1st-feb-shift-1","Mathematics",1,"maths-1","Use Definite Integral properties: King's Property integral from a to b of f(x) dx = integral from a to b of f(a+b-x) dx.","Let I = integral from 0 to pi/2 of sin^n(x)/(sin^n(x) + cos^n(x)) dx. Apply King's property and add I + I = 2I.","Attempting substitution or integration by parts directly without simplifying with definite integral symmetry.","Step 1: I = integral from 0 to pi/2 of sin(x)/(sin(x) + cos(x)) dx.
+Step 2: I = integral from 0 to pi/2 of cos(x)/(cos(x) + sin(x)) dx.
+Step 3: 2I = integral from 0 to pi/2 of 1 dx = pi/2 => I = pi/4."
+"*","Physics",2,"physics-2","Work-Energy Theorem: Net work done by all forces equals change in kinetic energy: W_net = Delta K.","Identify non-conservative work: W_nc = Delta E_mechanical = (K_f + U_f) - (K_i + U_i).","Forgetting that friction always dissipates mechanical energy (W_friction < 0).","Step 1: W_f = -mu * m * g * d.
+Step 2: (1/2)*m*v^2 - mu*m*g*d = 0.
+Step 3: d = v^2 / (2 * mu * g)."
+

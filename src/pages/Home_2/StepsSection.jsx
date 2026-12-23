@@ -7,28 +7,28 @@ const steps = [
     title: "Predict Colleges",
     desc: "Enter your JEE rank and get a list of colleges you can target with probable chances.",
     cta: "Try Predictor",
-    to: "/CollegePredictor",
+    to: "/college-predictor",
   },
   {
     num: "2",
     title: "Compare Branches",
     desc: "Compare branches on placements, fees, ROI, college life and much more to choose smartly.",
     cta: "Compare Now",
-    to: "/BranchComparision",
+    to: "/branch-comparison",
   },
   {
     num: "3",
     title: "Talk to IITians",
     desc: "Connect with seniors from top colleges and get honest answers to your doubts.",
     cta: "Talk Now",
-    to: "/TalkToIITians",
+    to: "/talk-to-iitians",
   },
   {
     num: "4",
     title: "Make Final Decision",
     desc: "Use insights, comparisons and guidance to make the best decision for your future.",
     cta: "Get Started",
-    to: "/CollegePredictor",
+    to: "/college-predictor",
   },
 ];
 
